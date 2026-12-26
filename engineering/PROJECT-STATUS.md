@@ -3,10 +3,10 @@
 **Snapshot:** 2026-12-25 local (2026-12-26 UTC), refreshed during LEAP-000 continuation\
 **Host:** Dell5560, Fedora Linux 45\
 **Repository:** $HOME/Projects/sovereign-intelligence\
-**Active Leap:** LEAP-000 — Genesis Repository Governance & Baseline\
+**Active Leap:** None — LEAP-000 closed 2026-12-25; next Leap not yet authorized\
 **Current checkout:** main\
-**Active Leap branch:** leap/000-governance-and-baseline (merged locally; retained pending remote sync)\
-**Git state:** A separate SHA-256 checkout contains all six translated commits and both original refs; exact commit metadata, ancestry, and every committed tree are preserved. `git fsck --full`, a clean Release build, and CTest 3/3 pass. `origin` points to `git@github.com:tjaye904-sketch/Sovereign-Genesis.git`; first push and remote verification remain pending. The original SHA-1 checkout is preserved clean at `ed4001e465c3cdbdf85be30e97d6dd7f3b08efef`.\
+**Active Leap branch:** None; `leap/000-governance-and-baseline` merged, synchronized, and deleted\
+**Git state:** Canonical `main` uses SHA-256 and is synchronized with `git@github.com:tjaye904-sketch/Sovereign-Genesis.git`. All six original SHA-1 commits were translated with commit metadata, ancestry, messages, and trees preserved; `git fsck --full`, clean Release build, and CTest 3/3 pass. The merged LEAP-000 branch was deleted locally and remotely. Original SHA-1 checkout is preserved at `../sovereign-intelligence-sha1-archive-2026-12-25`.\
 **Historical source baseline:** 52e9efeb5063db34a37181d4276834d6f53908d1
 
 ## 1. Overall project completion
@@ -27,9 +27,9 @@ This is an equal-weighted requirements-maturity proxy, not yet the criticality/d
 
 ## 2. Session-start findings and current repository state
 
-- Current checkout: main. The single active Leap is LEAP-000 on leap/000-governance-and-baseline; that branch is fully merged locally and retained only because remote synchronization/cleanup remain pending.
+- Current checkout: `main` in the canonical SHA-256 repository. LEAP-000 is closed; no subsequent Leap has been started.
 - Current main worktree is clean. Exactly one worktree exists; no stashes or additional worktrees exist.
-- The original Genesis repository has six SHA-1 commits and two refs that point to the same tip. Its history is preserved in a SHA-256 translation; see `engineering/GIT-OBJECT-FORMAT-MIGRATION.md` for the verified translation and complete commit map.
+- The canonical repository is SHA-256 and synchronized. The original SHA-1 repository is retained as a separate local archive; see `engineering/GIT-OBJECT-FORMAT-MIGRATION.md` for the complete commit map.
 - Local Git author identity is configured to the authenticated GitHub login and its standard ID-based no-reply address.
 - A pre-change recovery archive exists outside the repository: ../sovereign-intelligence-recovery/bootstrap-before-governance-2026-12-26.tar.gz. SHA-256: d3a7f583092cb1e51c39275ecb8d53e12cc802d9d2d19ba24bbdf559b7cec5ed.
 - The historical source clone at ~/Projects/sovereign-archives/sovereign-os-github/sovereign-os has main and origin/main at the historical source baseline. It is a preserved source reference, not the Genesis remote.
@@ -75,7 +75,7 @@ The current test set is narrow. It does not qualify the complete cognitive archi
 
 | Roadmap milestone | Current state | Remaining exit work |
 |---|---|---|
-| G0 — Founding design baseline | Materially established; LEAP-000 closure in progress | Ratify coherent committed baseline and close repository governance |
+| G0 — Founding design baseline | Materially established; LEAP-000 CLOSED | Subsequent architecture and capability Leaps remain planned |
 | G1 — Recovery and provenance inventory | Recovery/source inventory materially established | Resolve remaining documented audit discrepancies before any migration use |
 | G2 — Architecture contracts and threat model | Not complete | Component contracts, data flows, threat model, authority matrix, resource and boot lifecycle contracts |
 | G3 — Platform-independent core skeleton | Partial implementation | Memory semantics, policy boundary, event/task contracts, adapter contracts, broader tests and independent review |
@@ -99,7 +99,7 @@ These are approved design requirements, not delivered capabilities.
 
 ## 7. Major remaining work
 
-1. Complete LEAP-000: final documentation review, diff/secret/artifact audit, Git author and remote resolution, initial commit, main integration, and post-merge verification.
+1. LEAP-000 repository governance and baseline is complete and synchronized.
 2. Complete G2 architecture contracts and threat model.
 3. Complete the platform-independent cognitive core: typed memory semantics, epistemic state, authenticated provenance, governance authorization, reasoning, and controlled orchestration.
 4. Build the native Sovereign GUI and persistent Presence & Experience Layer.
@@ -111,8 +111,7 @@ These are approved design requirements, not delivered capabilities.
 
 ## 8. Current blockers and risks
 
-- LEAP-000 cannot close until the SHA-256 translated repository is pushed and its refs are verified on the intended remote, and the merged Leap branch is cleaned up. The clean Release build and CTest 3/3 have passed.
-- The original SHA-1 history must remain preserved and the documented old-to-new commit mapping must remain in the repository.
+- No LEAP-000 closure blocker remains. The original SHA-1 history is preserved locally and the complete old-to-new commit mapping is tracked in the repository.
 - The historical source clone is not the Genesis remote and must not be overwritten or repurposed without an explicit migration plan. The imported historical source carries an MIT license in implementation/upstream/LICENSE; the new Genesis repository license remains an owner decision and must be resolved before public release.
 - G3 slice 1 has not passed independent review/commit gates.
 - Historical recovery audit records unresolved host-state backup size/hash mismatch and contradictory old deployment-state documentation; do not use the suspect image for restore or infer deployment state from it.
@@ -120,11 +119,8 @@ These are approved design requirements, not delivered capabilities.
 
 ## 9. Immediate next actions
 
-1. Push translated `main` and the merged LEAP-000 branch to the verified SHA-256 remote; verify exact remote refs and ancestry.
-2. Preserve the original SHA-1 repository and complete commit mapping as recovery evidence.
-3. Record synchronization evidence, close LEAP-000, remove the merged branch locally/remotely, and verify clean main.
-4. Promote the verified SHA-256 checkout to the canonical project path while retaining the original SHA-1 checkout as a separate recovery archive.
-5. Only after main is clean, verified, synchronized, and LEAP-000 is closed may the next Leap begin.
+1. Await owner direction on the next Leap; do not start implementation work until the next Leap is explicitly authorized and chartered.
+2. Preserve the original SHA-1 repository archive and migration map as long-term recovery evidence.
 
 ## 10. Reporting discipline
 

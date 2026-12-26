@@ -1,7 +1,7 @@
 # LEAP-000 Charter — Genesis Repository Governance & Baseline
 
-**Status:** ACTIVE — initial root commit created; main locally integrated and verified; latest documentation-only main update is also verified; remote synchronization pending\
-**Branch:** leap/000-governance-and-baseline\
+**Status:** CLOSED — 2026-12-25; SHA-256 main synchronized; Release build and CTest 3/3 passed; merged Leap branch deleted\
+**Branch:** `leap/000-governance-and-baseline` (merged and deleted after verified remote synchronization)\
 **Starting baseline:** Unborn main; no parent commit existed when this Genesis repository was initialized. This is the one-time documented repository-bootstrap exception.\
 **Historical source baseline:** 52e9efeb5063db34a37181d4276834d6f53908d1\
 **Host:** Dell5560, Fedora Linux 45\
@@ -28,7 +28,7 @@ This Leap creates governance and architecture requirements. It does not claim th
 
 - Implementing the complete reasoning engine, memory architecture, governance executor, native GUI, avatar, Presence runtime, owner authentication system, bootable OS, Device Fabric, or server federation.
 - Migrating historical implementation into Genesis or modifying the preserved implementation/upstream source tree.
-- Creating or publishing a GitHub repository, choosing a public repository name, or pushing project contents before the intended Genesis remote and authentication context are established.
+- Changing GitHub repository visibility or selecting a project license; those remain owner decisions.
 - Starting another Leap or creating parallel implementation branches.
 
 ## 4. Required parts
@@ -39,7 +39,7 @@ This Leap creates governance and architecture requirements. It does not claim th
 | 000.2 | Repository, Leap, commit, worktree, and cross-agent governance | COMPLETE | docs/governance policies and takeover checklist |
 | 000.3 | Align foundational architecture with primary OS, owner identity, desktop/server profiles, Device Fabric, and Presence | COMPLETE | Constitutions, canonical architecture, requirements registry, README |
 | 000.4 | Session-start project report and fresh verification | COMPLETE | engineering/PROJECT-STATUS.md; clean Release build and 3/3 CTest pass |
-| 000.5 | Final diff/security review, author/remote configuration, initial commit, main integration, and post-merge verification | IN PROGRESS | Local author identity configured; intended Genesis remote and SSH authentication pending/authentication |
+| 000.5 | Final diff/security review, author/remote configuration, initial commit, main integration, and post-merge verification | COMPLETE | Six-commit SHA-1 to SHA-256 translation verified; Release build and CTest 3/3 pass; main synchronized; merged branch deleted |
 
 ## 5. Acceptance criteria
 
@@ -52,7 +52,7 @@ This Leap creates governance and architecture requirements. It does not claim th
 - A clean Release configure/build and all applicable CTest tests pass.
 - Diff whitespace checks and high-confidence secret scans pass; project-owned documentation does not expose local user paths.
 - Final commit is made only after all branch documentation and acceptance evidence are complete.
-- LEAP-000 is merged into main; integrated main is reverified; the correct Genesis remote is synchronized; the branch/worktree is cleaned only after preservation is proven.
+- LEAP-000 is merged into main; integrated main is reverified; the correct SHA-256 Genesis remote is synchronized; the merged branch is deleted only after preservation is proven.
 - No next Leap begins until all closure criteria pass.
 
 ## 6. Verification plan and current evidence
@@ -67,11 +67,11 @@ This Leap creates governance and architecture requirements. It does not claim th
 
 ## 7. Risks and blockers
 
-- Initial root commit 57871c6245412036e1b24afae12ddbf26bc63a01 exists; main is clean and locally verified; no remote is configured; local Git author identity is configured.
-- The authenticated GitHub account is known, but no accessible repositories were returned by the connector. The BCD shell SSH-agent socket has no identities; the previously used key files are absent from the current home; HTTPS Git authentication failed.
+- The original SHA-1 history is preserved in a separate local archive. The SHA-256 history is synchronized to `git@github.com:tjaye904-sketch/Sovereign-Genesis.git`; SSH authentication and remote refs were verified from BCD.
+- The project license and repository visibility remain owner decisions; neither is changed by this Leap.
 - The historical source clone remote is the original Sovereign OS repository and is not the Genesis remote. Genesis remains a distinct repository identity; do not repurpose or overwrite the historical remote. The imported source has an MIT license; the license for the new Genesis project remains an owner decision before public release.
 - G3 cognitive-substrate slice 1 remains subject to independent review and its own implementation acceptance gates; LEAP-000 does not close those G3 requirements.
 
 ## 8. Closure procedure
 
-Refresh HANDOFF.md, engineering/PROJECT-STATUS.md, engineering/LEAP-REGISTER.md, and all affected architecture/requirements records with actual results. Review the full staged diff and exclusions. Resolve author identity and the intended Genesis remote. Create the final LEAP-000 commit, merge to main, run post-merge verification, synchronize the intended remote, and only then mark the Leap CLOSED and remove its branch/worktree. Preserve this branch if any closure gate remains blocked.
+Closure completed 2026-12-25: refreshed HANDOFF.md, engineering/PROJECT-STATUS.md, engineering/LEAP-REGISTER.md, and this charter; preserved the original SHA-1 repository; translated all six commits to SHA-256 with exact ancestry, metadata, messages, and tree snapshots; passed `git fsck --full`, a clean Release build, and CTest 3/3; pushed and verified main and the merged Leap ref; then removed the merged Leap branch locally and remotely. The next Leap remains unstarted pending owner direction.

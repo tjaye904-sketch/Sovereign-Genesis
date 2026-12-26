@@ -4,9 +4,11 @@ This register is the authoritative index of Leap lifecycle state. A Leap is a bo
 
 ## Active Leap
 
-| ID | Name | Branch | Baseline | Status | Closure gate |
+None. LEAP-000 is closed; the next Leap has not been authorized or started.
+
+| ID | Name | Branch | Baseline | Status | Closure evidence |
 |---|---|---|---|---|---|
-| LEAP-000 | Genesis Repository Governance & Baseline | `leap/000-governance-and-baseline` | Unborn `main`; root commit 57871c6 | ACTIVE | Governance and architecture docs complete; project status recorded; tests/review pass; initial commit created; merge to main verified |
+| LEAP-000 | Genesis Repository Governance & Baseline | `leap/000-governance-and-baseline` (deleted after merge) | Unborn `main`; one-time bootstrap exception | CLOSED | SHA-256 main synchronized to GitHub; Release build, CTest 3/3, object integrity, and remote refs verified; merged branch deleted |
 
 ## Leap lifecycle rules
 
@@ -22,7 +24,7 @@ This register is the authoritative index of Leap lifecycle state. A Leap is a bo
 
 ## Completed Leaps
 
-None yet. The repository has not received its initial commit.
+- **LEAP-000 — Genesis Repository Governance & Baseline** — CLOSED 2026-12-25. All acceptance criteria passed; main is synchronized to the SHA-256 GitHub remote; merged branch removed. Evidence: `HANDOFF.md`, `engineering/PROJECT-STATUS.md`, and `engineering/GIT-OBJECT-FORMAT-MIGRATION.md`.
 
 ## Planned roadmap alignment
 
@@ -37,7 +39,7 @@ The active LEAP-000 charter is engineering/LEAP-000-CHARTER.md. The existing G0�
 | 000.2 | Repository, Leap, commit, worktree, and cross-agent governance | COMPLETE | Governance policies and checklists in docs/governance/ |
 | 000.3 | Align founding architecture with primary OS, owner identity, desktop/server profiles, Device Fabric, and Presence | COMPLETE | Foundational constitution, owner relationship, canonical architecture, requirements registry |
 | 000.4 | Session-start project status and evidence refresh | COMPLETE | engineering/PROJECT-STATUS.md; Release build and 3/3 CTest pass in this session |
-| 000.5 | Final review, initial commit, main integration, remote synchronization, and post-merge verification | IN PROGRESS | Initial commit exists; main locally verified; remote sync and branch cleanup remain |
+| 000.5 | Final review, initial commit, main integration, remote synchronization, and post-merge verification | COMPLETE | SHA-256 history translated and verified; Release build and CTest 3/3 pass; main pushed and remote ref verified; merged Leap branch deleted |
 
 ### LEAP-000 acceptance criteria
 

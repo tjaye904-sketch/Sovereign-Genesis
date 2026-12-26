@@ -1,14 +1,14 @@
 # Sovereign Genesis — Engineering Handoff
 
-**Handoff state:** Active; LEAP-000 is locally integrated. SHA-256 history translation is verified; remote synchronization and closure remain pending.\
+**Handoff state:** LEAP-000 CLOSED 2026-12-25; canonical SHA-256 main synchronized; original SHA-1 repository preserved as a separate archive.\
 **Updated:** 2026-12-25 local / 2026-12-26 UTC\
 **Repository:** `$HOME/Projects/sovereign-intelligence`\
 **Host:** Dell5560, Fedora Linux 45\
 **Current checkout:** `main`\
-**Active Leap branch:** `leap/000-governance-and-baseline`\
+**Active Leap branch:** None; LEAP-000 branch merged and deleted\
 **Branch baseline:** bootstrap exception from unborn `main`; original baseline preserved in translated history\
 **Preserved SHA-1 source tip:** `ed4001e465c3cdbdf85be30e97d6dd7f3b08efef`\
-**Target remote:** `git@github.com:tjaye904-sketch/Sovereign-Genesis.git` (SHA-256)\
+**Canonical remote:** `git@github.com:tjaye904-sketch/Sovereign-Genesis.git` (SHA-256)\
 **Historical source baseline:** `52e9efeb5063db34a37181d4276834d6f53908d1`
 
 ## Mission — authoritative direction
@@ -44,15 +44,14 @@ Objective: preserve the inherited Genesis baseline, formalize Leap/branch and cr
 - It does not yet provide a complete reasoning engine, authenticated provenance, full memory semantics, action authorization/execution, at-rest database encryption, or cross-platform qualification.
 - `implementation/upstream/` preserves 689 historical files from commit `52e9efeb5063db34a37181d4276834d6f53908d1`; it remains quarantined and is not automatically accepted as Genesis implementation.
 
-## Known repository blockers
+## Repository and project status
 
-- The original local repository is SHA-1, while the owner-created GitHub `Sovereign-Genesis` repository is SHA-256. A direct push is not supported.
-- `engineering/GIT-OBJECT-FORMAT-MIGRATION.md` records the verified five-commit translation, old-to-new ID mapping, and integrity checks. The original SHA-1 repository remains preserved until cutover is complete.
-- SSH authentication from the Dell BCD execution context now succeeds. The SHA-256 remote was verified reachable and empty before synchronization.
-- The translated repository still requires a fresh Release build/CTest and remote push/ref verification before LEAP-000 can close.
-- No independent review has yet closed the G3 cognitive-substrate slice 1 gates.
-
-Do not claim the repository is synchronized or LEAP-000 closed until the remote refs and local cleanup are verified.
+- Canonical repository uses SHA-256 and is synchronized to the verified GitHub remote.
+- All six original SHA-1 commits were translated with exact commit metadata, ancestry, messages, and committed tree contents preserved. The complete mapping is in `engineering/GIT-OBJECT-FORMAT-MIGRATION.md`.
+- `git fsck --full`, a clean Release build, and CTest 3/3 passed on the translated history.
+- The original SHA-1 checkout is preserved at `../sovereign-intelligence-sha1-archive-2026-12-25`. Do not modify or delete it as part of routine development.
+- LEAP-000 is closed. Its merged branch has been deleted locally and remotely. No next Leap has been authorized or started.
+- G3 cognitive-substrate slice 1 remains subject to its own independent review and implementation acceptance gates; LEAP-000 closure does not close G3 requirements.
 
 ## Work rules for every agent
 
@@ -68,11 +67,11 @@ Do not claim the repository is synchronized or LEAP-000 closed until the remote 
 
 ## Current work in LEAP-000
 
-LEAP-000 is locally integrated into `main`; `leap/000-governance-and-baseline` is retained at the same tip. The original SHA-1 checkout is clean at `51ad619b9abce11217662534003be313c9c32007`. The owner selected SHA-256 when creating the GitHub repository, so direct push from the original repository was rejected. A separate SHA-256 translation has passed structural verification: all five commits, both refs, author/committer metadata, timestamps, messages, parent relationships, and every committed tree snapshot are preserved; `git fsck --full` passes. The mapping is recorded in `engineering/GIT-OBJECT-FORMAT-MIGRATION.md`. A clean Release build and CTest 3/3 have passed in the translated SHA-256 checkout. Push/ref verification and branch cleanup remain before closure. No next Leap may begin until remote synchronization and branch cleanup are complete.
+LEAP-000 is closed. The SHA-256 `main` branch is synchronized to the canonical remote, the merged Leap branch is deleted locally and remotely, and the translated repository passes `git fsck --full`, a clean Release build, and CTest 3/3. The original SHA-1 repository is preserved as a separate archive. No next Leap has been authorized or started.
 
 ## Next action
 
-Push `main` and the merged Leap branch from the verified SHA-256 checkout to the remote, verify remote refs and ancestry, record final closure evidence, and remove the merged Leap branch. Preserve the original SHA-1 checkout as a recovery/reference archive. Do not begin another Leap before all closure gates pass.
+Await owner direction for the next Leap. Do not begin implementation work until a new Leap charter and branch are explicitly authorized.
 
 
 ## Successor takeover record — 2026-12-26
@@ -116,4 +115,4 @@ The current session agent (ChatGPT operating through the authorized BCD connecti
 
 ## Git object-format migration correction — 2026-12-25
 
-The takeover notes above describe the earlier state of the BCD SSH environment and are historical. Current verified state supersedes those details: SSH authentication to `github.com` succeeds from BCD; `origin` points to `git@github.com:tjaye904-sketch/Sovereign-Genesis.git`; the remote is SHA-256 and was empty at inspection; the original checkout is SHA-1. A separate SHA-256 conversion passed full commit/tree/metadata verification. No push has yet succeeded. See `engineering/GIT-OBJECT-FORMAT-MIGRATION.md` for exact evidence and commit mapping.
+The takeover notes above describe the earlier state of the BCD SSH environment and are historical. Current verified state supersedes those details: SSH authentication to `github.com` succeeds from BCD; `origin` points to `git@github.com:tjaye904-sketch/Sovereign-Genesis.git`; the remote is SHA-256; all six source commits were translated; the translated main was pushed and verified; the merged Leap branch was then deleted. See `engineering/GIT-OBJECT-FORMAT-MIGRATION.md` for exact evidence and commit mapping.

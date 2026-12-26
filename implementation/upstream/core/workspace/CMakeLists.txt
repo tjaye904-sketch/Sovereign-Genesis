@@ -1,0 +1,8 @@
+add_library(sovereign_workspace STATIC workspace_service.cpp workspace_blueprints.cpp workspace_execution_manifest.cpp workspace_function_catalog.cpp workspace_package_inventory.cpp workspace_package_manager_provider.cpp)
+target_include_directories(sovereign_workspace PUBLIC ${CMAKE_CURRENT_SOURCE_DIR})
+target_compile_features(sovereign_workspace PUBLIC cxx_std_23)
+target_compile_options(sovereign_workspace PRIVATE -Wall -Wextra -Wpedantic)
+
+target_link_libraries(sovereign_workspace PUBLIC OpenSSL::Crypto)
+
+target_link_libraries(sovereign_workspace PUBLIC sovereign_common sovereign_crypto)

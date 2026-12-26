@@ -1,0 +1,23 @@
+# Local and generated files
+/build/
+/out/
+/dist/
+/.cache/
+*.log
+*.tmp
+*.swp
+.DS_Store
+Thumbs.db
+
+# Secrets and machine-local configuration
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+*.luks
+/credentials/
+/secrets/
+/private/

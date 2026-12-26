@@ -1,0 +1,25 @@
+[gd_resource type="Resource" script_class="SovereignAvatarProfile" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/avatar_profile.gd" id="1_profile"]
+
+[resource]
+script = ExtResource("1_profile")
+body_color = Color(0.075, 0.12, 0.18, 1)
+accent_color = Color(0.12, 0.88, 0.82, 1)
+face_color = Color(0.16, 0.23, 0.31, 1)
+joint_color = Color(0.19, 0.27, 0.34, 1)
+body_metallic = 0.72
+body_roughness = 0.28
+accent_metallic = 0.35
+accent_roughness = 0.22
+avatar_scale = Vector3(1, 1, 1)
+animation_player_path = NodePath("AnimationPlayer")
+animation_crossfade = 0.15
+state_animations = {
+"idle": "Idle",
+"listening": "Listening",
+"thinking": "Thinking",
+"responding": "Responding",
+"curious": "Curious",
+"offline": "Offline"
+}

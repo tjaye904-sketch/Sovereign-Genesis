@@ -1,0 +1,4 @@
+# Imported implementation source remains byte-for-byte preserved.
+implementation/upstream/** whitespace=-blank-at-eol
+# Imported reference documents may be sanitized for publication; preserve their legacy formatting.
+implementation/upstream-reference/** whitespace=-blank-at-eol

@@ -1,0 +1,6 @@
+cmake_minimum_required(VERSION 3.28)
+project(SovereignGenesis VERSION 0.1.0 DESCRIPTION "Sovereign model-independent cognitive substrate" LANGUAGES CXX)
+include(CTest)
+find_package(OpenSSL 3.0 REQUIRED COMPONENTS Crypto)
+find_package(SQLite3 3.37 REQUIRED)
+add_subdirectory(core)

@@ -1,0 +1,16 @@
+development
+knowledge
+business
+finance
+life-management
+health
+research
+security
+infrastructure
+automation
+robotics
+communications
+creative
+intelligence
+governance
+federation

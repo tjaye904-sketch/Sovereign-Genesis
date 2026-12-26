@@ -1,0 +1,5 @@
+add_library(sovereign_model_router STATIC ollama_client.cpp model_router.cpp model_role_catalog.cpp)
+target_include_directories(sovereign_model_router PUBLIC ${CMAKE_CURRENT_SOURCE_DIR})
+target_compile_features(sovereign_model_router PUBLIC cxx_std_23)
+target_link_libraries(sovereign_model_router PUBLIC sovereign_common sovereign_http sovereign_observability)
+target_compile_options(sovereign_model_router PRIVATE -Wall -Wextra -Wpedantic)

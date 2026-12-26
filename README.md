@@ -76,5 +76,6 @@ Sovereign is intended to become the primary bootable operating environment, with
 - [LEAP-001 closure evidence](engineering/LEAP-001-CLOSURE-RECORD.md) — local integration, build, and traceability record.
 - [LEAP-002 charter](engineering/LEAP-002-CHARTER.md) — G3 authority/governance implementation scope.
 - [LEAP-002 closure record](engineering/LEAP-002-CLOSURE-RECORD.md) — local merge and post-merge verification evidence.
+- [LEAP-003 charter](engineering/LEAP-003-CHARTER.md) — G3 memory semantics and epistemic provenance scope.
 - [G3 authority contracts](architecture/G3-AUTHORITY-GOVERNANCE-CONTRACTS.md) — typed boundaries, state model, and test mapping.
 - [G3 authority implementation record](implementation/G3-AUTHORITY-GOVERNANCE-RECORD.md) — implementation, tests, and production limitations.

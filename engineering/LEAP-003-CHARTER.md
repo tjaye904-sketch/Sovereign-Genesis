@@ -1,0 +1,113 @@
+# LEAP-003 — G3 Memory Semantics & Epistemic Provenance
+
+- **Status:** CHARTERED — implementation has not started
+- **Baseline:** local `main` at `0d7a75fc1f21fa60673a3d65ea0e2bfff51b4b6d851de4f2a918429d4edd4c12` after LEAP-002 closure
+- **Planned branch:** `leap/003-g3-memory-semantics-epistemic-provenance`
+- **Platform:** Dell5560 / Fedora Linux 45
+- **Resource posture:** CPU-first, bounded, C++23, no model/GPU/network dependency
+- **Parent architecture:** `architecture/COGNITIVE-ARCHITECTURE-FOUNDATION.md`
+- **Primary requirements:** MEM-001, EPI-001, SELF-001; supporting ACT-001 and REL-001
+
+## 1. Objective
+
+Implement the first typed, model-independent memory and epistemic domain layer for Sovereign. The system must distinguish what was observed, who or what supplied it, how it was derived, how certain it is, when it was valid, whether it conflicts with other claims, and what retention or owner-control rules apply.
+
+Memory is not a flat transcript or an unqualified JSON blob. It is a governed set of versioned records and claims with provenance, epistemic status, temporal validity, sensitivity, retention intent, and correction/retraction lineage.
+
+## 2. Scope
+
+### 003.1 — Existing memory/persistence inventory
+
+- Inspect `CognitiveStore`, event classes, payload/provenance fields, schema, tests, and current memory requirements.
+- Identify append-only journal constraints, privacy/retention risks, and missing semantics.
+- Record which behaviors are implemented, tested, or only designed.
+
+### 003.2 — Typed memory and epistemic contracts
+
+Define platform-neutral types for:
+- memory kinds: working, episodic, semantic, procedural, and project;
+- claims and versioned memory records;
+- provenance origin, source reference, capture/observation time, transformation lineage, and source-trust metadata;
+- epistemic status: unknown, assumption, inference, evidence-backed belief, verified knowledge, disputed, and retracted;
+- optional bounded confidence representation and its calibration basis;
+- temporal validity and freshness;
+- sensitivity and retention class;
+- support, refutation, contradiction, derivation, supersession, correction, and retraction relations.
+
+### 003.3 — Epistemic invariants and state transitions
+
+- Model output alone cannot create verified knowledge.
+- Confidence is optional and never substitutes for evidence or epistemic status.
+- Verified knowledge requires explicit evidence references and a documented verification method.
+- Inference and assumption remain distinguishable from evidence-backed claims.
+- Contradictory claims coexist with explicit relations; no silent overwrite or automatic winner selection.
+- Owner correction creates a new version with lineage; retraction is explicit and reasoned.
+- Temporal facts carry observed/valid/expiry metadata; stale claims are not silently presented as current.
+- Source trust labels are metadata until authenticated by a future identity/source-validation boundary.
+
+### 003.4 — Retention and erasure decision
+
+- Define owner-controlled retention, correction, retraction, export, and deletion semantics.
+- Decide whether the current append-only journal can safely store memory content or only references/digests.
+- Record an ADR for physical erasure, tombstone behavior, encryption/key destruction, backups, and audit retention.
+- Do not persist sensitive real-world memory content until the deletion/erasure model is specified and tested.
+
+### 003.5 — CPU-first domain implementation
+
+- Implement a separate typed memory-domain library with deterministic validation and state-transition behavior.
+- Keep persistence integration separate until the retention/erasure ADR establishes a safe storage contract.
+- Use synthetic fixtures only; no live personal-data ingestion.
+
+### 003.6 — Tests, documentation, and local closure
+
+- Add deterministic positive, negative, conflict, correction, retraction, temporal, provenance, sensitivity, and retention tests.
+- Map tests to MEM-001, EPI-001, SELF-001, and applicable G2 contracts.
+- Run Release `-Werror`, CTest, GCC `-fanalyzer`, and repeatable failure-mode tests.
+- Update implementation records, requirements registry, project status, and handoff; commit, locally merge, and post-merge verify.
+
+## 3. Explicit exclusions
+
+- No language-model integration, inference adapter, embedding model, or GPU work.
+- No web, sensor, camera, microphone, smartwatch, or peer-device ingestion.
+- No autonomous curiosity scheduler or background research.
+- No production owner authentication, cryptographic receipt signing, trusted approval UI, or executor.
+- No automatic promotion of model output or external content into verified knowledge.
+- No physical deletion or persistent storage of sensitive user memory until the retention/erasure ADR and tests are complete.
+- No change to the historical upstream tree or original SHA-1 archive.
+
+## 4. Acceptance criteria
+
+- [ ] Typed memory and epistemic value types compile without model/GPU/network dependencies.
+- [ ] Provenance is explicit and cannot be mistaken for authenticated identity.
+- [ ] Model-generated content alone cannot reach `VerifiedKnowledge`.
+- [ ] Evidence-backed belief and verified knowledge have distinct validation requirements.
+- [ ] Confidence is bounded, optional, and never auto-promotes epistemic status.
+- [ ] Contradictory claims are preserved as competing claims with explicit relations.
+- [ ] Corrections and retractions preserve lineage and do not silently overwrite prior claims.
+- [ ] Temporal validity and freshness are deterministic and tested.
+- [ ] Sensitivity and retention metadata are validated; no sensitive real-world data is persisted.
+- [ ] Append-only persistence and physical erasure constraints are explicitly resolved before any storage integration.
+- [ ] Relevant tests, Release `-Werror`, GCC `-fanalyzer`, and documentation traceability pass.
+- [ ] Self-review, implementation evidence, local merge, and post-merge verification are complete.
+
+## 5. Work parts
+
+| Part | Deliverable | Evidence | Status |
+|---|---|---|---|
+| 003.1 | Existing memory/persistence inventory | API/schema/test and retention gap report | PLANNED |
+| 003.2 | Typed memory/epistemic contracts | Versioned architecture contract | PLANNED |
+| 003.3 | Epistemic invariants and transitions | Explicit validation/state-transition specification | PLANNED |
+| 003.4 | Retention/erasure ADR | Owner-control, append-only, backup, and deletion decision | PLANNED |
+| 003.5 | CPU-first typed memory library | Compiled library and deterministic unit tests | PLANNED |
+| 003.6 | Verification and local integration | Release build, CTest, analyzer, docs, local merge | PLANNED |
+
+## 6. Dependencies and risks
+
+- LEAP-001 G2 contracts and LEAP-002 logical governance core are locally integrated and tested.
+- `CognitiveStore` currently stores generic JSON state and an append-only event journal; its source/trust fields are caller-provided metadata, not authenticated identity.
+- The append-only journal's tamper-evidence and owner-controlled deletion/forgetting have different goals. Do not resolve this by silently mutating the journal or by claiming tombstones physically erase data.
+- Memory semantics must remain independent of any specific model, OS substrate, database, or cloud service.
+
+## 7. Verification standard
+
+Project-owned automated tests, objective checks, and documented self-review are sufficient for acceptance. Independent review is not required. Tests must accurately state their scope and limitations; no production security, data-erasure, or calibration claim may exceed the evidence.

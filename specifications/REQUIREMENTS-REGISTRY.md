@@ -20,7 +20,7 @@ This registry links founding intent, implementation, tests, and release evidence
 | SUB-001 | Platform-independent core contracts | Standard C++ storage API; multi-substrate qualification remains open | IMPLEMENTING |
 | FED-001 | Sovereign Device Fabric with discovery, device identity, quarantine, scoped capabilities, secure communication, revocation, and lifecycle management | G2 device-zone and enrollment contract in `architecture/G2-ARCHITECTURE-CONTRACTS.md`; trust tests planned in `engineering/G2-CONTRACT-TEST-PLAN.md` | PLANNED |
 | INTG-001 | Coherent cross-capability integration | End-to-end scenario suite | PLANNED |
-| REL-001 | Reproducible build and provenance | G3 slice build/test record: `implementation/VERIFICATION-G3-SLICE-1.md`; independent rebuild remains open | IMPLEMENTING |
+| REL-001 | Reproducible build and provenance | G3 slice build/test record: `implementation/VERIFICATION-G3-SLICE-1.md`; clean local rebuild and build-provenance verification remain open | IMPLEMENTING |
 | GEN-001 | Generalization measured rather than asserted | Held-out, cross-domain evaluation report | PLANNED |
 | EPI-001 | Distinguish verified knowledge, inference, assumption, uncertainty, and unknowns | Event source/trust/provenance capture implemented; G2 provenance envelope in `architecture/G2-ARCHITECTURE-CONTRACTS.md`; epistemic status and calibration remain open | IMPLEMENTING |
 | CAU-001 | Represent causal dependencies and forecast direct/indirect consequences | Causal scenario and prediction-error tests | PLANNED |

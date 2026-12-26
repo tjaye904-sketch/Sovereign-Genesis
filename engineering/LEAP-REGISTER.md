@@ -4,11 +4,14 @@ This register is the authoritative index of Leap lifecycle state. A Leap is a bo
 
 ## Active Leap
 
-No active Leap between closure and opening of the next charter. LEAP-002 is closed; LEAP-003 is the next planned G3 slice.
+LEAP-003 — G3 Memory Semantics & Epistemic Provenance (`leap/003-g3-memory-semantics-epistemic-provenance`), chartered from local `main` at `0d7a75f`; branch creation follows the charter commit.
 
 | ID | Name | Branch | Baseline | Status | Closure evidence |
 |---|---|---|---|---|---|
-| LEAP-000 | Genesis Repository Governance & Baseline | `leap/000-governance-and-baseline` (deleted after merge) | Unborn `main`; one-time bootstrap exception | CLOSED | SHA-256 main synchronized to GitHub; Release build, CTest 3/3, object integrity, and remote refs verified; merged branch deleted |
+| LEAP-003 | G3 Memory Semantics & Epistemic Provenance | `leap/003-g3-memory-semantics-epistemic-provenance` (create after charter commit) | Local `main` `0d7a75f` | ACTIVE — chartered | `engineering/LEAP-003-CHARTER.md` |
+| LEAP-002 | G3 Authority & Governance Boundary | `leap/002-g3-authority-governance-boundary` (deleted after merge) | Local `main` `f15a486` | CLOSED | Merge `481bdff`; Release `-Werror` build 18/18, CTest 4/4; closure record |
+| LEAP-001 | Architecture Contracts & Threat Model | `leap/001-architecture-contracts-threat-model` (deleted after merge) | Local `main` before G2 merge | CLOSED | Merge `af79dda`; Release build 8/8, CTest 3/3; closure record |
+| LEAP-000 | Genesis Repository Governance & Baseline | `leap/000-governance-and-baseline` (deleted after merge) | Unborn `main`; one-time bootstrap exception | CLOSED | Historical SHA-256 main synchronization; Release build, CTest 3/3, object integrity, and remote refs verified |
 
 ## Leap lifecycle rules
 
@@ -32,7 +35,7 @@ No active Leap between closure and opening of the next charter. LEAP-002 is clos
 
 ## Planned roadmap alignment
 
-LEAP-000, LEAP-001, and LEAP-002 are closed. LEAP-003 will be the next G3 Leap, chartered from the verified local `main` baseline. The existing G0–G9 Genesis roadmap remains the high-level capability roadmap. Each approved roadmap milestone is delivered as a Leap with its own branch and decomposed parts. LEAP-000 is a one-time repository bootstrap/governance Leap required to establish the delivery controls before the numbered capability Leaps proceed.
+LEAP-000, LEAP-001, and LEAP-002 are closed. LEAP-003 is the active charter; it begins with memory/persistence and retention/erasure inventory. The existing G0–G9 Genesis roadmap remains the high-level capability roadmap. Each approved roadmap milestone is delivered as a Leap with its own branch and decomposed parts. LEAP-000 is a one-time repository bootstrap/governance Leap required to establish the delivery controls before the numbered capability Leaps proceed.
 
 
 ### LEAP-001 required parts
@@ -80,3 +83,8 @@ LEAP-000, LEAP-001, and LEAP-002 are closed. LEAP-003 will be the next G3 Leap, 
 | 002.4 | CPU-first governance/authorization core | COMPLETE | `core/governance/`; no model/network/OS-specific dependency; no executor |
 | 002.5 | Contract, negative, concurrency, replay, and failure tests | COMPLETE | 15 governance scenarios; Release `-Werror` CTest 4/4; 50 repeated runs; GCC `-fanalyzer -Werror` CTest 4/4; CT-019 only partial |
 | 002.6 | Documentation, self-review, and local integration | COMPLETE | Local merge `481bdff`; post-merge Release `-Werror` build 18/18 and CTest 4/4 |
+
+
+## LEAP-003 — G3 Memory Semantics & Epistemic Provenance
+
+Charter: `engineering/LEAP-003-CHARTER.md`. The branch is created from clean local `main` after the charter and handoff updates are committed. Scope begins with typed memory, epistemic status, provenance, temporal validity, correction/retraction, and owner-controlled retention/erasure design. No model integration or sensitive-data persistence.

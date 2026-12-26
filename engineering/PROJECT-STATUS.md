@@ -3,10 +3,10 @@
 **Snapshot:** 2026-12-26 local, LEAP-001 integrated and LEAP-002 charter opened\
 **Host:** Dell5560, Fedora Linux 45\
 **Repository:** $HOME/Projects/sovereign-intelligence\
-**Active Leap:** LEAP-002 — G3 Authority & Governance Boundary (logical governance core implemented; closure documentation/integration next)\
-**Current checkout:** `leap/002-g3-authority-governance-boundary` at `10d0040` plus uncommitted implementation work\
+**Active Leap:** LEAP-002 — G3 Authority & Governance Boundary (implementation and tests complete; local integration next)\
+**Current checkout:** `leap/002-g3-authority-governance-boundary` at `6293050`\
 **Active Leap branch:** `leap/002-g3-authority-governance-boundary`\
-**Git state:** Local `main` and active LEAP-002 branch both begin at `f15a486147fa533c1684df7c6f0c7e691f167a97747d0e2afb330aef41f49f9b`. LEAP-001 merged locally at `af79dda`. The completed LEAP-001 feature tip and pre-integration main are protected by local archive tags; a verified SHA-256 Git bundle is stored at `../sovereign-genesis-g2-closeout-20261226.bundle`. GitHub remote/tracking refs remain historical metadata only.
+**Git state:** Local `main` baseline is `f15a486`; LEAP-002 implementation is committed at `6293050` and tagged `leap-002-slice1-verified-20261226`. LEAP-001 merged locally at `af79dda`. Verified local SHA-256 bundles preserve G2 closeout and LEAP-002 slice 1; remote/tracking refs remain historical metadata only.
 **Historical source baseline:** 52e9efeb5063db34a37181d4276834d6f53908d1
 
 ## 1. Overall project completion
@@ -127,10 +127,10 @@ These are approved design requirements, not delivered capabilities.
 
 ## 9. Immediate next actions
 
-1. Complete LEAP-002 implementation record, docs traceability, self-review, and commit.
+1. Commit the LEAP-002 closure record and final project-status updates.
 2. Locally merge LEAP-002 to main and run fresh post-merge verification.
 3. Keep production identity, cryptographic receipt signing, trusted UI approval, durable audit/revocation, and external execution disabled.
-4. Continue to memory semantics and remaining G3 contracts only after LEAP-002 closure.
+4. Open the next G3 Leap only after LEAP-002 closes.
 
 ## 10. Reporting discipline
 

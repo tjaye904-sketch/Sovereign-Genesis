@@ -1,6 +1,6 @@
 # LEAP-002 — G3 Authority & Governance Boundary
 
-- **Status:** ACTIVE — charter approved by owner direction; implementation not yet accepted
+- **Status:** READY FOR LOCAL INTEGRATION — implementation, tests, documentation, and self-review evidence complete
 - **Opened:** 2026-12-26
 - **Branch:** `leap/002-g3-authority-governance-boundary`
 - **Baseline:** `f15a486147fa533c1684df7c6f0c7e691f167a97747d0e2afb330aef41f49f9b` — clean local `main` after LEAP-001 closeout
@@ -81,7 +81,8 @@ Implement the first native, model-independent authority and governance boundary 
 - [x] No executor or external side effect is introduced.
 - [x] Applicable logical cases are implemented: CT-004, CT-005, CT-006, CT-007 (session/consent/policy revalidation only), CT-008, CT-021 (typed denial codes), CT-038, and CT-045. CT-001/002/003 are exercised only through test-only session fixtures, not production identity. CT-019 covers request-issuance idempotency only, not executor side effects. CT-009, CT-015, CT-046, and all production identity/crypto/executor cases remain open.
 - [x] Fresh Release `-Werror` build, CTest 4/4, repeated CTest 50x, GCC `-fanalyzer -Werror`, and `git diff --check` pass on Dell5560/Fedora 45.
-- [ ] Documentation, known limitations, self-review, and commit evidence are complete; merge locally to `main` and post-merge verify.
+- [x] Documentation, known limitations, self-review, and implementation commit evidence are complete.
+- [ ] Merge locally to `main` and pass fresh post-merge verification.
 
 ## 7. Risks and deferred decisions
 

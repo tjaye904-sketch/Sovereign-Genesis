@@ -4,8 +4,10 @@
 - **Slice:** 1 — CPU-first in-process policy and logical authorization ledger
 - **Host:** Dell5560 / Fedora Linux 45
 - **Compiler:** GCC 16.2.1 / C++23
-- **Status:** IMPLEMENTED AND HOST-TESTED; not production-enabled
+- **Status:** IMPLEMENTED, COMMITTED, AND HOST-TESTED; not production-enabled
 - **Implementation paths:** `core/governance/`, wired through `core/CMakeLists.txt`
+- **Commit:** `629305038bad35431bff37ee506a008f26dd57e336b3f4138db33c434ffbfe27`
+- **Verification tag:** `leap-002-slice1-verified-20261226`
 - **Design:** `architecture/G3-AUTHORITY-GOVERNANCE-CONTRACTS.md`
 - **Gap inventory:** `engineering/LEAP-002-GAP-INVENTORY.md`
 - **ADRs:** ADR-0003 and ADR-0004

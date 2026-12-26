@@ -1,11 +1,12 @@
 # Sovereign Genesis — Engineering Handoff
 
-**Handoff state:** LEAP-001 / G2 is locally integrated and post-merge tested. LEAP-002 / G3 Authority & Governance Boundary is chartered and becomes the active branch after the local closeout commit.
+**Handoff state:** LEAP-001 / G2 is locally integrated and post-merge tested. LEAP-002 / G3 Authority & Governance Boundary implementation and tests are complete; local integration is the remaining closeout gate.
 **Updated:** 2026-12-26 local
 **Repository:** `$HOME/Projects/sovereign-intelligence`
 **Host:** Dell5560, Fedora Linux 45
 **Current checkout:** `leap/002-g3-authority-governance-boundary`
 **LEAP-002 branch baseline:** `f15a486147fa533c1684df7c6f0c7e691f167a97747d0e2afb330aef41f49f9b` (clean local main after LEAP-001 closeout)
+**LEAP-002 implementation commit:** `629305038bad35431bff37ee506a008f26dd57e336b3f4138db33c434ffbfe27`
 **Active branch:** `leap/002-g3-authority-governance-boundary`
 **Preserved SHA-1 source tip:** `ed4001e465c3cdbdf85be30e97d6dd7f3b08efef`
 **Historical remote:** `origin` is preserved as metadata only; no remote operation is required
@@ -93,4 +94,4 @@ Production authority-sensitive capabilities remain disabled until their authenti
 
 ## Immediate next action
 
-Complete LEAP-002 documentation and traceability, record the sanitizer-runtime limitation, perform final self-review, commit the tested implementation, and locally merge to `main` with post-merge verification. Keep production identity, cryptographic receipt, trusted UI, durable revocation, and executor disabled.
+Commit the LEAP-002 closure record, locally merge to `main`, and run fresh post-merge verification. Keep production identity, cryptographic receipt, trusted UI, durable revocation, and executor disabled.

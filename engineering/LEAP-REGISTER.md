@@ -4,11 +4,11 @@ This register is the authoritative index of Leap lifecycle state. A Leap is a bo
 
 ## Active Leap
 
-LEAP-003 — G3 Memory Semantics & Epistemic Provenance (`leap/003-g3-memory-semantics-epistemic-provenance`), chartered from local `main` at `0d7a75f`; branch creation follows the charter commit.
+LEAP-003 — G3 Memory Semantics & Epistemic Provenance (`leap/003-g3-memory-semantics-epistemic-provenance`), active on clean local baseline `69f026f6823b75293050f4ee60039908d9c9c0653b7d42e2318344f0e749096c`.
 
 | ID | Name | Branch | Baseline | Status | Closure evidence |
 |---|---|---|---|---|---|
-| LEAP-003 | G3 Memory Semantics & Epistemic Provenance | `leap/003-g3-memory-semantics-epistemic-provenance` (create after charter commit) | Local `main` `0d7a75f` | ACTIVE — chartered | `engineering/LEAP-003-CHARTER.md` |
+| LEAP-003 | G3 Memory Semantics & Epistemic Provenance | `leap/003-g3-memory-semantics-epistemic-provenance` | Local `main` `69f026f` | ACTIVE — chartered | `engineering/LEAP-003-CHARTER.md` |
 | LEAP-002 | G3 Authority & Governance Boundary | `leap/002-g3-authority-governance-boundary` (deleted after merge) | Local `main` `f15a486` | CLOSED | Merge `481bdff`; Release `-Werror` build 18/18, CTest 4/4; closure record |
 | LEAP-001 | Architecture Contracts & Threat Model | `leap/001-architecture-contracts-threat-model` (deleted after merge) | Local `main` before G2 merge | CLOSED | Merge `af79dda`; Release build 8/8, CTest 3/3; closure record |
 | LEAP-000 | Genesis Repository Governance & Baseline | `leap/000-governance-and-baseline` (deleted after merge) | Unborn `main`; one-time bootstrap exception | CLOSED | Historical SHA-256 main synchronization; Release build, CTest 3/3, object integrity, and remote refs verified |

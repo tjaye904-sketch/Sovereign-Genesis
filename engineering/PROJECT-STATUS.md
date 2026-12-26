@@ -4,9 +4,9 @@
 **Host:** Dell5560, Fedora Linux 45\
 **Repository:** $HOME/Projects/sovereign-intelligence\
 **Active Leap:** LEAP-003 — G3 Memory Semantics & Epistemic Provenance (chartered; branch creation follows charter commit)\
-**Current checkout:** local `main` at `0d7a75f`\
-**Active Leap branch:** `leap/003-g3-memory-semantics-epistemic-provenance` (created after charter commit)\
-**Git state:** Local `main` HEAD is `0d7a75f`; LEAP-002 is integrated at `481bdff` and its completed feature branch has been deleted after archive tagging and verified local bundles. Verified SHA-256 bundles preserve G2 and LEAP-002 history; remote/tracking refs remain historical metadata only.
+**Current checkout:** `leap/003-g3-memory-semantics-epistemic-provenance` at `69f026f`\
+**Active Leap branch:** `leap/003-g3-memory-semantics-epistemic-provenance`\
+**Git state:** Local `main` and active LEAP-003 branch begin at `69f026f`; LEAP-002 is integrated at `481bdff` and its completed feature branch has been deleted after archive tagging and verified local bundles. Verified SHA-256 bundles preserve G2 and LEAP-002 history; remote/tracking refs remain historical metadata only.
 **Historical source baseline:** 52e9efeb5063db34a37181d4276834d6f53908d1
 
 ## 1. Overall project completion
@@ -27,7 +27,7 @@ This is an equal-weighted requirements-maturity proxy, not yet the criticality/d
 
 ## 2. Session-start findings and current repository state
 
-- Current checkout is local `main` at `0d7a75f`; LEAP-000, LEAP-001, and LEAP-002 are closed. LEAP-001 G2 closure is integrated at `af79dda`; LEAP-002 authority/governance is integrated at `481bdff`; both passed fresh post-merge Release builds and CTest. LEAP-003 is chartered as the next active Leap.
+- Current checkout is `leap/003-g3-memory-semantics-epistemic-provenance` at baseline `69f026f`; LEAP-000, LEAP-001, and LEAP-002 are closed. LEAP-001 G2 closure is integrated at `af79dda`; LEAP-002 authority/governance is integrated at `481bdff`; both passed fresh post-merge Release builds and CTest. LEAP-003 is chartered as the next active Leap.
 - Initial inspection found one worktree, no stashes, and a clean LEAP-001 feature branch. That branch was locally merged, then deleted after a verified Git bundle and preservation tags were created. One clean worktree now holds LEAP-002.
 - The canonical local repository is SHA-256. The historical remote-tracking main remains at `4963cbbc`; it is not the active integration target. Local `main` includes G2 closure at `af79dda`. The original SHA-1 repository is retained as a separate local archive; see `engineering/GIT-OBJECT-FORMAT-MIGRATION.md`.
 - Local Git author identity is configured and commits are made locally.

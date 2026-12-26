@@ -1,8 +1,8 @@
 # LEAP-003 — G3 Memory Semantics & Epistemic Provenance
 
 - **Status:** CHARTERED — implementation has not started
-- **Baseline:** local `main` at `0d7a75fc1f21fa60673a3d65ea0e2bfff51b4b6d851de4f2a918429d4edd4c12` after LEAP-002 closure
-- **Planned branch:** `leap/003-g3-memory-semantics-epistemic-provenance`
+- **Baseline:** local `main` at `69f026f6823b75293050f4ee60039908d9c9c0653b7d42e2318344f0e749096c` after LEAP-002 closure and LEAP-003 charter commit
+- **Active branch:** `leap/003-g3-memory-semantics-epistemic-provenance`
 - **Platform:** Dell5560 / Fedora Linux 45
 - **Resource posture:** CPU-first, bounded, C++23, no model/GPU/network dependency
 - **Parent architecture:** `architecture/COGNITIVE-ARCHITECTURE-FOUNDATION.md`

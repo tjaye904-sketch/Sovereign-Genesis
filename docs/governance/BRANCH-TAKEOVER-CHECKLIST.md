@@ -10,7 +10,7 @@ An open Leap branch found at session start is presumed to be the active unfinish
 - [ ] Record inherited completed work, incomplete work, risks, blockers, and remaining acceptance criteria.
 - [ ] Preserve existing work and continue the same branch/worktree.
 - [ ] Finish the original Leap scope without duplicating it on another branch.
-- [ ] Run required tests and independent review; record exact commands and results.
+- [ ] Run required tests and documented project self-review; record exact commands and results. Independent review is not required.
 - [ ] Update handoff, Leap register, status, architecture, requirements, implementation records, and verification documents as applicable.
 - [ ] Commit, merge to main, verify integrated main, synchronize remote, and clean up only after preservation is proven.
 

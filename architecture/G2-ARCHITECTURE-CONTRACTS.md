@@ -329,7 +329,7 @@ Background work is low priority, cancellable, resumable, and quiet-hours aware. 
 3. Unknown principal/action/resource/policy/version/capability means deny.
 4. Owner approval is exact, visible, scoped, expiring, revocable where applicable, and revalidated at execution.
 5. External content cannot rewrite policy, memory rules, system prompts, credentials, or constitutional artifacts.
-6. Protected policy and constitutional changes require proposal, impact analysis, independent review, explicit owner approval, versioned adoption, and tests.
+6. Protected policy and constitutional changes require proposal, impact analysis, documented project self-review, relevant tests, explicit owner approval, and versioned adoption. Independent review is not required under the owner project-wide verification decision dated 2026-12-26.
 7. New devices and peer nodes begin quarantined; trust is individual and revocable.
 8. Audit is privacy-minimizing and required before/after protected operations; audit failure blocks dependent actions.
 9. Failure and uncertainty reduce authority; they never silently widen it.

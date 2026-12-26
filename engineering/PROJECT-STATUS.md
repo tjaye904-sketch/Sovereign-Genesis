@@ -3,10 +3,10 @@
 **Snapshot:** 2026-12-26 local, LEAP-001 integrated and LEAP-002 charter opened\
 **Host:** Dell5560, Fedora Linux 45\
 **Repository:** $HOME/Projects/sovereign-intelligence\
-**Active Leap:** LEAP-002 — G3 Authority & Governance Boundary\
-**Current checkout:** `main` — LEAP-002 branch creation follows the closeout commit\
-**Active Leap branch:** `leap/002-g3-authority-governance-boundary` (chartered; branch creation follows closeout commit)\
-**Git state:** Local SHA-256 `main` includes LEAP-001 at merge commit `af79dda34976c53237a33027f04be9b53961e24b11e01bd0691c4e8837bc9816`. Local preservation tags protect the pre-merge main and G2 feature tip. GitHub remote/tracking refs are retained as historical metadata; no remote synchronization is required or performed.
+**Active Leap:** LEAP-002 — G3 Authority & Governance Boundary (implementation and tests complete; local integration next)\
+**Current checkout:** `leap/002-g3-authority-governance-boundary` at `6293050`\
+**Active Leap branch:** `leap/002-g3-authority-governance-boundary`\
+**Git state:** Local `main` baseline is `f15a486`; LEAP-002 implementation is committed at `6293050` and tagged `leap-002-slice1-verified-20261226`. LEAP-001 merged locally at `af79dda`. Verified local SHA-256 bundles preserve G2 closeout and LEAP-002 slice 1; remote/tracking refs remain historical metadata only.
 **Historical source baseline:** 52e9efeb5063db34a37181d4276834d6f53908d1
 
 ## 1. Overall project completion
@@ -20,20 +20,20 @@ This score measures the maturity of the 28 registered top-level requirements, no
 - IMPLEMENTING = 35 points: a partial implementation or evidence exists, but the full requirement remains open.
 - VERIFIED = 100 points: all requirement acceptance criteria have been tested and evidence reviewed.
 
-Session-start calculation: 5 DESIGN, 7 IMPLEMENTING, 16 PLANNED, 0 VERIFIED.\
-(5 × 10 + 7 × 35 + 16 × 0) / 28 = 10.54%, rounded to **11%**.
+Session-start calculation: 4 DESIGN, 8 IMPLEMENTING, 16 PLANNED, 0 VERIFIED.\
+(4 × 10 + 8 × 35 + 16 × 0) / 28 = 11.43%, rounded to **11%**.
 
 This is an equal-weighted requirements-maturity proxy, not yet the criticality/dependency-weighted project score required by the long-term governance standard. Do not compare it with a future weighted score without documenting the methodology change. No top-level requirement is currently VERIFIED, even though a narrow implementation slice has passing tests. Code volume, document count, and commit count are not progress measures.
 
 ## 2. Session-start findings and current repository state
 
-- Current checkout is local `main`; LEAP-000 and LEAP-001 are closed. LEAP-001 G2 closure is integrated at `af79dda`; fresh post-merge Release build and CTest passed. LEAP-002 is chartered as the active Leap.
-- Initial inspection found one worktree, no stashes, and a clean LEAP-001 feature branch. LEAP-001 is now locally integrated; preservation tags protect the pre-integration main and feature tip.
-- The canonical repository is SHA-256. The fetched remote main is at PR #1 merge commit `4963cbbc`; the local fetch verified the merged feature tip is an ancestor of main. The original SHA-1 repository is retained as a separate local archive; see `engineering/GIT-OBJECT-FORMAT-MIGRATION.md` for the complete commit map.
+- Current checkout is `leap/002-g3-authority-governance-boundary` at `10d0040` plus uncommitted implementation work; LEAP-000 and LEAP-001 are closed. LEAP-001 G2 closure is integrated at `af79dda`; fresh post-merge Release build and CTest passed. LEAP-002 is the active Leap.
+- Initial inspection found one worktree, no stashes, and a clean LEAP-001 feature branch. That branch was locally merged, then deleted after a verified Git bundle and preservation tags were created. One clean worktree now holds LEAP-002.
+- The canonical local repository is SHA-256. The historical remote-tracking main remains at `4963cbbc`; it is not the active integration target. Local `main` includes G2 closure at `af79dda`. The original SHA-1 repository is retained as a separate local archive; see `engineering/GIT-OBJECT-FORMAT-MIGRATION.md`.
 - Local Git author identity is configured and commits are made locally.
 - A pre-change recovery archive exists outside the repository: ../sovereign-intelligence-recovery/bootstrap-before-governance-2026-12-26.tar.gz. SHA-256: d3a7f583092cb1e51c39275ecb8d53e12cc802d9d2d19ba24bbdf559b7cec5ed.
 - The historical source clone at ~/Projects/sovereign-archives/sovereign-os-github/sovereign-os has main and origin/main at the historical source baseline. It is a preserved source reference, not the Genesis remote.
-- The connected GitHub identity is `tjaye904-sketch`. SSH authentication from the Dell BCD execution context succeeds; canonical `origin` is the SHA-256 repository. PR #1 integrated the initial LEAP-001 design snapshot to main; owner-decision and closure corrections on the feature branch still require a separate integration path.
+- GitHub access is intentionally outside the current workflow. Existing remote refs are retained as historical metadata; no fetch, push, PR, or remote approval is required.
 - A different public repository named Sovereign-Technology/Sovereign-os was previously identified as unrelated; do not use it as the Genesis remote.
 - The imported historical source carries an MIT license at implementation/upstream/LICENSE. The license for the new Genesis repository remains an owner decision before public release.
 
@@ -84,7 +84,7 @@ The current test set is narrow. It does not qualify the complete cognitive archi
 | G0 — Founding design baseline | Materially established; LEAP-000 CLOSED | Subsequent architecture and capability Leaps remain planned |
 | G1 — Recovery and provenance inventory | Recovery/source inventory materially established | Resolve remaining documented audit discrepancies before any migration use |
 | G2 — Architecture contracts and threat model | OWNER-ACCEPTED design baseline; D1–D4 owner decisions recorded; 46-case contract plan accepted; 18 components, 26 threats and traceability statically validated | Implementation and execution of the 46 cases belong to dependent Leaps; protocol details remain deferred to bounded ADRs; independent review not required under the owner project-wide verification decision |
-| G3 — Platform-independent core skeleton | Partial implementation; persistence slice 1 implemented and host-tested | LEAP-002 authority/governance boundary, memory semantics, event/task contracts, adapter contracts, broader tests |
+| G3 — Platform-independent core skeleton | Persistence slice 1 and logical governance slice implemented and host-tested | Production identity/crypto, trusted approval, durable audit/revocation, memory semantics, event/task contracts, adapter contracts, broader tests |
 | G4 — Bootable presence prototype | Not started | Native GUI, persistent Presence, boot path, avatar host, recovery mode |
 | G5 — Continuous intelligence and curiosity | Not started | Scheduler, inquiry lifecycle, budgets, provenance-aware learning, interruption/resumption |
 | G6 — World observation and owner engagement | Not started | Authorized connectors, verification pipeline, consent and quiet-hours controls |
@@ -119,7 +119,7 @@ These are approved design requirements, not delivered capabilities.
 
 - No LEAP-000 closure blocker remains. The original SHA-1 history is preserved locally and the complete old-to-new commit mapping is tracked in the repository.
 - The historical source clone is not the Genesis remote and must not be overwritten or repurposed without an explicit migration plan. The imported historical source carries an MIT license in implementation/upstream/LICENSE; the new Genesis repository license remains an owner decision and must be resolved before public release.
-- G3 slice 1 is a narrow persistence implementation, committed in the Genesis baseline and host-tested. Its current API does not implement the G2 authority, consent, policy, or execution contracts.
+- G3 now has two narrow slices: persistence (`core/cognitive_substrate/`) and a logical in-process governance core (`core/governance/`). The latter is default-deny and host-tested but is not production authentication, cryptographic authorization, durable revocation, audit qualification, or an executor.
 - Historical recovery audit records unresolved host-state backup size/hash mismatch and contradictory old deployment-state documentation; do not use the suspect image for restore or infer deployment state from it.
 - G2 architecture contracts, component catalog, threat model, owner-decision record, and 46-case contract test plan are owner-accepted in LEAP-001. D1–D4 are approved (D1=B, D2=B, D3=B, D4=D) as of 2026-12-26. Independent review is not required by owner decision; project-owned tests and documented self-review are the acceptance standard. Fresh clean Release build and CTest 3/3 passed; the 46 contract cases remain proposed tests for later implementation, not executed evidence.
 - GitHub remote refs are retained only as historical metadata; all current development and integration are local by owner direction. The new Genesis repository license remains an owner decision before any public release.
@@ -127,10 +127,10 @@ These are approved design requirements, not delivered capabilities.
 
 ## 9. Immediate next actions
 
-1. Commit the LEAP-001 local closeout documentation and clean its completed feature branch while retaining preservation tags.
-2. Create LEAP-002 from verified local `main`.
-3. Implement a CPU-first authority/governance boundary with no executor, model dependency, or autonomous side effects; keep unresolved cryptographic protocols deferred to bounded ADRs.
-4. Preserve the original SHA-1 repository archive and migration map as long-term recovery evidence.
+1. Commit the LEAP-002 closure record and final project-status updates.
+2. Locally merge LEAP-002 to main and run fresh post-merge verification.
+3. Keep production identity, cryptographic receipt signing, trusted UI approval, durable audit/revocation, and external execution disabled.
+4. Open the next G3 Leap only after LEAP-002 closes.
 
 ## 10. Reporting discipline
 

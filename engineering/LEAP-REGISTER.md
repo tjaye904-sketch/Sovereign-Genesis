@@ -4,7 +4,7 @@ This register is the authoritative index of Leap lifecycle state. A Leap is a bo
 
 ## Active Leap
 
-LEAP-002 — G3 Authority & Governance Boundary (`leap/002-g3-authority-governance-boundary`), charter opened from locally verified `main`.
+LEAP-002 — G3 Authority & Governance Boundary (`leap/002-g3-authority-governance-boundary`), active on clean local baseline `f15a486147fa533c1684df7c6f0c7e691f167a97747d0e2afb330aef41f49f9b`.
 
 | ID | Name | Branch | Baseline | Status | Closure evidence |
 |---|---|---|---|---|---|
@@ -72,9 +72,9 @@ LEAP-001 is closed; the active LEAP-002 charter is `engineering/LEAP-002-CHARTER
 
 | Part | Scope | Status | Evidence / exit condition |
 |---|---|---|---|
-| 002.1 | Cognitive persistence API and authority gap inventory | PLANNED | Explicit non-authority boundary and gap map |
-| 002.2 | Typed authority/session/consent/policy/approval/grant/receipt contracts | PLANNED | Versioned platform-neutral contracts |
-| 002.3 | Bounded ADRs for deferred identity and cryptographic protocols | PLANNED | Required-now vs deferred decisions documented |
-| 002.4 | CPU-first governance/authorization core | PLANNED | Default-deny, exact-scope, expiry, revocation, revalidation |
-| 002.5 | Contract, negative, concurrency, replay, and failure tests | PLANNED | Applicable G2 CT cases pass |
-| 002.6 | Documentation, self-review, and local integration | PLANNED | Release build, CTest, traceability, commit, local main verification |
+| 002.1 | Cognitive persistence API and authority gap inventory | COMPLETE | `engineering/LEAP-002-GAP-INVENTORY.md` |
+| 002.2 | Typed authority/session/consent/policy/approval/grant/receipt contracts | COMPLETE | `architecture/G3-AUTHORITY-GOVERNANCE-CONTRACTS.md` |
+| 002.3 | Bounded ADRs for deferred identity and cryptographic protocols | COMPLETE | ADR-0003 in-process boundary; ADR-0004 production crypto deferral |
+| 002.4 | CPU-first governance/authorization core | COMPLETE | `core/governance/`; no model/network/OS-specific dependency; no executor |
+| 002.5 | Contract, negative, concurrency, replay, and failure tests | COMPLETE | 15 governance scenarios; Release `-Werror` CTest 4/4; 50 repeated runs; GCC `-fanalyzer -Werror` CTest 4/4; CT-019 only partial |
+| 002.6 | Documentation, self-review, and local integration | IN PROGRESS | Closure record complete; local merge and post-merge verification pending |

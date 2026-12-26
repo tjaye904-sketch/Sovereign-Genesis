@@ -1,12 +1,13 @@
 # Sovereign Genesis — Engineering Handoff
 
-**Handoff state:** LEAP-001 / G2 is locally integrated and post-merge tested. LEAP-002 / G3 Authority & Governance Boundary is chartered and becomes the active branch after the local closeout commit.
+**Handoff state:** LEAP-001 / G2 is locally integrated and post-merge tested. LEAP-002 / G3 Authority & Governance Boundary implementation and tests are complete; local integration is the remaining closeout gate.
 **Updated:** 2026-12-26 local
 **Repository:** `$HOME/Projects/sovereign-intelligence`
 **Host:** Dell5560, Fedora Linux 45
-**Current checkout:** local `main`
-**Local main baseline:** `af79dda34976c53237a33027f04be9b53961e24b11e01bd0691c4e8837bc9816` (LEAP-001 merge)
-**Next branch:** `leap/002-g3-authority-governance-boundary`
+**Current checkout:** `leap/002-g3-authority-governance-boundary`
+**LEAP-002 branch baseline:** `f15a486147fa533c1684df7c6f0c7e691f167a97747d0e2afb330aef41f49f9b` (clean local main after LEAP-001 closeout)
+**LEAP-002 implementation commit:** `629305038bad35431bff37ee506a008f26dd57e336b3f4138db33c434ffbfe27`
+**Active branch:** `leap/002-g3-authority-governance-boundary`
 **Preserved SHA-1 source tip:** `ed4001e465c3cdbdf85be30e97d6dd7f3b08efef`
 **Historical remote:** `origin` is preserved as metadata only; no remote operation is required
 **Historical source baseline:** `52e9efeb5063db34a37181d4276834d6f53908d1`
@@ -52,14 +53,24 @@ Historical upstream remains quarantined under `implementation/upstream/`; 689 so
 **LEAP-002 — G3 Authority & Governance Boundary**
 
 Charter: `engineering/LEAP-002-CHARTER.md`.
-Branch: `leap/002-g3-authority-governance-boundary` (create from clean local `main` after the LEAP-001 closeout commit).
+Branch: `leap/002-g3-authority-governance-boundary`, created from clean local `main` at `f15a486`.
 Objective: implement a CPU-first, model-independent authority/governance boundary that separates cognition and proposals from authentication, consent, policy decisions, owner approval, scoped grants, and authorization receipts. No executor or external side effect is in scope.
 
-### Included
+### Completed design work
 
-- Inventory the current cognitive persistence API and authority gaps.
-- Define typed platform-neutral contracts for principal/session context, request identity, consent, policy, owner approval, grants, receipts, revocation, and revalidation.
-- Implement a bounded CPU-only policy/authorization core with default-deny and fail-closed semantics.
+- `engineering/LEAP-002-GAP-INVENTORY.md` documents the existing persistence API, build graph, test coverage, and authority gaps.
+- `architecture/G3-AUTHORITY-GOVERNANCE-CONTRACTS.md` defines typed platform-neutral contracts, invariants, state transitions, error semantics, and G2 test mapping.
+- `decisions/ADR-0003-g3-authority-core-boundary.md` selects a separate in-process CPU-first library for this bounded slice.
+- `decisions/ADR-0004-g3-production-receipt-crypto-deferral.md` defers production cryptographic receipts and key lifecycle.
+
+### Implemented slice
+
+- `core/governance/` provides typed session/request/consent/approval/receipt contracts, default-deny policy, exact resource/scope allow-lists, expiry, revocation, one-use consumption, request idempotency, and concurrency serialization.
+- Test evidence: `implementation/G3-AUTHORITY-GOVERNANCE-RECORD.md`.
+
+### Remaining closure scope
+
+- Complete implementation record, G2 traceability, self-review, and commit.
 - Add deterministic positive, negative, expiry, revocation, concurrency, replay, and failure tests mapped to applicable G2 CT cases.
 
 ### Excluded
@@ -83,4 +94,4 @@ Production authority-sensitive capabilities remain disabled until their authenti
 
 ## Immediate next action
 
-Commit the LEAP-001 local closeout/governance updates on `main`, remove the completed LEAP-001 feature branch while retaining its archive tag, then create `leap/002-g3-authority-governance-boundary` from the resulting clean local `main`.
+Commit the LEAP-002 closure record, locally merge to `main`, and run fresh post-merge verification. Keep production identity, cryptographic receipt, trusted UI, durable revocation, and executor disabled.

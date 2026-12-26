@@ -1,9 +1,9 @@
 # LEAP-002 — G3 Authority & Governance Boundary
 
-- **Status:** ACTIVE — charter approved by owner direction; implementation not yet accepted
+- **Status:** READY FOR LOCAL INTEGRATION — implementation, tests, documentation, and self-review evidence complete
 - **Opened:** 2026-12-26
 - **Branch:** `leap/002-g3-authority-governance-boundary`
-- **Baseline:** local `main` after LEAP-001 closeout
+- **Baseline:** `f15a486147fa533c1684df7c6f0c7e691f167a97747d0e2afb330aef41f49f9b` — clean local `main` after LEAP-001 closeout
 - **Host:** Dell5560, Fedora Linux 45
 - **Roadmap alignment:** G3 — platform-independent core skeleton
 - **Accountable lead:** Sovereign Genesis engineering coordinator
@@ -63,25 +63,26 @@ Implement the first native, model-independent authority and governance boundary 
 
 | Part | Scope | Exit evidence | Status |
 |---|---|---|---|
-| 002.1 | API and architecture gap inventory | API inspection, authority gaps, dependency map | PLANNED |
-| 002.2 | Typed authority contracts and state transitions | Versioned contract specification and invariants | PLANNED |
-| 002.3 | Deferred protocol ADRs | Explicitly identify which protocol choices are required now vs. safely deferred | PLANNED |
-| 002.4 | CPU-first policy/authorization implementation | Library builds without model/network/OS-specific dependency | PLANNED |
-| 002.5 | Focused tests and G2 traceability | Applicable positive/negative/concurrency/failure cases pass | PLANNED |
+| 002.1 | API and architecture gap inventory | `engineering/LEAP-002-GAP-INVENTORY.md`; public API, tests, CMake graph, G2 contracts inspected | COMPLETE |
+| 002.2 | Typed authority contracts and state transitions | `architecture/G3-AUTHORITY-GOVERNANCE-CONTRACTS.md`; invariants, types, state model, errors and tests mapped | COMPLETE |
+| 002.3 | Deferred protocol ADRs | `decisions/ADR-0003-g3-authority-core-boundary.md` and `ADR-0004-g3-production-receipt-crypto-deferral.md` | COMPLETE |
+| 002.4 | CPU-first policy/authorization implementation | `core/governance/`; separate static library, exact resource/scope policy, logical receipt ledger, no executor | COMPLETE |
+| 002.5 | Focused tests and G2 traceability | 15 governance scenarios; Release `-Werror` CTest 4/4; repeated 50x; GCC `-fanalyzer -Werror` CTest 4/4 | COMPLETE |
 | 002.6 | Documentation, self-review, and local integration | Clean Release build, CTest, `git diff --check`, evidence record, local main verification | PLANNED |
 
 ## 6. Acceptance and exit criteria
 
-- [ ] Public API prevents ordinary cognition callers from minting authenticated session, approval, grant, or receipt objects.
-- [ ] Request digest and exact scope bind policy decision, consent, approval, grant, and receipt.
-- [ ] Unknown, expired, revoked, stale-policy, malformed, replayed, or mismatched evidence fails closed.
-- [ ] Concurrent issue/revoke/consume tests prove no duplicate or widened authorization.
-- [ ] Cognitive persistence remains an evidence store, not an authority source.
-- [ ] Test-only fixtures are excluded from production targets.
-- [ ] No executor or external side effect is introduced.
-- [ ] Applicable G2 contract tests are implemented and pass; unimplemented cases remain explicitly open.
-- [ ] Fresh Release build, CTest, static checks, and traceability audit pass on Dell5560/Fedora 45.
-- [ ] Documentation, known limitations, self-review, and commit evidence are complete; merged locally to `main` and post-merge verified.
+- [x] Public API prevents ordinary cognition callers from minting authenticated session, approval, grant, or receipt objects; only the guarded test fixture can construct test evidence.
+- [x] Exact canonical request-value equality and scope bind policy decision, consent, approval, and receipt; cryptographic digest/signature is explicitly deferred.
+- [x] Unknown, expired, revoked, stale-policy, malformed, replayed, or mismatched evidence fails closed in the logical in-process core.
+- [x] Concurrent approval isolation, one-use consumption, and revoke/consume serialization tests pass.
+- [x] Cognitive persistence remains an evidence store, not an authority source; `CognitiveStore` is unchanged.
+- [x] Test-only fixtures are excluded from the production static library and compiled only into the test executable.
+- [x] No executor or external side effect is introduced.
+- [x] Applicable logical cases are implemented: CT-004, CT-005, CT-006, CT-007 (session/consent/policy revalidation only), CT-008, CT-021 (typed denial codes), CT-038, and CT-045. CT-001/002/003 are exercised only through test-only session fixtures, not production identity. CT-019 covers request-issuance idempotency only, not executor side effects. CT-009, CT-015, CT-046, and all production identity/crypto/executor cases remain open.
+- [x] Fresh Release `-Werror` build, CTest 4/4, repeated CTest 50x, GCC `-fanalyzer -Werror`, and `git diff --check` pass on Dell5560/Fedora 45.
+- [x] Documentation, known limitations, self-review, and implementation commit evidence are complete.
+- [ ] Merge locally to `main` and pass fresh post-merge verification.
 
 ## 7. Risks and deferred decisions
 

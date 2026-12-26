@@ -1,6 +1,6 @@
 # LEAP-003 — G3 Memory Semantics & Epistemic Provenance Closure Record
 
-- **Status:** READY FOR LOCAL INTEGRATION — typed domain slice, tests, documentation, and self-review complete
+- **Status:** CLOSED — locally integrated into `main`; post-merge Release build and CTest passed
 - **Branch:** `leap/003-g3-memory-semantics-epistemic-provenance`
 - **Baseline:** local `main` `69f026f6823b75293050f4ee60039908d9c9c0653b7d42e2318344f0e749096c`
 - **Implementation commit:** `40c2445154641db9e532c6739fcb35f53ab97c587ad6dad38362f4540162791b`
@@ -66,4 +66,13 @@ Project-owned automated tests, objective checks, and documented self-review are 
 
 ## 6. Local integration evidence
 
-Pending: merge this branch into local `main`, run a fresh post-merge Release `-Werror` build and CTest, update the merge commit/main HEAD below, and then mark LEAP-003 CLOSED. Remote synchronization is intentionally not performed under the owner local-only workflow decision.
+- Local no-fast-forward merge commit: `ff01162fbfbcddee61faa7b0987fdee1908eab8f52c37316534a8c650b5f4c2a`.
+- Verified local `main` HEAD after merge: `ff01162fbfbcddee61faa7b0987fdee1908eab8f52c37316534a8c650b5f4c2a`.
+- Fresh post-merge Release `-Werror` configure/build: PASS, 28/28 build steps.
+- Fresh post-merge CTest: PASS, 5/5 (`cognitive_store_tests`, process writer, process reader, `governance_tests`, `memory_tests`).
+- `git diff --check`: PASS.
+- LEAP-003 feature branch is removed locally after preservation tags and verified bundles are established.
+- Local closeout bundle: `../sovereign-genesis-leap003-closeout-20261226.bundle`; SHA-256 `820334e9b6fc57cb95ee8dd0cc6d811334f1fae7e9958f3bf1cd10612ae89a0c`.
+- Remote synchronization was intentionally not performed. Existing remote configuration and tracking refs are preserved as historical metadata only.
+
+LEAP-003 is CLOSED on local `main`. Persistent memory, retrieval, production source validation, calibrated confidence, physical erasure, and live ingestion remain explicitly deferred.

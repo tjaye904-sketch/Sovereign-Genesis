@@ -4,11 +4,11 @@ This register is the authoritative index of Leap lifecycle state. A Leap is a bo
 
 ## Active Leap
 
-LEAP-003 — G3 Memory Semantics & Epistemic Provenance (`leap/003-g3-memory-semantics-epistemic-provenance`), active on clean local baseline `69f026f6823b75293050f4ee60039908d9c9c0653b7d42e2318344f0e749096c`.
+No active Leap between LEAP-003 closure and opening the next charter. LEAP-003 is closed; the next G3 boundary is event/task lifecycle contracts.
 
 | ID | Name | Branch | Baseline | Status | Closure evidence |
 |---|---|---|---|---|---|
-| LEAP-003 | G3 Memory Semantics & Epistemic Provenance | `leap/003-g3-memory-semantics-epistemic-provenance` | Local `main` `69f026f` | ACTIVE — chartered | `engineering/LEAP-003-CHARTER.md` |
+| LEAP-003 | G3 Memory Semantics & Epistemic Provenance | `leap/003-g3-memory-semantics-epistemic-provenance` (deleted after merge) | Local `main` `69f026f` | CLOSED | Merge `ff01162`; Release `-Werror` build 28/28, CTest 5/5; closure record |
 | LEAP-002 | G3 Authority & Governance Boundary | `leap/002-g3-authority-governance-boundary` (deleted after merge) | Local `main` `f15a486` | CLOSED | Merge `481bdff`; Release `-Werror` build 18/18, CTest 4/4; closure record |
 | LEAP-001 | Architecture Contracts & Threat Model | `leap/001-architecture-contracts-threat-model` (deleted after merge) | Local `main` before G2 merge | CLOSED | Merge `af79dda`; Release build 8/8, CTest 3/3; closure record |
 | LEAP-000 | Genesis Repository Governance & Baseline | `leap/000-governance-and-baseline` (deleted after merge) | Unborn `main`; one-time bootstrap exception | CLOSED | Historical SHA-256 main synchronization; Release build, CTest 3/3, object integrity, and remote refs verified |
@@ -27,6 +27,8 @@ LEAP-003 — G3 Memory Semantics & Epistemic Provenance (`leap/003-g3-memory-sem
 
 ## Completed Leaps
 
+- **LEAP-003 — G3 Memory Semantics & Epistemic Provenance** — CLOSED 2026-12-26. Implementation commit `40c2445`; local merge `ff01162`; post-merge Release `-Werror` build 28/28 and CTest 5/5 passed. Evidence: `engineering/LEAP-003-CLOSURE-RECORD.md` and `implementation/G3-MEMORY-EPISTEMIC-RECORD.md`.
+
 - **LEAP-002 — G3 Authority & Governance Boundary** — CLOSED 2026-12-26. Implementation commit `6293050`; local merge commit `481bdff`; fresh post-merge Release `-Werror` build 18/18 and CTest 4/4 passed. Evidence: `engineering/LEAP-002-CLOSURE-RECORD.md` and `implementation/G3-AUTHORITY-GOVERNANCE-RECORD.md`.
 
 - **LEAP-001 — Architecture Contracts & Threat Model** — CLOSED 2026-12-26. G2 owner-accepted design; local merge `af79dda34976c53237a33027f04be9b53961e24b11e01bd0691c4e8837bc9816`; post-merge Release build 8/8 and CTest 3/3 passed. Remote synchronization intentionally omitted. Evidence: `engineering/LEAP-001-CLOSURE-RECORD.md`.
@@ -35,7 +37,7 @@ LEAP-003 — G3 Memory Semantics & Epistemic Provenance (`leap/003-g3-memory-sem
 
 ## Planned roadmap alignment
 
-LEAP-000, LEAP-001, and LEAP-002 are closed. LEAP-003 is the active charter; it begins with memory/persistence and retention/erasure inventory. The existing G0–G9 Genesis roadmap remains the high-level capability roadmap. Each approved roadmap milestone is delivered as a Leap with its own branch and decomposed parts. LEAP-000 is a one-time repository bootstrap/governance Leap required to establish the delivery controls before the numbered capability Leaps proceed.
+LEAP-000 through LEAP-003 are closed. LEAP-004 will define the next event/task lifecycle boundary. The existing G0–G9 Genesis roadmap remains the high-level capability roadmap. Each approved roadmap milestone is delivered as a Leap with its own branch and decomposed parts. LEAP-000 is a one-time repository bootstrap/governance Leap required to establish the delivery controls before the numbered capability Leaps proceed.
 
 
 ### LEAP-001 required parts
@@ -99,4 +101,4 @@ Charter: `engineering/LEAP-003-CHARTER.md`; closure evidence: `engineering/LEAP-
 | 003.3 | Epistemic invariants and transitions | COMPLETE | Contract sections 2–8 define status, evidence, confidence, conflict, correction, and temporal rules |
 | 003.4 | Retention/erasure ADR | COMPLETE | ADR-0005 defers persistence until owner-controlled erasure is designed and tested |
 | 003.5 | CPU-first typed memory library | COMPLETE | `core/memory/`; 16 deterministic scenarios; no storage/model/network dependency |
-| 003.6 | Verification and local integration | IN PROGRESS | Release `-Werror` 28/28, CTest 5/5 repeated 50x; analyzer 28/28 and CTest 5/5; local merge pending |
+| 003.6 | Verification and local integration | COMPLETE | Local merge `ff01162`; post-merge Release `-Werror` 28/28 and CTest 5/5; pre-merge tests repeated 50x and GCC analyzer passed |

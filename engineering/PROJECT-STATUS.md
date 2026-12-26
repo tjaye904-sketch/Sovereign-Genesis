@@ -1,12 +1,12 @@
 # Sovereign Genesis — Project Development & Completion Status
 
-**Snapshot:** 2026-12-26 local, LEAP-002 integrated and LEAP-003 memory-domain slice implemented\
+**Snapshot:** 2026-12-26 local, LEAP-002 and LEAP-003 integrated and closed\
 **Host:** Dell5560, Fedora Linux 45\
 **Repository:** $HOME/Projects/sovereign-intelligence\
-**Active Leap:** LEAP-003 — G3 Memory Semantics & Epistemic Provenance (typed domain slice implemented; local integration next)\
-**Current checkout:** `leap/003-g3-memory-semantics-epistemic-provenance` at `40c2445`\
-**Active Leap branch:** `leap/003-g3-memory-semantics-epistemic-provenance`\
-**Git state:** Local `main` baseline is `69f026f`; LEAP-003 implementation is committed at `40c2445`, tagged `leap-003-slice1-verified-20261226`, and preserved in a verified SHA-256 bundle. LEAP-002 is integrated at `481bdff`; completed feature branches are deleted after archive tagging and local bundles. Remote/tracking refs remain historical metadata only.
+**Active Leap:** None — LEAP-003 closed; LEAP-004 is the next G3 boundary to charter\
+**Current checkout:** local `main` at `ff01162`\
+**Active Leap branch:** none; next branch will be `leap/004-g3-event-task-lifecycle`\
+**Git state:** Local `main` HEAD is `ff01162`; LEAP-003 implementation is committed at `40c2445`, integrated at `ff01162`, tagged `leap-003-slice1-verified-20261226`, and preserved in verified SHA-256 bundles. LEAP-002 is integrated at `481bdff`. Completed feature branches are deleted after archive tagging and local bundles. Remote/tracking refs remain historical metadata only.
 **Historical source baseline:** 52e9efeb5063db34a37181d4276834d6f53908d1
 
 ## 1. Overall project completion
@@ -127,10 +127,10 @@ These are approved design requirements, not delivered capabilities.
 
 ## 9. Immediate next actions
 
-1. Complete LEAP-003 closure record and local integration evidence.
-2. Locally merge LEAP-003 to `main` and run fresh post-merge Release build/CTest.
-3. Keep persistence integration and sensitive-data storage deferred until deletion semantics are safe.
-4. Open the next G3 boundary only after LEAP-003 closes.
+1. Remove the completed LEAP-003 feature branch after confirming its archive tag and recovery bundle.
+2. Charter LEAP-004 — G3 Event & Task Lifecycle Contracts from verified local `main`.
+3. Keep production identity, trusted approval UI, persistent memory/erasure, and external execution disabled until their contracts and tests are ready.
+4. Preserve the original SHA-1 archive and historical upstream source.
 
 ## 10. Reporting discipline
 

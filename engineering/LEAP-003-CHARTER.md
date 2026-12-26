@@ -1,6 +1,6 @@
 # LEAP-003 — G3 Memory Semantics & Epistemic Provenance
 
-- **Status:** READY FOR LOCAL INTEGRATION — implementation, tests, documentation, and self-review complete
+- **Status:** CLOSED — all in-scope criteria met, locally integrated, and post-merge verified
 - **Baseline:** local `main` at `69f026f6823b75293050f4ee60039908d9c9c0653b7d42e2318344f0e749096c` after LEAP-002 closure and LEAP-003 charter commit
 - **Active branch:** `leap/003-g3-memory-semantics-epistemic-provenance`
 - **Platform:** Dell5560 / Fedora Linux 45
@@ -89,7 +89,7 @@ Define platform-neutral types for:
 - [x] Append-only persistence and physical erasure constraints are explicitly resolved before any storage integration.
 - [x] Relevant tests, Release `-Werror`, GCC `-fanalyzer`, and documentation traceability pass.
 - [x] Self-review and implementation evidence are complete.
-- [ ] Local merge and post-merge verification are complete.
+- [x] Local merge to `main` at `ff01162` and fresh post-merge Release `-Werror` build 28/28 plus CTest 5/5 passed.
 
 ## 5. Work parts
 
@@ -100,7 +100,7 @@ Define platform-neutral types for:
 | 003.3 | Epistemic invariants and transitions | Contract sections 2–8; evidence requirements, confidence, contradiction, correction, retraction, temporal rules | COMPLETE |
 | 003.4 | Retention/erasure ADR | `decisions/ADR-0005-memory-persistence-and-erasure-deferral.md`; persistence deferred until erasure semantics are tested | COMPLETE |
 | 003.5 | CPU-first typed memory library | `core/memory/`; 16 deterministic scenarios; pure in-memory domain library | COMPLETE |
-| 003.6 | Verification and local integration | Release `-Werror` 28/28; CTest 5/5 repeated 50x; GCC `-fanalyzer -Werror` 28/28 and CTest 5/5; local merge pending | IN PROGRESS |
+| 003.6 | Verification and local integration | Release `-Werror` 28/28; CTest 5/5 repeated 50x; GCC `-fanalyzer -Werror` 28/28 and CTest 5/5; local merge `ff01162`; post-merge build 28/28 and CTest 5/5 | COMPLETE |
 
 ## 6. Dependencies and risks
 

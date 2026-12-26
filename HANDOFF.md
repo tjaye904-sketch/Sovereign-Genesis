@@ -1,14 +1,14 @@
 # Sovereign Genesis — Engineering Handoff
 
-**Handoff state:** LEAP-001 / G2 and LEAP-002 / G3 Authority & Governance Boundary are closed and locally integrated. LEAP-003 / G3 Memory Semantics & Epistemic Provenance is chartered and becomes the active branch after the charter commit.
+**Handoff state:** LEAP-001 / G2 and LEAP-002 / G3 Authority & Governance Boundary are closed and locally integrated. LEAP-003 / G3 Memory Semantics & Epistemic Provenance is closed and locally integrated at `ff01162`. LEAP-004 / G3 Event & Task Lifecycle Contracts is the next boundary to charter.
 **Updated:** 2026-12-26 local
 **Repository:** `$HOME/Projects/sovereign-intelligence`
 **Host:** Dell5560, Fedora Linux 45
-**Current checkout:** `leap/003-g3-memory-semantics-epistemic-provenance` at `40c2445`
+**Current checkout:** local `main` at `ff01162`
 **LEAP-002 branch baseline:** `f15a486147fa533c1684df7c6f0c7e691f167a97747d0e2afb330aef41f49f9b` (clean local main after LEAP-001 closeout)
 **LEAP-002 implementation commit:** `629305038bad35431bff37ee506a008f26dd57e336b3f4138db33c434ffbfe27`
 **LEAP-002 merge commit:** `481bdffae6f785626495c1af5dad1edcb8fbc447cb51bbb21fe193afeda148c0`
-**Active branch:** `leap/003-g3-memory-semantics-epistemic-provenance`
+**Next branch:** `leap/004-g3-event-task-lifecycle`
 **Preserved SHA-1 source tip:** `ed4001e465c3cdbdf85be30e97d6dd7f3b08efef`
 **Historical remote:** `origin` is preserved as metadata only; no remote operation is required
 **Historical source baseline:** `52e9efeb5063db34a37181d4276834d6f53908d1`
@@ -95,12 +95,12 @@ Production authority-sensitive capabilities remain disabled until their authenti
 
 ## Immediate next action
 
-LEAP-003.1–003.5 are complete: inventory, typed contracts, epistemic invariants, ADR-0005, and the pure CPU-first memory domain library with 16 scenarios. The implementation is committed at `40c2445` and preserved by a local tag/bundle. Complete the closure record, local merge, and post-merge verification. Keep persistence, live ingestion, and sensitive-data storage out of scope.
+Remove the completed LEAP-003 feature branch after confirming its archive tag and recovery bundle. Charter LEAP-004 — G3 Event & Task Lifecycle Contracts from clean local `main`. Keep production identity, trusted approval UI, persistent memory/erasure, and external execution out of scope until their contracts and tests are ready.
 
 
-## Active Leap — LEAP-003
+## Completed Leap — LEAP-003
 
-**LEAP-003 — G3 Memory Semantics & Epistemic Provenance**
+**LEAP-003 — G3 Memory Semantics & Epistemic Provenance (CLOSED)**
 
 Charter: `engineering/LEAP-003-CHARTER.md`.
 Branch: `leap/003-g3-memory-semantics-epistemic-provenance`, created from clean local `main` at `69f026f`.

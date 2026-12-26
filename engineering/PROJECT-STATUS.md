@@ -4,9 +4,9 @@
 **Host:** Dell5560, Fedora Linux 45\
 **Repository:** $HOME/Projects/sovereign-intelligence\
 **Active Leap:** LEAP-004 — G3 Event & Task Lifecycle Contracts (chartered; branch creation follows charter commit)\
-**Current checkout:** local `main` at `5f6ccff`\
-**Active Leap branch:** `leap/004-g3-event-task-lifecycle` (created after charter commit)\
-**Git state:** Local `main` HEAD is `5f6ccff`; LEAP-003 is integrated at `ff01162`, tagged `leap-003-slice1-verified-20261226`, and preserved in verified SHA-256 bundles. LEAP-002 is integrated at `481bdff`. Completed feature branches are deleted after archive tagging and local bundles. Remote/tracking refs remain historical metadata only.
+**Current checkout:** `leap/004-g3-event-task-lifecycle` at `8a4a578`\
+**Active Leap branch:** `leap/004-g3-event-task-lifecycle`\
+**Git state:** Local `main` and active LEAP-004 branch begin at `8a4a578`; LEAP-003 is integrated at `ff01162`, tagged `leap-003-slice1-verified-20261226`, and preserved in verified SHA-256 bundles. LEAP-002 is integrated at `481bdff`. Completed feature branches are deleted after archive tagging and local bundles. Remote/tracking refs remain historical metadata only.
 **Historical source baseline:** 52e9efeb5063db34a37181d4276834d6f53908d1
 
 ## 1. Overall project completion

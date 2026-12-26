@@ -4,11 +4,11 @@ This register is the authoritative index of Leap lifecycle state. A Leap is a bo
 
 ## Active Leap
 
-LEAP-004 — G3 Event & Task Lifecycle Contracts (`leap/004-g3-event-task-lifecycle`), chartered from local `main` at `5f6ccff`; branch creation follows the charter commit.
+LEAP-004 — G3 Event & Task Lifecycle Contracts (`leap/004-g3-event-task-lifecycle`), active on clean local baseline `8a4a578432cfa6eb02b54d1cc2990d7b11d315de0e72116674edd200d5e8d778`.
 
 | ID | Name | Branch | Baseline | Status | Closure evidence |
 |---|---|---|---|---|---|
-| LEAP-004 | G3 Event & Task Lifecycle Contracts | `leap/004-g3-event-task-lifecycle` | Local `main` `5f6ccff` | CHARTERED | `engineering/LEAP-004-CHARTER.md` |
+| LEAP-004 | G3 Event & Task Lifecycle Contracts | `leap/004-g3-event-task-lifecycle` | Local `main` `8a4a578` | ACTIVE | `engineering/LEAP-004-CHARTER.md` |
 | LEAP-003 | G3 Memory Semantics & Epistemic Provenance | `leap/003-g3-memory-semantics-epistemic-provenance` (deleted after merge) | Local `main` `69f026f` | CLOSED | Merge `ff01162`; Release `-Werror` build 28/28, CTest 5/5; closure record |
 | LEAP-002 | G3 Authority & Governance Boundary | `leap/002-g3-authority-governance-boundary` (deleted after merge) | Local `main` `f15a486` | CLOSED | Merge `481bdff`; Release `-Werror` build 18/18, CTest 4/4; closure record |
 | LEAP-001 | Architecture Contracts & Threat Model | `leap/001-architecture-contracts-threat-model` (deleted after merge) | Local `main` before G2 merge | CLOSED | Merge `af79dda`; Release build 8/8, CTest 3/3; closure record |

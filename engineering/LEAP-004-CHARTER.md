@@ -1,8 +1,8 @@
 # LEAP-004 — G3 Event & Task Lifecycle Contracts
 
 - **Status:** CHARTERED — implementation has not started
-- **Baseline:** local `main` at `5f6ccffd01e3f8c04800367b7d6453c967e92af54c535ccc29d1c5ba91dad2aa` after LEAP-003 closure
-- **Planned branch:** `leap/004-g3-event-task-lifecycle`
+- **Baseline:** local `main` at `8a4a578432cfa6eb02b54d1cc2990d7b11d315de0e72116674edd200d5e8d778` after LEAP-004 charter commit
+- **Active branch:** `leap/004-g3-event-task-lifecycle`
 - **Platform:** Dell5560 / Fedora Linux 45
 - **Resource posture:** CPU-first, bounded, C++23, no model/GPU/network dependency
 - **Primary requirements:** ACT-001, REL-001; supporting GOV-001 and SUB-001

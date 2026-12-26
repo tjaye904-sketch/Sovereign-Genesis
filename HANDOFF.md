@@ -68,13 +68,13 @@ Do not claim the repository is clean, synchronized, committed, or release-ready 
 
 ## Current work in LEAP-000
 
-The successor agent has reviewed the inherited code and governing documents, confirmed the existing takeover/Leap governance, and added the approved primary-OS, owner-identity, desktop/server, Device Fabric, and Presence decisions to the constitutions, canonical architecture, requirements registry, and README. The Leap register and engineering/LEAP-000-CHARTER.md identify five parts and their closure gates. A fresh Release/Ninja build succeeded and CTest passed 3/3.
+LEAP-000 has been locally integrated into main. The initial root commit and all documentation closeout commits are present on main; the active Leap branch is retained and fully merged locally. The latest main state is clean, and a clean Release build plus CTest 3/3 passed after the final local merge. The exact current HEAD is available from git log -1. The Genesis remote and SSH authentication are not yet available in the BCD execution context, so remote synchronization and branch cleanup remain pending. No next Leap may begin until those gates pass.
 
-At takeover, all 746 project files were staged. The initial baseline commit 57871c6245412036e1b24afae12ddbf26bc63a01 has since been created. The local author identity is configured. The Genesis remote and SSH authentication are not yet available; local main integration and remote synchronization remain pending. See engineering/PROJECT-STATUS.md for the refreshed project-wide report and repository/authentication findings.
+The approved primary-OS, owner-identity, desktop/server, Device Fabric, and Presence decisions are recorded in the constitutions, canonical architecture, requirements registry, README, and LEAP-000 charter. The project-wide status report records 28 requirements and a provisional 11% maturity score under its published interim rubric.
 
 ## Next action
 
-Complete the final LEAP-000 diff, requirements-count, secret/artifact, build, and test reviews. Resolve Git author identity and the intended Genesis remote through the owner's authenticated environment or explicit configuration. Then create the initial verified commit, merge LEAP-000 to main, verify the resulting clean state, and synchronize the correct remote. Do not start another Leap before this one is closed.
+Configure the separate Genesis GitHub remote and make the existing SSH identity available to the BCD execution context. Push main and the merged Leap branch, verify the remote contains the exact local history, then delete the merged Leap branch and mark LEAP-000 closed. Do not begin another Leap before remote synchronization and cleanup.
 
 
 ## Successor takeover record — 2026-12-26
@@ -103,13 +103,14 @@ The current session agent (ChatGPT operating through the authorized BCD connecti
 - Created the initial root commit on the active Leap branch: 57871c6245412036e1b24afae12ddbf26bc63a01 (57871c6), message: chore(genesis): establish Sovereign Genesis baseline.
 - Initialized main from the bootstrap Leap and verified the integrated main at 884456448836e3bfb9fb7df97bc0593895e3e3cd (8844564); clean Release build and CTest 3/3 passed. The Leap branch remains until remote synchronization is complete.
 - Final documentation-only commit 708ee0cc6e3647c3a4a596c42c8d58ed5846176c was fast-forwarded into main; a post-merge Release build and CTest 3/3 passed. The main worktree is clean.
+- A further documentation-only handoff correction was committed and fast-forwarded to main; the final clean Release build and CTest 3/3 passed after that merge. No product code changed after the verified build.
 - Refreshed the whole-project status report: 28 requirements, 5 DESIGN, 7 IMPLEMENTING, 16 PLANNED, 0 VERIFIED; provisional maturity score 11% under the published interim rubric.
 - Final review checks so far: git diff whitespace check PASS; high-confidence private-key/token scan found no matches; no credential/key/database artifacts were found; user-specific local paths were normalized in project-owned and reference documentation. The historical implementation source tree was not edited.
 - Staged-content audit caught and corrected an overbroad ignore rule that would have excluded five historical source files under directories named secrets/. Ignore rules are now anchored to repository-root private-data directories; all 689 files under implementation/upstream/ are included.
 
 ### Remaining work in this Leap
 
-- Refresh the project-wide completion report and verify requirement counts.
-- Review the complete diff and scan for secrets, generated artifacts, and unrelated files.
-- Configure the intended Genesis GitHub remote and restore an SSH identity in the BCD execution context.
-- Create the initial commit, merge the completed Leap to main, synchronize the intended remote, and verify the integrated state. Do not begin another Leap until these gates pass.
+- Configure the intended separate Genesis GitHub remote.
+- Restore the existing SSH identity to the BCD execution context or otherwise establish authenticated Git transport without exposing credentials.
+- Push main and the merged Leap branch, verify the remote commit history, then remove the merged Leap branch and close LEAP-000.
+- Do not begin another Leap until remote synchronization and cleanup are complete.

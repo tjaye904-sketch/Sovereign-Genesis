@@ -6,7 +6,7 @@
 **Active Leap:** LEAP-000 — Genesis Repository Governance & Baseline\
 **Current checkout:** main\
 **Active Leap branch:** leap/000-governance-and-baseline (merged locally; retained pending remote sync)\
-**Git state:** main is clean at the current documentation-closeout HEAD. The integrated implementation commit 884456448836e3bfb9fb7df97bc0593895e3e3cd and documentation-only follow-up 708ee0cc6e3647c3a4a596c42c8d58ed5846176c were integrated and verified; LEAP-000 branch is retained pending remote synchronization. No remote is configured.\
+**Git state:** main is clean at the latest documentation-only LEAP-000 closure commit (see git log -1). The initial root commit and all Leap commits are locally integrated; clean Release build and CTest 3/3 passed after the final merge. The merged LEAP-000 branch is retained pending remote synchronization. No remote is configured.\
 **Historical source baseline:** 52e9efeb5063db34a37181d4276834d6f53908d1
 
 ## 1. Overall project completion
@@ -25,15 +25,17 @@ Current calculation: 5 DESIGN, 7 IMPLEMENTING, 16 PLANNED, 0 VERIFIED.\
 
 This is an equal-weighted requirements-maturity proxy, not yet the criticality/dependency-weighted project score required by the long-term governance standard. Do not compare it with a future weighted score without documenting the methodology change. No top-level requirement is currently VERIFIED, even though a narrow implementation slice has passing tests. Code volume, document count, and commit count are not progress measures.
 
-## 2. Session-start findings and repository state
+## 2. Session-start findings and current repository state
 
-- The active branch is leap/000-governance-and-baseline. It is the sole active Leap branch and must be completed; no new branch is permitted.
-- The Genesis repository has no initial commit or configured remote. Local Git author identity is configured to the authenticated GitHub login and its standard ID-based no-reply address.
-- All project files are inherited untracked content. No staged changes, stashes, or additional worktrees were found at initial inspection.
+- Current checkout: main. The single active Leap is LEAP-000 on leap/000-governance-and-baseline; that branch is fully merged locally and retained only because remote synchronization/cleanup remain pending.
+- Current main worktree is clean. Exactly one worktree exists; no stashes or additional worktrees exist.
+- The Genesis repository has an initial root commit and documentation closeout commits, but no remote is configured or synchronized.
+- Local Git author identity is configured to the authenticated GitHub login and its standard ID-based no-reply address.
 - A pre-change recovery archive exists outside the repository: ../sovereign-intelligence-recovery/bootstrap-before-governance-2026-12-26.tar.gz. SHA-256: d3a7f583092cb1e51c39275ecb8d53e12cc802d9d2d19ba24bbdf559b7cec5ed.
 - The historical source clone at ~/Projects/sovereign-archives/sovereign-os-github/sovereign-os has main and origin/main at the historical source baseline. It is a preserved source reference, not the Genesis remote.
 - The connected GitHub identity reports tjaye904-sketch. The connected repository listing returned no repositories. In the BCD command shell, an SSH-agent socket exists but has no identities; the previously used ~/.ssh/id_ed25519 and ~/.ssh/sovereign-github-legacy files are absent, GitHub CLI is not installed, and HTTPS remote authentication failed. No credentials were exposed or modified.
 - A different public repository named Sovereign-Technology/Sovereign-os was previously identified as unrelated; do not use it as the Genesis remote.
+- The imported historical source carries an MIT license at implementation/upstream/LICENSE. The license for the new Genesis repository remains an owner decision before public release.
 
 ## 3. Completed or materially established
 

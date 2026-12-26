@@ -4,8 +4,9 @@
 **Host:** Dell5560, Fedora Linux 45\
 **Repository:** $HOME/Projects/sovereign-intelligence\
 **Active Leap:** LEAP-000 — Genesis Repository Governance & Baseline\
-**Active branch:** leap/000-governance-and-baseline\
-**Git state:** main is locally initialized and verified at 884456448836e3bfb9fb7df97bc0593895e3e3cd; LEAP-000 branch is retained; no remote is configured or synchronized.\
+**Current checkout:** main\
+**Active Leap branch:** leap/000-governance-and-baseline (merged locally; retained pending remote sync)\
+**Git state:** main is clean at the current documentation-closeout HEAD. The integrated implementation commit 884456448836e3bfb9fb7df97bc0593895e3e3cd and documentation-only follow-up 708ee0cc6e3647c3a4a596c42c8d58ed5846176c were integrated and verified; LEAP-000 branch is retained pending remote synchronization. No remote is configured.\
 **Historical source baseline:** 52e9efeb5063db34a37181d4276834d6f53908d1
 
 ## 1. Overall project completion

@@ -4,9 +4,10 @@
 **Updated:** 2026-12-25 local / 2026-12-26 UTC\
 **Repository:** `$HOME/Projects/sovereign-intelligence`\
 **Host:** Dell5560, Fedora Linux 45\
-**Active branch:** `leap/000-governance-and-baseline`\
+**Current checkout:** `main`\
+**Active Leap branch:** `leap/000-governance-and-baseline`\
 **Branch baseline:** unborn `main` (no parent commit existed at takeover)\
-**Starting commit:** none; this repository has not yet received its initial commit.\
+**Initial root commit:** `57871c6245412036e1b24afae12ddbf26bc63a01`\
 **Historical source baseline:** `52e9efeb5063db34a37181d4276834d6f53908d1`
 
 ## Mission — authoritative direction
@@ -44,10 +45,10 @@ Objective: preserve the inherited Genesis baseline, formalize Leap/branch and cr
 
 ## Known repository blockers
 
-- No initial commit exists.
+- Initial root commit exists and LEAP-000 is locally merged into clean main.
 - No Git remote exists.
 - Local Git author identity is configured to the authenticated GitHub login and its standard ID-based no-reply address.
-- Main is not a clean, committed baseline.
+- Remote synchronization remains pending; do not start another Leap.
 - No independent review has yet closed the G3 cognitive-substrate slice 1 gates.
 - No public GitHub repository has been connected to this Genesis repository.
 
@@ -101,6 +102,7 @@ The current session agent (ChatGPT operating through the authorized BCD connecti
 - Updated requirement traceability and the Leap register to make those decisions explicit.
 - Created the initial root commit on the active Leap branch: 57871c6245412036e1b24afae12ddbf26bc63a01 (57871c6), message: chore(genesis): establish Sovereign Genesis baseline.
 - Initialized main from the bootstrap Leap and verified the integrated main at 884456448836e3bfb9fb7df97bc0593895e3e3cd (8844564); clean Release build and CTest 3/3 passed. The Leap branch remains until remote synchronization is complete.
+- Final documentation-only commit 708ee0cc6e3647c3a4a596c42c8d58ed5846176c was fast-forwarded into main; a post-merge Release build and CTest 3/3 passed. The main worktree is clean.
 - Refreshed the whole-project status report: 28 requirements, 5 DESIGN, 7 IMPLEMENTING, 16 PLANNED, 0 VERIFIED; provisional maturity score 11% under the published interim rubric.
 - Final review checks so far: git diff whitespace check PASS; high-confidence private-key/token scan found no matches; no credential/key/database artifacts were found; user-specific local paths were normalized in project-owned and reference documentation. The historical implementation source tree was not edited.
 - Staged-content audit caught and corrected an overbroad ignore rule that would have excluded five historical source files under directories named secrets/. Ignore rules are now anchored to repository-root private-data directories; all 689 files under implementation/upstream/ are included.

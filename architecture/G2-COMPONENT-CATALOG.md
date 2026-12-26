@@ -101,7 +101,7 @@ Every component MUST:
 - **Trust/authority:** Raw `CognitiveStore` APIs remain internal; model/plugin/UI/network callers cannot read or write the database directly.
 - **Failure:** Deny writes on integrity/schema uncertainty; disclose read limitations; never silently restore deleted data.
 - **Resource bounds:** Per-query result/byte limits, bounded retrieval time, storage quotas, retention and compaction budgets.
-- **Tests:** CT-013, CT-014, CT-017, CT-033.
+- **Tests:** CT-013, CT-014, CT-017, CT-018, CT-033.
 
 ### 2.8 Governance and policy engine
 
@@ -137,7 +137,7 @@ Every component MUST:
 - **Trust/authority:** Sole receipt issuer; receipt binds principal/session, action, resource, scope, purpose, environment, policy version, nonce, expiry, and idempotency reference.
 - **Failure:** Deny on signing/validation/revocation/time uncertainty; never downgrade to unsigned approval.
 - **Resource bounds:** One receipt per exact operation or bounded declared batch; short expiry, bounded issuance rate and revocation lookup.
-- **Tests:** CT-003, CT-005, CT-006, CT-007, CT-019, CT-037.
+- **Tests:** CT-003, CT-005, CT-006, CT-007, CT-019, CT-037, CT-045.
 
 ### 2.11 Action executor
 
@@ -149,7 +149,7 @@ Every component MUST:
 - **Trust/authority:** Cannot make policy decisions, mint receipts, or widen scope. It revalidates immediately before side effect.
 - **Failure:** Never blindly retry an unknown outcome; reconcile before retry; audit partial side effects.
 - **Resource bounds:** Per-action deadline, payload/quantity limits, concurrency quotas, retry budget, and cancellation semantics.
-- **Tests:** CT-005, CT-006, CT-007, CT-019, CT-020, CT-022, CT-037, CT-038, CT-042.
+- **Tests:** CT-005, CT-006, CT-007, CT-019, CT-020, CT-022, CT-037, CT-038, CT-042, CT-045.
 
 ### 2.12 Audit service
 

@@ -6,7 +6,7 @@
 **Active Leap:** LEAP-001 — Architecture Contracts & Threat Model\
 **Current checkout:** `leap/001-architecture-contracts-threat-model`\
 **Active Leap branch:** `leap/001-architecture-contracts-threat-model`\
-**Git state:** Canonical SHA-256 `main` is at merge commit `4963cbbc6df8dc7ac8a594ea1dee058ca89e99414c924f6a98a1e0c3987e5616` (PR #1). Its parents are `9314e6c3d13367063af9e262576a44227eda24c51aa078cc86a670486cc6c207` and `a3d9298f7482a738de9e16ab14f744ea8a9bcf8844cd1d4c4149721f1662fef5`. On 2026-12-26, local fetch confirmed origin/main and origin/LEAP-001 and verified the feature tip is an ancestor of main. Current checkout remains `leap/001-architecture-contracts-threat-model`; working tree was clean at inspection. The owner has set the canonical GitHub repository to private. Original SHA-1 checkout is preserved at `../sovereign-intelligence-sha1-archive-2026-12-25`.\
+**Git state:** Canonical SHA-256 `main` is at merge commit `4963cbbc6df8dc7ac8a594ea1dee058ca89e99414c924f6a98a1e0c3987e5616` (PR #1). Its parents are `9314e6c3d13367063af9e262576a44227eda24c51aa078cc86a670486cc6c207` and `a3d9298f7482a738de9e16ab14f744ea8a9bcf8844cd1d4c4149721f1662fef5`. On 2026-12-26, local fetch confirmed origin/main and origin/LEAP-001. PR #1 integrated the original design snapshot into main; the current feature tip `8aa773de` contains follow-up documentation corrections and is not yet an ancestor of main, so those corrections require a separate integration path. Current checkout remains `leap/001-architecture-contracts-threat-model`; working tree was clean at inspection. The owner has set the canonical GitHub repository to private. Original SHA-1 checkout is preserved at `../sovereign-intelligence-sha1-archive-2026-12-25`.\
 **Historical source baseline:** 52e9efeb5063db34a37181d4276834d6f53908d1
 
 ## 1. Overall project completion
@@ -60,6 +60,10 @@ This is an equal-weighted requirements-maturity proxy, not yet the criticality/d
 
 Fresh verification in this session on Dell5560 / Fedora 45:
 
+- Owner-decision update clean out-of-tree Release configure: `cmake -S . -B /tmp/sovereign-genesis-g2-owner-approved-clean-20261226 -G Ninja -DCMAKE_BUILD_TYPE=Release` — PASS.
+- Owner-decision update clean Release build: `cmake --build /tmp/sovereign-genesis-g2-owner-approved-clean-20261226 --parallel 10` — PASS, 8/8 build steps.
+- Owner-decision update clean CTest: `ctest --test-dir /tmp/sovereign-genesis-g2-owner-approved-clean-20261226 --output-on-failure` — PASS, 3/3.
+- `git diff --check` — PASS.
 - Post-merge clean out-of-tree configure: `cmake -S . -B /tmp/sovereign-genesis-leap001-postmerge-20261226 -G Ninja -DCMAKE_BUILD_TYPE=Release` — PASS.
 - Post-merge clean Release build: `cmake --build /tmp/sovereign-genesis-leap001-postmerge-20261226 --parallel 10` — PASS.
 - Post-merge clean CTest: `ctest --test-dir /tmp/sovereign-genesis-leap001-postmerge-20261226 --output-on-failure` — PASS, 3/3:
@@ -69,9 +73,9 @@ Fresh verification in this session on Dell5560 / Fedora 45:
 
 Historical verification retained in implementation/VERIFICATION-G3-SLICE-1.md reports repeated CTest runs and a GCC -fanalyzer build/test pass. Those are historical records, not independently rerun in this session.
 
-G2 documentation validation: 7 artifacts checked for placeholders/trailing whitespace; all Markdown tables validated; 18 component contracts, 26 threat IDs, and 46 sequential threat-linked contract cases verified; referenced repository paths resolve.
+G2 documentation validation: 8 artifacts checked for placeholders/trailing whitespace; 23 Markdown tables checked for consistent column counts; 18 component contracts, 26 threat IDs, and 46 contract cases verified; every contract case is mapped to at least one component and all contract-to-threat references resolve. CT-018 (schema versioning) and CT-045 (revocation/receipt-consumption serialization) were added to the Memory, Capability Authority, and Action Executor mappings where applicable. This is structural traceability validation, not independent security acceptance.
 
-The current test set is narrow. It does not qualify the complete cognitive architecture, owner authentication, GUI, Presence, Device Fabric, boot path, desktop/server deployment, security model, or public release. G2 design artifacts now define 18 logical components with detailed component contracts, 9 trust zones, 8 data flows, 14 assets, 12 actor classes, 26 threat scenarios, and 46 proposed contract cases; none of those proposed cases is represented as executed evidence. The session-start clean build and 3/3 CTest results establish only the existing persistence slice on this Fedora host.
+The current test set is narrow. It does not qualify the complete cognitive architecture, owner authentication, GUI, Presence, Device Fabric, boot path, desktop/server deployment, security model, or public release. G2 design artifacts define 18 logical components with detailed component contracts, 9 trust zones, 8 data flows, 14 assets, 12 actor classes, 26 threat scenarios, and 46 proposed contract cases; none of those proposed cases is represented as executed evidence. The owner approved D1=B, D2=B, D3=B, and D4=D on 2026-12-26; these decisions are documented in `engineering/G2-OWNER-DECISIONS.md`. Independent security review remains outstanding and blocks G2 acceptance. The existing 3/3 CTest results establish only the narrow persistence slice on this Fedora host.
 
 ## 5. Roadmap progress
 
@@ -79,7 +83,7 @@ The current test set is narrow. It does not qualify the complete cognitive archi
 |---|---|---|
 | G0 — Founding design baseline | Materially established; LEAP-000 CLOSED | Subsequent architecture and capability Leaps remain planned |
 | G1 — Recovery and provenance inventory | Recovery/source inventory materially established | Resolve remaining documented audit discrepancies before any migration use |
-| G2 — Architecture contracts and threat model | Design snapshot merged to main via PR #1; LEAP-001 still active | Independent challenge review, owner decisions D1–D4, critical/high finding disposition, contract-test plan acceptance, and formal closure remain open |
+| G2 — Architecture contracts and threat model | Design snapshot merged to main; owner decisions D1–D4 approved and documented; LEAP-001 still active | Independent challenge review, critical/high finding disposition, contract-test plan acceptance, final consistency/closure evidence, and formal closure remain open |
 | G3 — Platform-independent core skeleton | Partial implementation | Memory semantics, policy boundary, event/task contracts, adapter contracts, broader tests and independent review |
 | G4 — Bootable presence prototype | Not started | Native GUI, persistent Presence, boot path, avatar host, recovery mode |
 | G5 — Continuous intelligence and curiosity | Not started | Scheduler, inquiry lifecycle, budgets, provenance-aware learning, interruption/resumption |
@@ -117,15 +121,15 @@ These are approved design requirements, not delivered capabilities.
 - The historical source clone is not the Genesis remote and must not be overwritten or repurposed without an explicit migration plan. The imported historical source carries an MIT license in implementation/upstream/LICENSE; the new Genesis repository license remains an owner decision and must be resolved before public release.
 - G3 slice 1 remains a narrow persistence implementation and has not passed independent review/commit gates. Its current API does not implement the G2 authority, consent, policy, or execution contracts.
 - Historical recovery audit records unresolved host-state backup size/hash mismatch and contradictory old deployment-state documentation; do not use the suspect image for restore or infer deployment state from it.
-- G2 architecture contracts, component catalog, threat model, owner-decision brief, and contract test plan are drafted in LEAP-001; independent review and owner decisions D1–D4 remain open. The two RDexec review launches failed to start, so no independent review is claimed.
+- G2 architecture contracts, component catalog, threat model, owner-decision record, and 46-case contract test plan are drafted in LEAP-001. D1–D4 are owner-approved (D1=B, D2=B, D3=B, D4=D) as of 2026-12-26. Independent review remains open: the two prior Codex/Claude review launches failed to start, so no independent review is claimed. Critical/high finding disposition and formal contract-plan acceptance remain open.
 - GitHub PR #1 is merged to main at `4963cbbc`; the owner has since set `Sovereign-Genesis` to private. Repository visibility is no longer a publication blocker for the current private workflow. The new Genesis repository license remains an owner decision before any public release.
 - No cross-platform qualification, bootable OS, or public release evidence exists.
 
 ## 9. Immediate next actions
 
-1. Resolve the owner-only decisions D1–D4 in `engineering/G2-OWNER-DECISIONS.md`.
-2. Obtain owner decisions D1–D4 in `engineering/G2-OWNER-DECISIONS.md`; these must not be inferred by the implementation agent.
-3. Close LEAP-001 only after all acceptance gates pass; then continue to the next dependency-ready Leap.
+1. Obtain an independent architecture/security challenge review covering the architecture contracts, component catalog, threat model, D1–D4 decisions, and 46 proposed contract cases.
+2. Resolve critical/high review findings or obtain explicit owner acceptance of documented residual risks; finalize contract-test plan acceptance and traceability evidence.
+3. Close LEAP-001 only after every acceptance gate passes; then continue to the next dependency-ready Leap.
 4. Preserve the original SHA-1 repository archive and migration map as long-term recovery evidence.
 
 ## 10. Reporting discipline

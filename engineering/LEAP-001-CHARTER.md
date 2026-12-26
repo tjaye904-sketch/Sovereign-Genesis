@@ -65,7 +65,7 @@ Turn the approved Sovereign founding architecture into a coherent, testable set 
 | 001.4 | Define platform-neutral interfaces, versioning, errors, and failure semantics | 001.1–001.3 | COMPLETE — typed vocabulary, versioning, error, idempotency and concurrency semantics drafted |
 | 001.5 | Define boot/session lifecycle and resource budgets | 001.1–001.4 | COMPLETE — 9 lifecycle states and provisional CPU/RAM/network budgets drafted |
 | 001.6 | Threat analysis and mitigations | 001.2–001.5 | COMPLETE — 26 threat scenarios and residual risks drafted |
-| 001.7 | Contract test plan, traceability, and independent challenge review | 001.1–001.6 | IN PROGRESS — 46 contract cases mapped; independent review unavailable so far |
+| 001.7 | Contract test plan, traceability, and independent challenge review | 001.1–001.6 | IN PROGRESS — 46 contract cases mapped; D1–D4 owner-approved (D1=B, D2=B, D3=B, D4=D); independent review still outstanding |
 | 001.8 | Final documentation, static consistency checks, closure evidence | 001.7 | PLANNED |
 
 ## Dependencies, assumptions, and risks
@@ -88,7 +88,7 @@ Turn the approved Sovereign founding architecture into a coherent, testable set 
 - [ ] CPU/RAM/storage/network budgets and overload behavior are bounded and testable.
 - [ ] Contract tests map to requirements and include negative, failure, concurrency, restart, revocation, and cross-substrate cases.
 - [ ] At least one viable architectural alternative is compared for major choices; whole-system blind spots are recorded.
-- [ ] Owner decisions D1–D4 in `engineering/G2-OWNER-DECISIONS.md` are explicitly resolved before closing the affected identity/authority/audit contracts.
+- [x] Owner decisions D1–D4 in `engineering/G2-OWNER-DECISIONS.md` are explicitly resolved: D1=B, D2=B, D3=B, D4=D, owner-approved 2026-12-26. The selected directions remain subject to independent security review; approval does not authorize dependent implementation.
 - [ ] Independent reviewer completes a challenge review and all critical/high findings are resolved or explicitly owner-accepted.
 - [ ] Release build and existing CTest suite pass; documentation consistency checks pass.
 - [ ] Handoff, Leap register, project status, requirements, and evidence are current; final commit merged to `main`, remote synchronized, and branch cleaned.

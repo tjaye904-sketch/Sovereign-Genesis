@@ -1,6 +1,6 @@
 # G2 Owner Decisions — Identity, Trust Anchors, and Recovery
 
-- **Status:** OPEN — owner direction required before the dependent identity/security implementation is authorized
+- **Status:** D1–D4 OWNER-APPROVED on 2026-12-26 — implementation remains gated by independent security review and G2 acceptance
 - **Parent:** LEAP-001 — Architecture Contracts & Threat Model
 - **Purpose:** Surface security and authority choices that must not be guessed by an implementation agent.
 
@@ -16,7 +16,7 @@ These decisions do not change the Sovereign mission or constitutional principles
 | B — Portable owner root plus device-bound keys | Owner holds a portable offline recovery authenticator/key; each device receives distinct keys, sealed to TPM where available | Supports hardware replacement and multiple devices while retaining per-device isolation | Requires careful offline backup, loss/revocation, and recovery procedures |
 | C — External account/cloud root | External identity provider or cloud account is the primary root | Familiar account recovery and cross-device enrollment | Creates a mandatory corporate/cloud dependency and conflicts with local independence |
 
-**Engineering recommendation:** B. Keep an owner-controlled offline recovery root, derive/issue separate per-device credentials, and use TPM/secure hardware as an additional device-bound protection where available, never as the only recovery path. No universal shared device password or key.
+**Owner decision (2026-12-26): APPROVED — B.** Keep an owner-controlled offline recovery root; issue distinct per-device credentials; use TPM/secure hardware as an additional device-bound protection where available, never as the only recovery path. No universal shared device password or key. Recovery ceremony, backup format, revocation, and recovery testing remain design/implementation work subject to independent review.
 
 ## D2 — Primary authentication and step-up
 
@@ -28,7 +28,7 @@ These decisions do not change the Sovereign mission or constitutional principles
 | B — Passkey/security key primary | Platform passkey or FIDO2 security key establishes session; offline recovery credential retained | Phishing-resistant option and no mandatory cloud identity | Hardware/platform compatibility and recovery UX must be designed |
 | C — Multi-factor every session | Require multiple independent factors for all sessions | Higher assurance | Friction and accessibility burden; does not by itself prove action intent |
 
-**Engineering recommendation:** B for normal owner sign-in, with risk-based step-up for high-impact operations. Biometric signals may be an optional local convenience factor only; they never constitute request intent or action consent. Sensitive action approval remains a separate exact-action confirmation even after strong authentication.
+**Owner decision (2026-12-26): APPROVED — B.** Use a platform passkey or FIDO2 security key as the primary owner-session proof, with an offline recovery credential. Apply risk-based step-up for high-impact operations. Biometrics may be an optional local convenience factor only; they never establish request intent or action consent. Sensitive action approval remains a separate exact-action confirmation after authentication. Platform compatibility, fallback assurance, and trusted confirmation UX remain subject to review.
 
 ## D3 — Cryptographic key custody and authorization receipts
 
@@ -40,7 +40,7 @@ These decisions do not change the Sovereign mission or constitutional principles
 | B — Hardware-backed key where available, protected software fallback | TPM/secure-element key on supported devices; explicit fallback with lower assurance | Better hardware isolation while retaining portability | Multiple assurance levels and recovery behavior must be explicit |
 | C — External owner-held signing device | Sensitive receipts require an external security key/device | Strong separation from host | Added hardware dependency and interaction complexity |
 
-**Engineering recommendation:** B, with C available for exceptionally sensitive operations if the owner wants it. Receipt semantics must be cryptographically unforgeable, short-lived, exact-scope, replay-resistant, and revalidated at execution. The algorithm suite and key rotation policy require a separate cryptographic review before implementation.
+**Owner decision (2026-12-26): APPROVED — B.** Use hardware-backed signing/verification keys where available, with an explicit lower-assurance protected software fallback. An external owner-held signing device (option C) is not adopted as the default; it may be proposed later for exceptionally sensitive operations, requiring separate owner approval. Authorization receipts must be unforgeable, short-lived, exact-scope, replay-resistant, and revalidated at execution. Algorithm suite, key derivation, storage, rotation, compromise recovery, and downgrade semantics require independent cryptographic review before implementation.
 
 ## D4 — Audit rollback detection
 
@@ -53,7 +53,7 @@ These decisions do not change the Sovereign mission or constitutional principles
 | C — Owner-held external checkpoint | Periodically export a signed checkpoint to an owner-controlled offline device | Portable and independent of host filesystem | Requires owner-managed checkpoint cadence and custody |
 | D — Hybrid B + C | Hardware checkpoint when available plus owner-held offline checkpoint for recovery | Stronger assurance and portability | More lifecycle and recovery complexity |
 
-**Engineering recommendation:** D where supported, with explicit reduced-assurance mode when hardware or external checkpoint is unavailable. Never describe a local hash chain alone as tamper-proof.
+**Owner decision (2026-12-26): APPROVED — D.** Use a hybrid of hardware monotonic checkpoints where supported and owner-held offline signed checkpoints for portability/recovery. Define explicit reduced-assurance behavior when either anchor is unavailable. A local hash chain alone MUST NOT be described as tamper-proof. Checkpoint format, signing authority, cadence, rollback response, loss/replacement recovery, and offline operation remain subject to independent review.
 
 ## D5 — Offline federation and revocation
 
@@ -63,4 +63,6 @@ These decisions do not change the Sovereign mission or constitutional principles
 
 ## Current decision state
 
-No option is adopted by this document. Recommendations are design proposals, not owner approval. D1–D4 block final acceptance of the identity, authorization-receipt, and audit trust-anchor contracts. D5 may be finalized in the dedicated Device Fabric Leap if the G2 reviewer agrees that the expiry/fail-closed semantics are sufficiently specified here.
+D1–D4 are owner-approved as recorded above on 2026-12-26. Approval establishes the selected design direction; it does not itself qualify the security design or authorize dependent identity/cryptographic implementation. The independent architecture/security review remains a mandatory G2 gate. Review must challenge the recovery model, passkey/session lifecycle, hardware/software key custody and assurance downgrade, authorization-receipt protocol, and hybrid audit checkpoint lifecycle. Critical/high findings must be remediated or explicitly accepted by the owner with documented residual risk. Cryptographic algorithm/protocol choices remain unselected pending specialist review.
+
+D5 is not an owner decision in this approval. Its proposed short-lived per-node lease and fail-closed expiry semantics remain a recommendation for the dedicated Device Fabric Leap, subject to its charter and owner review.

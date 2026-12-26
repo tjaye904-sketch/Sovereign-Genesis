@@ -37,7 +37,7 @@ The active LEAP-000 charter is engineering/LEAP-000-CHARTER.md. The existing G0â
 | 000.2 | Repository, Leap, commit, worktree, and cross-agent governance | COMPLETE | Governance policies and checklists in docs/governance/ |
 | 000.3 | Align founding architecture with primary OS, owner identity, desktop/server profiles, Device Fabric, and Presence | COMPLETE | Foundational constitution, owner relationship, canonical architecture, requirements registry |
 | 000.4 | Session-start project status and evidence refresh | COMPLETE | engineering/PROJECT-STATUS.md; Release build and 3/3 CTest pass in this session |
-| 000.5 | Final review, initial commit, main integration, remote synchronization, and post-merge verification | IN PROGRESS | Initial commit exists; main bootstrap merge and remote sync remain |
+| 000.5 | Final review, initial commit, main integration, remote synchronization, and post-merge verification | IN PROGRESS | Initial commit exists; main locally verified; remote sync and branch cleanup remain |
 
 ### LEAP-000 acceptance criteria
 

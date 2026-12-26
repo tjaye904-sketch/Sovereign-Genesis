@@ -1,6 +1,6 @@
 # LEAP-000 Charter — Genesis Repository Governance & Baseline
 
-**Status:** ACTIVE — initial root commit 57871c6 created; main integration and remote synchronization pending\
+**Status:** ACTIVE — initial root commit created; main locally integrated and verified at 8844564; remote synchronization pending\
 **Branch:** leap/000-governance-and-baseline\
 **Starting baseline:** Unborn main; no parent commit existed when this Genesis repository was initialized. This is the one-time documented repository-bootstrap exception.\
 **Historical source baseline:** 52e9efeb5063db34a37181d4276834d6f53908d1\
@@ -67,7 +67,7 @@ This Leap creates governance and architecture requirements. It does not claim th
 
 ## 7. Risks and blockers
 
-- Initial root commit 57871c6245412036e1b24afae12ddbf26bc63a01 exists; no remote is configured; local Git author identity is configured.
+- Initial root commit 57871c6245412036e1b24afae12ddbf26bc63a01 exists; main locally integrated and verified at 884456448836e3bfb9fb7df97bc0593895e3e3cd; no remote is configured; local Git author identity is configured.
 - The authenticated GitHub account is known, but no accessible repositories were returned by the connector. The BCD shell SSH-agent socket has no identities; the previously used key files are absent from the current home; HTTPS Git authentication failed.
 - The historical source clone remote is the original Sovereign OS repository and is not the Genesis remote. Genesis remains a distinct repository identity; do not repurpose or overwrite the historical remote. The imported source has an MIT license; the license for the new Genesis project remains an owner decision before public release.
 - G3 cognitive-substrate slice 1 remains subject to independent review and its own implementation acceptance gates; LEAP-000 does not close those G3 requirements.

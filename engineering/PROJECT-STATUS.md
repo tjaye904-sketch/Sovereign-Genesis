@@ -5,7 +5,7 @@
 **Repository:** $HOME/Projects/sovereign-intelligence\
 **Active Leap:** LEAP-000 — Genesis Repository Governance & Baseline\
 **Active branch:** leap/000-governance-and-baseline\
-**Git state:** Initial root commit 57871c6245412036e1b24afae12ddbf26bc63a01 exists on leap/000-governance-and-baseline; main is still unborn; no remote is configured.\
+**Git state:** main is locally initialized and verified at 884456448836e3bfb9fb7df97bc0593895e3e3cd; LEAP-000 branch is retained; no remote is configured or synchronized.\
 **Historical source baseline:** 52e9efeb5063db34a37181d4276834d6f53908d1
 
 ## 1. Overall project completion

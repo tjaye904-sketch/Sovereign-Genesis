@@ -6,7 +6,7 @@
 **Active Leap:** LEAP-001 — Architecture Contracts & Threat Model\
 **Current checkout:** `leap/001-architecture-contracts-threat-model`\
 **Active Leap branch:** `leap/001-architecture-contracts-threat-model`\
-**Git state:** Canonical `main` is SHA-256 and synchronized at `9314e6c3d13367063af9e262576a44227eda24c51aa078cc86a670486cc6c207`; LEAP-001 starts from this clean baseline. Original SHA-1 checkout is preserved at `../sovereign-intelligence-sha1-archive-2026-12-25`.\
+**Git state:** Canonical `main` is SHA-256 and synchronized at `9314e6c3d13367063af9e262576a44227eda24c51aa078cc86a670486cc6c207`. LEAP-001 has one clean local checkpoint commit, `9c222dddfbef51b18b577f65317c82d15c1c02bec430d1dcda0bc3ac5e4a7de5`, on `leap/001-architecture-contracts-threat-model`; it is not pushed pending owner confirmation of repository visibility. Original SHA-1 checkout is preserved at `../sovereign-intelligence-sha1-archive-2026-12-25`.\
 **Historical source baseline:** 52e9efeb5063db34a37181d4276834d6f53908d1
 
 ## 1. Overall project completion
@@ -28,7 +28,7 @@ This is an equal-weighted requirements-maturity proxy, not yet the criticality/d
 ## 2. Session-start findings and current repository state
 
 - Current checkout: `leap/001-architecture-contracts-threat-model` in the canonical SHA-256 repository. LEAP-000 is closed; LEAP-001 is the only active Leap.
-- At branch opening, `main` was clean and synchronized. The active LEAP-001 worktree now contains the charter and in-progress documentation changes. Exactly one worktree exists; no stashes or additional worktrees exist.
+- At branch opening, `main` was clean and synchronized. The active LEAP-001 worktree is clean at its first local documentation checkpoint. Exactly one worktree exists; no stashes or additional worktrees exist.
 - The canonical repository is SHA-256 and synchronized. The original SHA-1 repository is retained as a separate local archive; see `engineering/GIT-OBJECT-FORMAT-MIGRATION.md` for the complete commit map.
 - Local Git author identity is configured to the authenticated GitHub login and its standard ID-based no-reply address.
 - A pre-change recovery archive exists outside the repository: ../sovereign-intelligence-recovery/bootstrap-before-governance-2026-12-26.tar.gz. SHA-256: d3a7f583092cb1e51c39275ecb8d53e12cc802d9d2d19ba24bbdf559b7cec5ed.

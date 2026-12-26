@@ -55,10 +55,15 @@ Charter: `engineering/LEAP-002-CHARTER.md`.
 Branch: `leap/002-g3-authority-governance-boundary`, created from clean local `main` at `f15a486`.
 Objective: implement a CPU-first, model-independent authority/governance boundary that separates cognition and proposals from authentication, consent, policy decisions, owner approval, scoped grants, and authorization receipts. No executor or external side effect is in scope.
 
-### Included
+### Completed design work
 
-- Inventory the current cognitive persistence API and authority gaps.
-- Define typed platform-neutral contracts for principal/session context, request identity, consent, policy, owner approval, grants, receipts, revocation, and revalidation.
+- `engineering/LEAP-002-GAP-INVENTORY.md` documents the existing persistence API, build graph, test coverage, and authority gaps.
+- `architecture/G3-AUTHORITY-GOVERNANCE-CONTRACTS.md` defines typed platform-neutral contracts, invariants, state transitions, error semantics, and G2 test mapping.
+- `decisions/ADR-0003-g3-authority-core-boundary.md` selects a separate in-process CPU-first library for this bounded slice.
+- `decisions/ADR-0004-g3-production-receipt-crypto-deferral.md` defers production cryptographic receipts and key lifecycle.
+
+### Remaining implementation scope
+
 - Implement a bounded CPU-only policy/authorization core with default-deny and fail-closed semantics.
 - Add deterministic positive, negative, expiry, revocation, concurrency, replay, and failure tests mapped to applicable G2 CT cases.
 
@@ -83,4 +88,4 @@ Production authority-sensitive capabilities remain disabled until their authenti
 
 ## Immediate next action
 
-Begin LEAP-002.1: inspect the cognitive persistence API, G2 authority contracts, current build graph, and tests; record the precise authority gap inventory before implementation.
+Implement the bounded `sovereign_governance` library against the accepted G3 authority contracts. Begin with typed values, default-deny policy evaluation, and a process-local grant/receipt ledger; add deterministic negative and concurrency tests. No production authenticator, cryptographic receipt, or executor.

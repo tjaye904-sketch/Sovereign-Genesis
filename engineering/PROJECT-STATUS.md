@@ -3,7 +3,7 @@
 **Snapshot:** 2026-12-26 local, LEAP-001 integrated and LEAP-002 charter opened\
 **Host:** Dell5560, Fedora Linux 45\
 **Repository:** $HOME/Projects/sovereign-intelligence\
-**Active Leap:** LEAP-002 — G3 Authority & Governance Boundary\
+**Active Leap:** LEAP-002 — G3 Authority & Governance Boundary (design contracts complete; implementation next)\
 **Current checkout:** `leap/002-g3-authority-governance-boundary`\
 **Active Leap branch:** `leap/002-g3-authority-governance-boundary`\
 **Git state:** Local `main` and active LEAP-002 branch both begin at `f15a486147fa533c1684df7c6f0c7e691f167a97747d0e2afb330aef41f49f9b`. LEAP-001 merged locally at `af79dda`. The completed LEAP-001 feature tip and pre-integration main are protected by local archive tags; a verified SHA-256 Git bundle is stored at `../sovereign-genesis-g2-closeout-20261226.bundle`. GitHub remote/tracking refs remain historical metadata only.
@@ -127,9 +127,9 @@ These are approved design requirements, not delivered capabilities.
 
 ## 9. Immediate next actions
 
-1. Complete LEAP-002.1 API and architecture gap inventory.
-2. Define typed authority/session/consent/policy/approval/grant/receipt contracts.
-3. Implement a CPU-first authority/governance boundary with no executor, model dependency, or autonomous side effects; keep unresolved cryptographic protocols deferred to bounded ADRs.
+1. Implement the CPU-first governance/authorization core from the accepted LEAP-002 contracts.
+2. Add default-deny, exact-scope, consent, approval, expiry, revocation, replay, and concurrency tests.
+3. Keep production identity, cryptographic receipt signing, trusted UI approval, and external execution disabled.
 4. Preserve the original SHA-1 repository archive and migration map as long-term recovery evidence.
 
 ## 10. Reporting discipline

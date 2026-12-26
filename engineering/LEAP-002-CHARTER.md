@@ -63,9 +63,9 @@ Implement the first native, model-independent authority and governance boundary 
 
 | Part | Scope | Exit evidence | Status |
 |---|---|---|---|
-| 002.1 | API and architecture gap inventory | API inspection, authority gaps, dependency map | PLANNED |
-| 002.2 | Typed authority contracts and state transitions | Versioned contract specification and invariants | PLANNED |
-| 002.3 | Deferred protocol ADRs | Explicitly identify which protocol choices are required now vs. safely deferred | PLANNED |
+| 002.1 | API and architecture gap inventory | `engineering/LEAP-002-GAP-INVENTORY.md`; public API, tests, CMake graph, G2 contracts inspected | COMPLETE |
+| 002.2 | Typed authority contracts and state transitions | `architecture/G3-AUTHORITY-GOVERNANCE-CONTRACTS.md`; invariants, types, state model, errors and tests mapped | COMPLETE |
+| 002.3 | Deferred protocol ADRs | `decisions/ADR-0003-g3-authority-core-boundary.md` and `ADR-0004-g3-production-receipt-crypto-deferral.md` | COMPLETE |
 | 002.4 | CPU-first policy/authorization implementation | Library builds without model/network/OS-specific dependency | PLANNED |
 | 002.5 | Focused tests and G2 traceability | Applicable positive/negative/concurrency/failure cases pass | PLANNED |
 | 002.6 | Documentation, self-review, and local integration | Clean Release build, CTest, `git diff --check`, evidence record, local main verification | PLANNED |

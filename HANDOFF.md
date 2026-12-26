@@ -1,7 +1,7 @@
 # Sovereign Genesis — Engineering Handoff
 
 **Handoff state:** Active; LEAP-000 is in progress.\
-**Updated:** 2026-12-26\
+**Updated:** 2026-12-25 local / 2026-12-26 UTC\
 **Repository:** `$HOME/Projects/sovereign-intelligence`\
 **Host:** Dell5560, Fedora Linux 45\
 **Active branch:** `leap/000-governance-and-baseline`\
@@ -69,7 +69,7 @@ Do not claim the repository is clean, synchronized, committed, or release-ready 
 
 The successor agent has reviewed the inherited code and governing documents, confirmed the existing takeover/Leap governance, and added the approved primary-OS, owner-identity, desktop/server, Device Fabric, and Presence decisions to the constitutions, canonical architecture, requirements registry, and README. The Leap register and engineering/LEAP-000-CHARTER.md identify five parts and their closure gates. A fresh Release/Ninja build succeeded and CTest passed 3/3.
 
-All 746 project files are staged for the initial baseline commit. The local author identity is configured. The Genesis remote and SSH authentication are not yet available; after the local commit, the Leap can be integrated into main, but remote synchronization and branch cleanup remain blocked. See engineering/PROJECT-STATUS.md for the refreshed project-wide report and repository/authentication findings.
+At takeover, all 746 project files were staged. The initial baseline commit 57871c6245412036e1b24afae12ddbf26bc63a01 has since been created. The local author identity is configured. The Genesis remote and SSH authentication are not yet available; local main integration and remote synchronization remain pending. See engineering/PROJECT-STATUS.md for the refreshed project-wide report and repository/authentication findings.
 
 ## Next action
 
@@ -99,6 +99,7 @@ The current session agent (ChatGPT operating through the authorized BCD connecti
 - Confirmed that the repository already contains the agreed Leap/branch lifecycle and cross-agent takeover policies.
 - Expanded the canonical architecture, owner relationship, and foundational constitution to record the approved primary-OS direction, Sovereign-owned owner identity, desktop/server profiles, Device Fabric, and persistent nonintrusive Presence.
 - Updated requirement traceability and the Leap register to make those decisions explicit.
+- Created the initial root commit on the active Leap branch: 57871c6245412036e1b24afae12ddbf26bc63a01 (57871c6), message: chore(genesis): establish Sovereign Genesis baseline.
 - Refreshed the whole-project status report: 28 requirements, 5 DESIGN, 7 IMPLEMENTING, 16 PLANNED, 0 VERIFIED; provisional maturity score 11% under the published interim rubric.
 - Final review checks so far: git diff whitespace check PASS; high-confidence private-key/token scan found no matches; no credential/key/database artifacts were found; user-specific local paths were normalized in project-owned and reference documentation. The historical implementation source tree was not edited.
 - Staged-content audit caught and corrected an overbroad ignore rule that would have excluded five historical source files under directories named secrets/. Ignore rules are now anchored to repository-root private-data directories; all 689 files under implementation/upstream/ are included.

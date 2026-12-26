@@ -6,7 +6,7 @@ This register is the authoritative index of Leap lifecycle state. A Leap is a bo
 
 | ID | Name | Branch | Baseline | Status | Closure gate |
 |---|---|---|---|---|---|
-| LEAP-000 | Genesis Repository Governance & Baseline | `leap/000-governance-and-baseline` | Unborn `main` / empty Git history | ACTIVE | Governance and architecture docs complete; project status recorded; tests/review pass; initial commit created; merge to main verified |
+| LEAP-000 | Genesis Repository Governance & Baseline | `leap/000-governance-and-baseline` | Unborn `main`; root commit 57871c6 | ACTIVE | Governance and architecture docs complete; project status recorded; tests/review pass; initial commit created; merge to main verified |
 
 ## Leap lifecycle rules
 
@@ -37,7 +37,7 @@ The active LEAP-000 charter is engineering/LEAP-000-CHARTER.md. The existing G0â
 | 000.2 | Repository, Leap, commit, worktree, and cross-agent governance | COMPLETE | Governance policies and checklists in docs/governance/ |
 | 000.3 | Align founding architecture with primary OS, owner identity, desktop/server profiles, Device Fabric, and Presence | COMPLETE | Foundational constitution, owner relationship, canonical architecture, requirements registry |
 | 000.4 | Session-start project status and evidence refresh | COMPLETE | engineering/PROJECT-STATUS.md; Release build and 3/3 CTest pass in this session |
-| 000.5 | Final review, author/remote configuration, initial commit, main integration, and post-merge verification | IN PROGRESS | Must pass before LEAP-000 closes |
+| 000.5 | Final review, initial commit, main integration, remote synchronization, and post-merge verification | IN PROGRESS | Initial commit exists; main bootstrap merge and remote sync remain |
 
 ### LEAP-000 acceptance criteria
 

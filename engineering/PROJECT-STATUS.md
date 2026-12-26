@@ -1,11 +1,11 @@
 # Sovereign Genesis — Project Development & Completion Status
 
-**Snapshot:** 2026-12-26, refreshed during LEAP-000 continuation\
+**Snapshot:** 2026-12-25 local (2026-12-26 UTC), refreshed during LEAP-000 continuation\
 **Host:** Dell5560, Fedora Linux 45\
 **Repository:** $HOME/Projects/sovereign-intelligence\
 **Active Leap:** LEAP-000 — Genesis Repository Governance & Baseline\
 **Active branch:** leap/000-governance-and-baseline\
-**Git state:** No commits yet; all 746 project files are staged for the initial baseline commit on the active Leap branch; main is unborn.\
+**Git state:** Initial root commit 57871c6245412036e1b24afae12ddbf26bc63a01 exists on leap/000-governance-and-baseline; main is still unborn; no remote is configured.\
 **Historical source baseline:** 52e9efeb5063db34a37181d4276834d6f53908d1
 
 ## 1. Overall project completion

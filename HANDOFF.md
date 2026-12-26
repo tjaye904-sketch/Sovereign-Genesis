@@ -1,6 +1,6 @@
 # Sovereign Genesis — Engineering Handoff
 
-**Handoff state:** LEAP-001 ACTIVE; branch opened from clean, synchronized SHA-256 main; LEAP-000 remains closed.\
+**Handoff state:** LEAP-001 G2 design baseline accepted by owner on 2026-12-26; independent security review waived as a G2 prerequisite and accurately recorded as not performed. Documentation/build acceptance checks pass; closure integration and post-merge verification remain; LEAP-000 is closed.\
 **Updated:** 2026-12-26 local / 2026-12-26 UTC\
 **Repository:** `$HOME/Projects/sovereign-intelligence`\
 **Host:** Dell5560, Fedora Linux 45\
@@ -27,7 +27,7 @@ Branch: `leap/001-architecture-contracts-threat-model`
 Baseline: recorded in `engineering/LEAP-001-CHARTER.md`.
 Objective: deliver G2 component contracts, trust/data-flow contracts, authority matrix, threat model, resource and boot lifecycle, interface semantics, and contract test plan before expanding G3 implementation.
 
-The owner has authorized the next Leap and sequential continuation through subsequent Leaps after each preceding Leap satisfies its own charter and closure gates. Exactly one Leap remains active at a time. No Leap may skip its dependency gates, independent review, verification, merge, or remote synchronization.
+The owner has authorized the next Leap and sequential continuation through subsequent Leaps after each preceding Leap satisfies its own charter and closure gates. Exactly one Leap remains active at a time. No Leap may skip its dependency gates, required verification, merge, or remote synchronization. Independent review applies only where the owner or a specific charter requires it; the owner waived it as a G2 prerequisite for LEAP-001 on 2026-12-26.
 
 ### Branch-start state
 
@@ -50,11 +50,11 @@ The owner has authorized the next Leap and sequential continuation through subse
 
 ## Repository and project status
 
-- Canonical repository uses SHA-256 and is synchronized to the verified GitHub remote.
+- Canonical repository uses SHA-256. GitHub PR #1 merged LEAP-001 design to main at `4963cbbc6df8dc7ac8a594ea1dee058ca89e99414c924f6a98a1e0c3987e5616`; local/remote main was fetched and ancestry-verified on 2026-12-26.
 - All six original SHA-1 commits were translated with exact commit metadata, ancestry, messages, and committed tree contents preserved. The complete mapping is in `engineering/GIT-OBJECT-FORMAT-MIGRATION.md`.
 - `git fsck --full`, a clean Release build, and CTest 3/3 passed on the translated history.
 - The original SHA-1 checkout is preserved at `../sovereign-intelligence-sha1-archive-2026-12-25`. Do not modify or delete it as part of routine development.
-- LEAP-000 is closed. Its merged branch has been deleted locally and remotely. LEAP-001 is the only active Leap.
+- LEAP-000 is closed. Its merged branch has been deleted locally and remotely. LEAP-001 G2 design acceptance criteria are satisfied on the feature branch; closure integration and post-merge verification remain. Independent review is not a required G2 gate under the owner waiver dated 2026-12-26.
 - G3 cognitive-substrate slice 1 remains subject to its own independent review and implementation acceptance gates; LEAP-000 closure does not close G3 requirements.
 
 ## Work rules for every agent
@@ -71,11 +71,11 @@ The owner has authorized the next Leap and sequential continuation through subse
 
 ## Current LEAP-001 progress
 
-The charter and branch are established. The first verified documentation checkpoint is committed locally as `9c222dddfbef51b18b577f65317c82d15c1c02bec430d1dcda0bc3ac5e4a7de5` (`docs(architecture): draft G2 contracts and threat model`); the worktree is clean. Draft artifacts now cover 18 logical components with per-component ownership/interface/state/failure/resource/test contracts, 9 trust zones, 8 data flows, 14 protected assets, 12 actor classes, 26 threat scenarios, and 46 proposed contract cases. The architecture explicitly isolates untrusted model/plugin/parser/connector workers, keeps code execution owner-granted, makes internet research read-only by default, and preserves the distinction between state awareness and owner intent. A first internal challenge pass corrected the action-receipt flow so cognition never receives the authorization receipt. Separate Codex and Claude review attempts through the connected RDexec host both failed to start (`PROCESS_ERROR`); independent review remains an open gate. Owner-only identity/trust-anchor choices are captured in `engineering/G2-OWNER-DECISIONS.md` and are not assumed. The GitHub API currently reports the canonical repository visibility as public. No LEAP-001 branch or draft content has been pushed; confirm whether public visibility is intentional before remote publication. No production code or live system configuration is in scope for this Leap.
+LEAP-001 design artifacts cover 18 logical components with per-component ownership/interface/state/failure/resource/test contracts, 9 trust zones, 8 data flows, 14 protected assets, 12 actor classes, 26 threat scenarios, and 46 proposed contract cases. GitHub PR #1 merged this design snapshot into main at `4963cbbc6df8dc7ac8a594ea1dee058ca89e99414c924f6a98a1e0c3987e5616`; its parents are the recorded LEAP-000 main baseline and LEAP-001 design checkpoint. The local repository fetched origin/main and origin/LEAP-001. PR #1 integrated the original design snapshot into main; the current feature branch contains the owner-decision and G2 closure corrections described in `engineering/LEAP-001-CLOSURE-RECORD.md`; those corrections require a separate integration path before LEAP-001 can be marked fully closed. The owner changed the canonical GitHub repository to private. The architecture explicitly isolates untrusted model/plugin/parser/connector workers, keeps code execution owner-granted, makes internet research read-only by default, and preserves the distinction between state awareness and owner intent. A first internal challenge pass corrected the action-receipt flow so cognition never receives the authorization receipt. No independent review has been completed. The owner explicitly waived independent security review as a G2 acceptance/closure prerequisite on 2026-12-26; this is an accepted process risk, not a claim of review. On 2026-12-26, the owner explicitly approved D1=B (portable offline owner root plus device-bound keys), D2=B (passkey/security-key primary), D3=B (hardware-backed keys with protected software fallback), and D4=D (hybrid hardware plus owner-held offline audit checkpoints). These selections are documented in `engineering/G2-OWNER-DECISIONS.md`; cryptographic protocol details and lifecycle design remain subject to bounded ADRs, owner decisions where needed, and focused verification. The G2 design baseline and 46-case test plan are owner-accepted. No production code or live system configuration is in scope for this Leap. The owner waiver is a process-risk acceptance, not a claim of independent review or production security.
 
 ## Next action
 
-Resolve owner decisions D1–D4, obtain the required independent challenge review, resolve critical/high findings, and then obtain G2 phase-gate acceptance. Confirm repository visibility before pushing any LEAP-001 content. Do not close LEAP-001 on self-review alone.
+Next: integrate the G2 closure changes to `main`, verify the merged tree and remote synchronization, then open the next G3 Leap from that verified baseline. The G2 design baseline and contract-test plan are owner-accepted; the 46 cases remain unimplemented test specifications. Do not claim independent review; retain the documented process risk and deferred protocol ADRs.
 
 
 ## Git object-format migration record — 2026-12-25

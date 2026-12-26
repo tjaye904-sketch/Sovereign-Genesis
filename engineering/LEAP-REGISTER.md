@@ -4,7 +4,7 @@ This register is the authoritative index of Leap lifecycle state. A Leap is a bo
 
 ## Active Leap
 
-LEAP-001 — Architecture Contracts & Threat Model (`leap/001-architecture-contracts-threat-model`), baseline `9314e6c3d13367063af9e262576a44227eda24c51aa078cc86a670486cc6c207`.
+LEAP-001 — Architecture Contracts & Threat Model (`leap/001-architecture-contracts-threat-model`), G2 design acceptance complete; closure integration pending. Baseline `9314e6c3d13367063af9e262576a44227eda24c51aa078cc86a670486cc6c207`.
 
 | ID | Name | Branch | Baseline | Status | Closure evidence |
 |---|---|---|---|---|---|
@@ -41,7 +41,7 @@ The active LEAP-001 charter is `engineering/LEAP-001-CHARTER.md`; LEAP-000 remai
 | 001.4 | Interface, versioning, error, and failure contracts | COMPLETE | Typed vocabulary, schema evolution, errors, idempotency and concurrency semantics drafted |
 | 001.5 | Boot/session lifecycle and resource budgets | COMPLETE | 9 lifecycle states and provisional resource budgets drafted |
 | 001.6 | Threat analysis and mitigations | COMPLETE | 26 threat scenarios, mitigations and residual risks drafted |
-| 001.7 | Contract test plan and independent challenge review | IN PROGRESS | 46 contract cases mapped; independent review still open |
+| 001.7 | Contract test plan, traceability, and owner decisions | COMPLETE | 46 contract cases mapped; D1–D4 owner-approved; independent-review prerequisite waived by owner |
 | 001.8 | Documentation, consistency checks, and closure | PLANNED | Integrated G2 evidence and verified merge |
 
 ### LEAP-000 required parts

@@ -1,11 +1,11 @@
 # LEAP-001 — Architecture Contracts & Threat Model
 
-- **Status:** ACTIVE
+- **Status:** ACCEPTED — G2 design criteria satisfied; closure integration and post-merge verification pending
 - **Opened:** 2026-12-26
 - **Baseline:** `9314e6c3d13367063af9e262576a44227eda24c51aa078cc86a670486cc6c207`
 - **Branch:** `leap/001-architecture-contracts-threat-model`
 - **Accountable lead:** Sovereign Genesis engineering coordinator
-- **Independent reviewer:** Separate Codex/Claude review required before closure. Attempts to start both installed-agent review paths through the connected RDexec host returned `PROCESS_ERROR: The process could not be started`; no Codex/Claude CLI is present in the BCD shell. The independent-review gate remains open; self-review is not a substitute.
+- **Independent review:** Not required as a G2 acceptance blocker by explicit owner waiver on 2026-12-26. No independent review has been completed; this is recorded transparently as an accepted process risk, not as review evidence.
 - **Target:** Dell5560, Fedora Linux 45; platform-independent architecture contracts
 - **Roadmap alignment:** G2 — Architecture contracts and threat model
 - **Resource budget:** CPU-only documentation and static checks; no model inference, GPU, network service, external cloud dependency, sensor access, or production system mutation. Target no more than 10 concurrent build/test jobs; no new runtime dependency.
@@ -35,7 +35,7 @@ Turn the approved Sovereign founding architecture into a coherent, testable set 
 5. Platform-independent interface conventions, versioning, typed errors, idempotency, deadlines, cancellation, bounded inputs, and compatibility rules.
 6. Boot/session lifecycle, recovery and degraded states, desktop/server profiles, and resource budgets.
 7. Contract test plan with requirement-to-test traceability and negative/failure cases.
-8. Architecture decision records for consequential choices and independent challenge review.
+8. Architecture decision records for consequential choices; independent challenge review is optional advisory input, not a G2 exit prerequisite.
 
 ### Explicitly excluded
 
@@ -65,33 +65,33 @@ Turn the approved Sovereign founding architecture into a coherent, testable set 
 | 001.4 | Define platform-neutral interfaces, versioning, errors, and failure semantics | 001.1–001.3 | COMPLETE — typed vocabulary, versioning, error, idempotency and concurrency semantics drafted |
 | 001.5 | Define boot/session lifecycle and resource budgets | 001.1–001.4 | COMPLETE — 9 lifecycle states and provisional CPU/RAM/network budgets drafted |
 | 001.6 | Threat analysis and mitigations | 001.2–001.5 | COMPLETE — 26 threat scenarios and residual risks drafted |
-| 001.7 | Contract test plan, traceability, and independent challenge review | 001.1–001.6 | IN PROGRESS — 46 contract cases mapped; independent review unavailable so far |
-| 001.8 | Final documentation, static consistency checks, closure evidence | 001.7 | PLANNED |
+| 001.7 | Contract test plan, traceability, and owner decisions | 001.1–001.6 | COMPLETE — 46 contract cases mapped; D1–D4 owner-approved; independent-review prerequisite waived by owner |
+| 001.8 | Final documentation, static consistency checks, closure evidence | 001.7 | COMPLETE — closure record, clean Release build/CTest, and consistency audit recorded 2026-12-26 |
 
 ## Dependencies, assumptions, and risks
 
 - G0 governance and the approved founding direction are authoritative.
 - Existing G3 persistence code is an implementation input only; it does not establish authority, authentication, consent, encryption, or tamper-proof audit.
 - Historical upstream code remains quarantined; its known caller-asserted authority weaknesses are threat inputs, not implementation templates.
-- No separate independent reviewer is assumed available until an actual review result is obtained. Both Codex and Claude review launches through the online RDexec host returned a process-start error; neither result is counted as a review.
-- GitHub currently reports the canonical repository as public. No LEAP-001 branch has been pushed; owner confirmation of publication visibility is required before pushing.
+- Owner waiver (2026-12-26): independent security review is not a prerequisite for G2 acceptance or LEAP-001 closure. No independent review has been completed; the absence of independent challenge is an explicit residual process risk. Do not describe the design as independently reviewed.
+- GitHub PR #1 merged the LEAP-001 design snapshot to main at `4963cbbc6df8dc7ac8a594ea1dee058ca89e99414c924f6a98a1e0c3987e5616`. The owner subsequently set the canonical repository to private. Local fetch and ancestry checks confirm integration. The owner waived independent review as a G2 prerequisite; owner decisions and remaining verification/closure criteria still apply.
 - The current local threat model cannot fully qualify firmware, physical access, hardware supply chain, or every future substrate; these remain explicit residual risks.
 
 ## Acceptance and exit criteria
 
-- [ ] Every logical component has a contract in `architecture/G2-COMPONENT-CATALOG.md`: purpose, owner, inputs/outputs, dependencies, trust boundary, authority, state, failure behavior, resource limits, and linked tests.
-- [ ] Data flows and trust zones cover local, external, model, sensor, device, peer, storage, and human interaction paths.
-- [ ] Identity, authentication, intent, consent, authorization, execution, and audit are distinct and cannot be substituted for one another.
-- [ ] Default-deny, least privilege, scoped/expiring/revocable grants, execution-time revalidation, and fail-closed rules are explicit.
-- [ ] Threats include malicious/compromised model output, prompt injection, forged authority, replay, confused deputy, privilege escalation, data exfiltration, tampering/rollback, denial of service, malicious peripherals/nodes, and insider/physical compromise.
-- [ ] Boot/session lifecycle includes quarantine, recovery, degraded/offline, and safe shutdown paths.
-- [ ] CPU/RAM/storage/network budgets and overload behavior are bounded and testable.
-- [ ] Contract tests map to requirements and include negative, failure, concurrency, restart, revocation, and cross-substrate cases.
-- [ ] At least one viable architectural alternative is compared for major choices; whole-system blind spots are recorded.
-- [ ] Owner decisions D1–D4 in `engineering/G2-OWNER-DECISIONS.md` are explicitly resolved before closing the affected identity/authority/audit contracts.
-- [ ] Independent reviewer completes a challenge review and all critical/high findings are resolved or explicitly owner-accepted.
-- [ ] Release build and existing CTest suite pass; documentation consistency checks pass.
-- [ ] Handoff, Leap register, project status, requirements, and evidence are current; final commit merged to `main`, remote synchronized, and branch cleaned.
+- [x] Every logical component has a contract in `architecture/G2-COMPONENT-CATALOG.md`: purpose, owner, inputs/outputs, dependencies, trust boundary, authority, state, failure behavior, resource limits, and linked tests.
+- [x] Data flows and trust zones cover local, external, model, sensor, device, peer, storage, and human interaction paths.
+- [x] Identity, authentication, intent, consent, authorization, execution, and audit are distinct and cannot be substituted for one another.
+- [x] Default-deny, least privilege, scoped/expiring/revocable grants, execution-time revalidation, and fail-closed rules are explicit.
+- [x] Threats include malicious/compromised model output, prompt injection, forged authority, replay, confused deputy, privilege escalation, data exfiltration, tampering/rollback, denial of service, malicious peripherals/nodes, and insider/physical compromise.
+- [x] Boot/session lifecycle includes quarantine, recovery, degraded/offline, and safe shutdown paths.
+- [x] CPU/RAM/storage/network budgets and overload behavior are bounded and testable.
+- [x] Contract tests map to requirements and include negative, failure, concurrency, restart, revocation, and cross-substrate cases; the owner accepted the 46-case plan as a specification, not as executed test evidence.
+- [x] At least one viable architectural alternative is compared for major choices; whole-system blind spots and deferred details are recorded.
+- [x] Owner decisions D1–D4 in `engineering/G2-OWNER-DECISIONS.md` are explicitly resolved: D1=B, D2=B, D3=B, D4=D, owner-approved 2026-12-26.
+- [x] Owner explicitly waives independent security review as a G2 acceptance/closure prerequisite on 2026-12-26. No independent review is claimed; the accepted process risk is documented.
+- [x] Fresh clean Release build and existing CTest suite pass; documentation consistency checks pass (see `engineering/LEAP-001-CLOSURE-RECORD.md`).
+- [ ] Handoff, Leap register, project status, requirements, and evidence are current; final closure commit merged to `main`, remote synchronized, and branch cleaned (post-merge evidence to be recorded).
 
 ## Gate and escalation
 
@@ -99,4 +99,4 @@ Any uncertainty about owner authority, constitutional protections, sensor consen
 
 ## Phase gate
 
-No G3 authority/policy implementation, G4 boot/presence implementation, or later dependent Leap begins until G2 contracts and threat model are accepted. Subsequent Leaps may proceed sequentially after their dependencies and charters are satisfied.
+G2 is accepted as a platform-independent design and contract baseline under the owner decisions and explicit independent-review waiver dated 2026-12-26. This acceptance does not claim security certification, independent review, or implementation of the 46 proposed contract cases. Dependent implementation must resolve the relevant deferred protocol details in bounded ADRs and keep affected capabilities disabled until verified. Subsequent Leaps may proceed sequentially after their own dependencies and charters are satisfied.

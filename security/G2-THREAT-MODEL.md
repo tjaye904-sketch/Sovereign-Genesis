@@ -1,6 +1,6 @@
 # G2 Threat Model — Sovereign Genesis
 
-- **Status:** Proposed design baseline for LEAP-001 independent challenge review
+- **Status:** OWNER-ACCEPTED G2 threat-model baseline (2026-12-26); independent review waived as a G2 prerequisite
 - **Version:** 0.1.0
 - **Method:** Asset-centric threat analysis with STRIDE categories and abuse-case scenarios
 - **Scope:** Genesis architecture and intended desktop/server/device ecosystem; not a penetration-test result or platform certification
@@ -116,7 +116,7 @@ Risk ratings are preliminary qualitative judgments for prioritization, not measu
 | T-11 | EoP / Information disclosure | Compromised federation peer reuses another node's authority or poisons shared memory | Critical | Unique node identity, mutual authentication, per-node scope, provenance, quarantine, replay protection, revocation; peer isolation tests |
 | T-12 | Information disclosure | Connector or model adapter sends more owner data than task requires | High | Data classification, minimization, purpose binding, explicit egress, redaction, connector audit; data-release tests |
 | T-13 | DoS | Model, scheduler, parser, or connector consumes CPU/RAM/disk/network without bound | High | Per-task and aggregate quotas, deadlines, payload limits, backpressure, pause/cancel; exhaustion tests |
-| T-14 | Tampering / EoP | Package, dependency, model, or build artifact is poisoned before promotion | High | Pin/version/provenance, signatures where supported, SBOM, isolated build, independent review, reproducible evidence; tampered artifact tests |
+| T-14 | Tampering / EoP | Package, dependency, model, or build artifact is poisoned before promotion | High | Pin/version/provenance, signatures where supported, SBOM, isolated build, documented provenance review, reproducible evidence, and independent challenge where available; tampered artifact tests |
 | T-15 | Information disclosure | Audit logs capture passwords, keys, raw prompts, sensor frames, or private messages | High | Structured allowlisted audit fields, redaction, access separation, retention; secret-canary log tests |
 | T-16 | Tampering / EoP | Policy downgrade, schema rollback, or stale policy version re-enables a revoked capability | Critical | Monotonic/versioned policy, rollback evidence, execution-time version check, protected checkpoint; downgrade tests |
 | T-17 | Tampering / Information disclosure | Model replacement or context transfer leaks memory or imports adversarial persistent instructions | High | Model-neutral memory, explicit context-release policy, provenance, untrusted output; model-swap and injection tests |
@@ -183,4 +183,4 @@ This makes the architecture's modular-core choice compatible with a strict trust
 
 ## 11. G2 phase-gate requirements
 
-The threat model is accepted only after an independent reviewer challenges the assumptions, architecture alternatives, trust boundaries, and high-impact abuse cases. Critical/high findings must be resolved or explicitly accepted by the owner with documented residual risk. This document is not a penetration-test report, security certification, or claim of production security.
+G2 owner acceptance (2026-12-26): the owner explicitly waived independent security review as a prerequisite to G2 acceptance and LEAP-001 closure. No independent review has been performed or is claimed. The absence of independent challenge is an accepted process risk, not evidence that the design is secure. The threat model remains a design artifact, not a penetration-test report, security certification, or claim of production security. Its listed mitigations and residual risks must be carried into implementation charters and verified at the relevant boundaries. Future protected policy and constitutional changes retain the independent-review requirement defined by the architecture and governance documents; this G2 waiver does not repeal that control.

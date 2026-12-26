@@ -65,9 +65,10 @@ Sovereign is intended to become the primary bootable operating environment, with
 
 ## Architecture and security contracts
 
-- [G2 architecture contracts](architecture/G2-ARCHITECTURE-CONTRACTS.md) — proposed authority, data-flow, interface, lifecycle, and resource contracts.
-- [G2 component catalog](architecture/G2-COMPONENT-CATALOG.md) — per-component ownership, interfaces, dependencies, state, failure, resource, and test contracts.
-- [G2 threat model](security/G2-THREAT-MODEL.md) — assets, adversaries, trust boundaries, threats, mitigations, and residual risks.
-- [G2 contract test plan](engineering/G2-CONTRACT-TEST-PLAN.md) — proposed positive, negative, fault, concurrency, and adapter acceptance cases.
-- [G2 owner decisions](engineering/G2-OWNER-DECISIONS.md) — open root-of-trust, authentication, key-custody, and audit-recovery decisions.
-- [LEAP-001 charter](engineering/LEAP-001-CHARTER.md) — current G2 scope and exit gates.
+- [G2 architecture contracts](architecture/G2-ARCHITECTURE-CONTRACTS.md) — owner-accepted authority, data-flow, interface, lifecycle, and resource design baseline.
+- [G2 component catalog](architecture/G2-COMPONENT-CATALOG.md) — 18 owner-accepted logical component contracts.
+- [G2 threat model](security/G2-THREAT-MODEL.md) — 26 documented threats, mitigations, and residual risks; independent review waived as a G2 prerequisite by owner.
+- [G2 contract test plan](engineering/G2-CONTRACT-TEST-PLAN.md) — owner-accepted 46-case verification specification; cases remain unimplemented unless separately identified.
+- [G2 owner decisions](engineering/G2-OWNER-DECISIONS.md) — owner-approved D1–D4 trust/recovery direction and explicit deferred protocol details.
+- [LEAP-001 charter](engineering/LEAP-001-CHARTER.md) — G2 owner acceptance and exit criteria.
+- [LEAP-001 closure evidence](engineering/LEAP-001-CLOSURE-RECORD.md) — build, traceability, waiver, and residual-risk record.

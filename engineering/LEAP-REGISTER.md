@@ -4,11 +4,11 @@ This register is the authoritative index of Leap lifecycle state. A Leap is a bo
 
 ## Active Leap
 
-LEAP-003 — G3 Memory Semantics & Epistemic Provenance (`leap/003-g3-memory-semantics-epistemic-provenance`), chartered from local `main` at `0d7a75f`; branch creation follows the charter commit.
+LEAP-003 — G3 Memory Semantics & Epistemic Provenance (`leap/003-g3-memory-semantics-epistemic-provenance`), active on clean local baseline `69f026f6823b75293050f4ee60039908d9c9c0653b7d42e2318344f0e749096c`.
 
 | ID | Name | Branch | Baseline | Status | Closure evidence |
 |---|---|---|---|---|---|
-| LEAP-003 | G3 Memory Semantics & Epistemic Provenance | `leap/003-g3-memory-semantics-epistemic-provenance` (create after charter commit) | Local `main` `0d7a75f` | ACTIVE — chartered | `engineering/LEAP-003-CHARTER.md` |
+| LEAP-003 | G3 Memory Semantics & Epistemic Provenance | `leap/003-g3-memory-semantics-epistemic-provenance` | Local `main` `69f026f` | ACTIVE — chartered | `engineering/LEAP-003-CHARTER.md` |
 | LEAP-002 | G3 Authority & Governance Boundary | `leap/002-g3-authority-governance-boundary` (deleted after merge) | Local `main` `f15a486` | CLOSED | Merge `481bdff`; Release `-Werror` build 18/18, CTest 4/4; closure record |
 | LEAP-001 | Architecture Contracts & Threat Model | `leap/001-architecture-contracts-threat-model` (deleted after merge) | Local `main` before G2 merge | CLOSED | Merge `af79dda`; Release build 8/8, CTest 3/3; closure record |
 | LEAP-000 | Genesis Repository Governance & Baseline | `leap/000-governance-and-baseline` (deleted after merge) | Unborn `main`; one-time bootstrap exception | CLOSED | Historical SHA-256 main synchronization; Release build, CTest 3/3, object integrity, and remote refs verified |
@@ -87,4 +87,16 @@ LEAP-000, LEAP-001, and LEAP-002 are closed. LEAP-003 is the active charter; it 
 
 ## LEAP-003 — G3 Memory Semantics & Epistemic Provenance
 
-Charter: `engineering/LEAP-003-CHARTER.md`. The branch is created from clean local `main` after the charter and handoff updates are committed. Scope begins with typed memory, epistemic status, provenance, temporal validity, correction/retraction, and owner-controlled retention/erasure design. No model integration or sensitive-data persistence.
+Charter: `engineering/LEAP-003-CHARTER.md`; closure evidence: `engineering/LEAP-003-CLOSURE-RECORD.md`. The branch is created from clean local `main` after the charter and handoff updates are committed. Scope begins with typed memory, epistemic status, provenance, temporal validity, correction/retraction, and owner-controlled retention/erasure design. No model integration or sensitive-data persistence.
+
+
+### LEAP-003 required parts
+
+| Part | Scope | Status | Evidence / exit condition |
+|---|---|---|---|
+| 003.1 | Existing memory/persistence inventory | COMPLETE | `engineering/LEAP-003-GAP-INVENTORY.md`; append-only deletion/erasure risks recorded |
+| 003.2 | Typed memory and epistemic contracts | COMPLETE | `architecture/G3-MEMORY-EPISTEMIC-CONTRACTS.md` |
+| 003.3 | Epistemic invariants and transitions | COMPLETE | Contract sections 2–8 define status, evidence, confidence, conflict, correction, and temporal rules |
+| 003.4 | Retention/erasure ADR | COMPLETE | ADR-0005 defers persistence until owner-controlled erasure is designed and tested |
+| 003.5 | CPU-first typed memory library | COMPLETE | `core/memory/`; 16 deterministic scenarios; no storage/model/network dependency |
+| 003.6 | Verification and local integration | IN PROGRESS | Release `-Werror` 28/28, CTest 5/5 repeated 50x; analyzer 28/28 and CTest 5/5; local merge pending |

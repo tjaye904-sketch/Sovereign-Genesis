@@ -9,7 +9,7 @@ This registry links founding intent, implementation, tests, and release evidence
 | UI-001 | Polished native GUI and persistent, recognizable, nonintrusive Sovereign Presence | Availability, interaction continuity, accessibility, quiet-hours, decline/defer, and sensor-permission tests | PLANNED |
 | INT-001 | Continuous activity after prompts complete | Idle-cycle endurance and scheduler tests | PLANNED |
 | CUR-001 | Independent curiosity and inquiry | Reproducible autonomous inquiry traces | PLANNED |
-| MEM-001 | Governed persistent memory with provenance | Initial versioned state and event journal: `core/cognitive_substrate/`; retention/retrieval/deletion semantics remain open | IMPLEMENTING |
+| MEM-001 | Governed persistent memory with provenance | Versioned state/event journal plus typed in-memory memory records and claim graph in `core/memory/`; persistent memory, retrieval, access control, retention enforcement, and physical erasure remain open | IMPLEMENTING |
 | WLD-001 | Authorized external observation and ingestion | Source provenance, freshness and isolation tests | PLANNED |
 | AWR-001 | Internal and operating-domain awareness | Inventory accuracy and permission tests | PLANNED |
 | ENG-001 | Context-sensitive proactive owner engagement | Quiet hours, rate limit, decline/defer tests | PLANNED |
@@ -22,14 +22,14 @@ This registry links founding intent, implementation, tests, and release evidence
 | INTG-001 | Coherent cross-capability integration | End-to-end scenario suite | PLANNED |
 | REL-001 | Reproducible build and provenance | G3 slice build/test record: `implementation/VERIFICATION-G3-SLICE-1.md`; clean local rebuild and build-provenance verification remain open | IMPLEMENTING |
 | GEN-001 | Generalization measured rather than asserted | Held-out, cross-domain evaluation report | PLANNED |
-| EPI-001 | Distinguish verified knowledge, inference, assumption, uncertainty, and unknowns | Event source/trust/provenance capture implemented; G2 provenance envelope in `architecture/G2-ARCHITECTURE-CONTRACTS.md`; epistemic status and calibration remain open | IMPLEMENTING |
+| EPI-001 | Distinguish verified knowledge, inference, assumption, uncertainty, and unknowns | Typed epistemic states, evidence references, opaque test-only validation tokens, confidence metadata, and temporal rules in `core/memory/`; production source validation and calibration pipeline remain open | IMPLEMENTING |
 | CAU-001 | Represent causal dependencies and forecast direct/indirect consequences | Causal scenario and prediction-error tests | PLANNED |
-| ACT-001 | Separate internal thought, proposal, authorization, and external action | Persistence records are implemented in `core/cognitive_substrate/`; G2 action lifecycle in `architecture/G2-ARCHITECTURE-CONTRACTS.md`; policy/execution gate remains open | IMPLEMENTING |
+| ACT-001 | Separate internal thought, proposal, authorization, and external action | Persistence records in `core/cognitive_substrate/`, logical default-deny policy/receipt core in `core/governance/`, and typed memory domain in `core/memory/`; production identity, durable audit, and executor remain open | IMPLEMENTING |
 | ETH-002 | Evaluate effects on direct and indirect stakeholders before consequential action | G2 consequence-aware action boundary: `architecture/G2-ARCHITECTURE-CONTRACTS.md`; scenario tests planned in `engineering/G2-CONTRACT-TEST-PLAN.md` | DESIGN |
 | SOC-001 | Represent multiple perspectives, consent, and competing interests | Perspective and consent scenario tests | PLANNED |
-| SELF-001 | Detect counter-evidence, correct errors, and retract unsupported conclusions | Self-correction and calibration tests | PLANNED |
+| SELF-001 | Detect counter-evidence, correct errors, and retract unsupported conclusions | Contradiction/refutation relations, versioned correction, and terminal retraction transitions in `core/memory/`; persistent owner workflows and retrieval remain open | IMPLEMENTING |
 | DEV-002 | Preserve identity, knowledge, and developmental continuity across model replacement | Migration and model-swap contract tests | PLANNED |
-| MODEL-001 | Operate the initial cognitive core without GPU or downloaded model | Native C++23 target links only SQLite/OpenSSL; no model/GPU/network dependency | IMPLEMENTING |
+| MODEL-001 | Operate the initial cognitive core without GPU or downloaded model | Native C++23 persistence target uses SQLite/OpenSSL; governance and memory domain libraries have no model/GPU/network dependency | IMPLEMENTING |
 | ID-002 | Sovereign-owned owner identity, first-run enrollment, authentication, and recovery | G2 identity/session contract in `architecture/G2-ARCHITECTURE-CONTRACTS.md`; implementation and boundary tests planned | DESIGN |
 | DEPLOY-001 | First-class desktop and headless server deployment profiles | G2 shared lifecycle and profile contract in `architecture/G2-ARCHITECTURE-CONTRACTS.md`; profile tests planned | DESIGN |
 

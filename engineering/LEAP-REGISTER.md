@@ -4,7 +4,7 @@ This register is the authoritative index of Leap lifecycle state. A Leap is a bo
 
 ## Active Leap
 
-None. LEAP-000 is closed; the next Leap has not been authorized or started.
+LEAP-001 — Architecture Contracts & Threat Model (`leap/001-architecture-contracts-threat-model`), baseline `9314e6c3d13367063af9e262576a44227eda24c51aa078cc86a670486cc6c207`.
 
 | ID | Name | Branch | Baseline | Status | Closure evidence |
 |---|---|---|---|---|---|
@@ -28,8 +28,21 @@ None. LEAP-000 is closed; the next Leap has not been authorized or started.
 
 ## Planned roadmap alignment
 
-The active LEAP-000 charter is engineering/LEAP-000-CHARTER.md. The existing G0–G9 Genesis roadmap remains the high-level capability roadmap. Each approved roadmap milestone is delivered as a Leap with its own branch and decomposed parts. LEAP-000 is a one-time repository bootstrap/governance Leap required to establish the delivery controls before the numbered capability Leaps proceed.
+The active LEAP-001 charter is `engineering/LEAP-001-CHARTER.md`; LEAP-000 remains closed. The existing G0–G9 Genesis roadmap remains the high-level capability roadmap. Each approved roadmap milestone is delivered as a Leap with its own branch and decomposed parts. LEAP-000 is a one-time repository bootstrap/governance Leap required to establish the delivery controls before the numbered capability Leaps proceed.
 
+
+### LEAP-001 required parts
+
+| Part | Scope | Status | Evidence / exit condition |
+|---|---|---|---|
+| 001.1 | Component, asset, actor, and dependency inventory | COMPLETE | 18 components, 9 trust zones, 14 assets, 12 actor classes inventoried; detailed catalog in `architecture/G2-COMPONENT-CATALOG.md` |
+| 001.2 | Trust zones, data flows, provenance, and retention | COMPLETE | 8 data flows, data classes, provenance and egress controls drafted |
+| 001.3 | Authority, consent, and action lifecycle | COMPLETE | Authority matrix and explicit approval/action lifecycle drafted |
+| 001.4 | Interface, versioning, error, and failure contracts | COMPLETE | Typed vocabulary, schema evolution, errors, idempotency and concurrency semantics drafted |
+| 001.5 | Boot/session lifecycle and resource budgets | COMPLETE | 9 lifecycle states and provisional resource budgets drafted |
+| 001.6 | Threat analysis and mitigations | COMPLETE | 26 threat scenarios, mitigations and residual risks drafted |
+| 001.7 | Contract test plan and independent challenge review | IN PROGRESS | 46 contract cases mapped; independent review still open |
+| 001.8 | Documentation, consistency checks, and closure | PLANNED | Integrated G2 evidence and verified merge |
 
 ### LEAP-000 required parts
 

@@ -61,3 +61,13 @@ Foundational changes require a written proposal, impact analysis, independent re
 ## Product direction
 
 Sovereign is intended to become the primary bootable operating environment, with Sovereign-owned first-run owner enrollment and sign-in. Dual-boot is a supported adoption path. Desktop and headless server are first-class profiles of the same platform. The native GUI and persistent, recognizable, nonintrusive Sovereign Presence are foundational capabilities. The Sovereign Device Fabric coordinates independently identified, quarantined, explicitly authorized devices and nodes. These are architectural requirements; they are not yet implemented or qualified.
+
+
+## Architecture and security contracts
+
+- [G2 architecture contracts](architecture/G2-ARCHITECTURE-CONTRACTS.md) — proposed authority, data-flow, interface, lifecycle, and resource contracts.
+- [G2 component catalog](architecture/G2-COMPONENT-CATALOG.md) — per-component ownership, interfaces, dependencies, state, failure, resource, and test contracts.
+- [G2 threat model](security/G2-THREAT-MODEL.md) — assets, adversaries, trust boundaries, threats, mitigations, and residual risks.
+- [G2 contract test plan](engineering/G2-CONTRACT-TEST-PLAN.md) — proposed positive, negative, fault, concurrency, and adapter acceptance cases.
+- [G2 owner decisions](engineering/G2-OWNER-DECISIONS.md) — open root-of-trust, authentication, key-custody, and audit-recovery decisions.
+- [LEAP-001 charter](engineering/LEAP-001-CHARTER.md) — current G2 scope and exit gates.

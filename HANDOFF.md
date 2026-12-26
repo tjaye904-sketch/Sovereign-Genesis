@@ -1,12 +1,12 @@
 # Sovereign Genesis — Engineering Handoff
 
-**Handoff state:** LEAP-000 CLOSED 2026-12-25; canonical SHA-256 main synchronized; original SHA-1 repository preserved as a separate archive.\
-**Updated:** 2026-12-25 local / 2026-12-26 UTC\
+**Handoff state:** LEAP-001 ACTIVE; branch opened from clean, synchronized SHA-256 main; LEAP-000 remains closed.\
+**Updated:** 2026-12-26 local / 2026-12-26 UTC\
 **Repository:** `$HOME/Projects/sovereign-intelligence`\
 **Host:** Dell5560, Fedora Linux 45\
-**Current checkout:** `main`\
-**Active Leap branch:** None; LEAP-000 branch merged and deleted\
-**Branch baseline:** bootstrap exception from unborn `main`; original baseline preserved in translated history\
+**Current checkout:** `leap/001-architecture-contracts-threat-model`\
+**Active Leap branch:** `leap/001-architecture-contracts-threat-model`\
+**Branch baseline:** `9314e6c3d13367063af9e262576a44227eda24c51aa078cc86a670486cc6c207` (clean synchronized `main`)\
 **Preserved SHA-1 source tip:** `ed4001e465c3cdbdf85be30e97d6dd7f3b08efef`\
 **Canonical remote:** `git@github.com:tjaye904-sketch/Sovereign-Genesis.git` (SHA-256)\
 **Historical source baseline:** `52e9efeb5063db34a37181d4276834d6f53908d1`
@@ -19,22 +19,26 @@ The founding intelligence pillars are Reasoning, Memory, Curiosity, Governance, 
 
 Sovereign must have a polished native GUI and persistent, recognizable, nonintrusive Presence. Desktop and server are first-class deployment profiles of the same intelligence architecture. A Device Fabric coordinates trusted devices using device identity, quarantine, capability grants, and explicit authorization. Local operation must remain useful without a mandatory remote server or cloud model.
 
-## Current Leap
+## Current Leap — LEAP-001
 
-**LEAP-000 — Genesis Repository Governance & Baseline**\
-Branch: `leap/000-governance-and-baseline`\
-Objective: preserve the inherited Genesis baseline, formalize Leap/branch and cross-agent continuity governance, record the session-start project status, and incorporate the approved primary-OS, deployment, Device Fabric, and Presence decisions into architecture and requirements documentation.
+**LEAP-001 — Architecture Contracts & Threat Model**
+
+Branch: `leap/001-architecture-contracts-threat-model`
+Baseline: recorded in `engineering/LEAP-001-CHARTER.md`.
+Objective: deliver G2 component contracts, trust/data-flow contracts, authority matrix, threat model, resource and boot lifecycle, interface semantics, and contract test plan before expanding G3 implementation.
+
+The owner has authorized the next Leap and sequential continuation through subsequent Leaps after each preceding Leap satisfies its own charter and closure gates. Exactly one Leap remains active at a time. No Leap may skip its dependency gates, independent review, verification, merge, or remote synchronization.
 
 ### Branch-start state
 
-- Initial Git branch `main` was unborn; no commits, tags, remotes, or Git identity were configured.
-- All existing project files were untracked. They were inherited as the pre-existing Genesis baseline, not recreated.
-- No additional worktrees or stashes existed.
-- A pre-change archive was created outside the repository at `../sovereign-intelligence-recovery/bootstrap-before-governance-2026-12-26.tar.gz`.
-- Archive SHA-256: `d3a7f583092cb1e51c39275ecb8d53e12cc802d9d2d19ba24bbdf559b7cec5ed`.
-- The current branch was created from the unborn `main`; this is the repository's bootstrap exception because no committed main baseline yet exists.
+- `main` was clean and synchronized at the recorded charter baseline; exactly one worktree existed; no stashes or other local branches were present.
+- A fresh out-of-tree Release configure/build and CTest passed 3/3 before branch creation.
+- Original SHA-1 history is preserved separately at `../sovereign-intelligence-sha1-archive-2026-12-25`; canonical repository uses SHA-256.
+- Current target host is Dell5560 / Fedora Linux 45, Intel i9-11950H, 16 logical CPUs, 64 GiB RAM, approximately 985 GB free on the home volume at session start.
+- The existing G3 cognitive store is present and builds/tests, but its public API currently provides persistence only; no identity proof, authority context, consent grant, policy engine, executor, or authenticated audit trust anchor is implemented in Genesis.
+- Historical upstream remains quarantined. `implementation/CONSTITUTIONAL-ENFORCEMENT-REVIEW.md` documents caller-supplied role and consent weaknesses in recovered code; these inform the G2 threat model.
 
-## Verified implementation state at branch start
+## Existing implementation state at LEAP-001 start
 
 - Genesis-native cognitive substrate exists under `core/cognitive_substrate/`.
 - Current Release/Ninja build succeeds on Dell5560/Fedora 45.
@@ -50,7 +54,7 @@ Objective: preserve the inherited Genesis baseline, formalize Leap/branch and cr
 - All six original SHA-1 commits were translated with exact commit metadata, ancestry, messages, and committed tree contents preserved. The complete mapping is in `engineering/GIT-OBJECT-FORMAT-MIGRATION.md`.
 - `git fsck --full`, a clean Release build, and CTest 3/3 passed on the translated history.
 - The original SHA-1 checkout is preserved at `../sovereign-intelligence-sha1-archive-2026-12-25`. Do not modify or delete it as part of routine development.
-- LEAP-000 is closed. Its merged branch has been deleted locally and remotely. No next Leap has been authorized or started.
+- LEAP-000 is closed. Its merged branch has been deleted locally and remotely. LEAP-001 is the only active Leap.
 - G3 cognitive-substrate slice 1 remains subject to its own independent review and implementation acceptance gates; LEAP-000 closure does not close G3 requirements.
 
 ## Work rules for every agent
@@ -65,54 +69,15 @@ Objective: preserve the inherited Genesis baseline, formalize Leap/branch and cr
 8. Do not silently expand scope, redefine the mission, weaken requirements, or change protected owner authority.
 9. Never destroy, reset, clean, or delete uncertain work. Preserve and investigate first.
 
-## Current work in LEAP-000
+## Current LEAP-001 progress
 
-LEAP-000 is closed. The SHA-256 `main` branch is synchronized to the canonical remote, the merged Leap branch is deleted locally and remotely, and the translated repository passes `git fsck --full`, a clean Release build, and CTest 3/3. The original SHA-1 repository is preserved as a separate archive. No next Leap has been authorized or started.
+The charter and branch are established. The first verified documentation checkpoint is committed locally as `9c222dddfbef51b18b577f65317c82d15c1c02bec430d1dcda0bc3ac5e4a7de5` (`docs(architecture): draft G2 contracts and threat model`); the worktree is clean. Draft artifacts now cover 18 logical components with per-component ownership/interface/state/failure/resource/test contracts, 9 trust zones, 8 data flows, 14 protected assets, 12 actor classes, 26 threat scenarios, and 46 proposed contract cases. The architecture explicitly isolates untrusted model/plugin/parser/connector workers, keeps code execution owner-granted, makes internet research read-only by default, and preserves the distinction between state awareness and owner intent. A first internal challenge pass corrected the action-receipt flow so cognition never receives the authorization receipt. Separate Codex and Claude review attempts through the connected RDexec host both failed to start (`PROCESS_ERROR`); independent review remains an open gate. Owner-only identity/trust-anchor choices are captured in `engineering/G2-OWNER-DECISIONS.md` and are not assumed. The GitHub API currently reports the canonical repository visibility as public. No LEAP-001 branch or draft content has been pushed; confirm whether public visibility is intentional before remote publication. No production code or live system configuration is in scope for this Leap.
 
 ## Next action
 
-Await owner direction for the next Leap. Do not begin implementation work until a new Leap charter and branch are explicitly authorized.
+Resolve owner decisions D1–D4, obtain the required independent challenge review, resolve critical/high findings, and then obtain G2 phase-gate acceptance. Confirm repository visibility before pushing any LEAP-001 content. Do not close LEAP-001 on self-review alone.
 
 
-## Successor takeover record — 2026-12-26
-
-The current session agent (ChatGPT operating through the authorized BCD connection) inherited LEAP-000 and continued the existing leap/000-governance-and-baseline branch. No replacement branch was created.
-
-### State verified at takeover
-
-- The active Genesis repository is $HOME/Projects/sovereign-intelligence.
-- The active branch is leap/000-governance-and-baseline; it has no commits yet because the repository main is still unborn.
-- All Genesis project files are inherited untracked content on this active branch; no staged changes, stashes, or additional worktrees were found at initial inspection.
-- A pre-change archive exists at ../sovereign-intelligence-recovery/bootstrap-before-governance-2026-12-26.tar.gz, SHA-256 d3a7f583092cb1e51c39275ecb8d53e12cc802d9d2d19ba24bbdf559b7cec5ed.
-- The historical source clone at $HOME/Projects/sovereign-archives/sovereign-os-github/sovereign-os has main and origin/main at 52e9efeb5063db34a37181d4276834d6f53908d1, matching the imported historical source baseline. It is a recovery/source reference, not yet configured as the Genesis remote.
-- The Genesis repository has no remote. Its local Git author identity is configured to the authenticated GitHub login and standard ID-based no-reply address. The connected GitHub account reports login tjaye904-sketch, but its repository listing returned no repositories. The current BCD shell exposes an SSH-agent socket at /run/user/1000/ssh-agent.socket, but the agent has no identities. The previously used key path ~/.ssh/id_ed25519 and legacy key path ~/.ssh/sovereign-github-legacy are not present in this Fedora home; GitHub CLI is not installed and HTTPS remote access could not authenticate. No credentials were printed or changed.
-- Release/Ninja build completed successfully; CTest passed 3/3 (cognitive_store_tests, cognitive_store_process_writer, cognitive_store_process_reader).
-- A clean out-of-tree Release configure/build in /tmp/sovereign-genesis-leap000-verify passed; CTest passed 3/3. Whitespace check, high-confidence secret scan, and project-owned local-path scan passed.
-
-- Public-release hygiene review found no high-confidence private-key/token patterns, no large (>10 MiB) imported files, and no binary files in the historical source import. Its MIT license is preserved at implementation/upstream/LICENSE; the new Genesis repository license remains undecided and is a public-release gate.
-
-### Work inherited and completed by this successor
-
-- Reviewed the constitutions, canonical architecture, cognitive architecture foundation, requirements registry, roadmap, G3 charter, repository governance, Leap delivery policy, cross-agent continuity policy, session-start reporting requirement, takeover checklist, and implementation/verification records.
-- Confirmed that the repository already contains the agreed Leap/branch lifecycle and cross-agent takeover policies.
-- Expanded the canonical architecture, owner relationship, and foundational constitution to record the approved primary-OS direction, Sovereign-owned owner identity, desktop/server profiles, Device Fabric, and persistent nonintrusive Presence.
-- Updated requirement traceability and the Leap register to make those decisions explicit.
-- Created the initial root commit on the active Leap branch: 57871c6245412036e1b24afae12ddbf26bc63a01 (57871c6), message: chore(genesis): establish Sovereign Genesis baseline.
-- Initialized main from the bootstrap Leap and verified the integrated main at 884456448836e3bfb9fb7df97bc0593895e3e3cd (8844564); clean Release build and CTest 3/3 passed. The Leap branch remains until remote synchronization is complete.
-- Final documentation-only commit 708ee0cc6e3647c3a4a596c42c8d58ed5846176c was fast-forwarded into main; a post-merge Release build and CTest 3/3 passed. The main worktree is clean.
-- A further documentation-only handoff correction was committed and fast-forwarded to main; the final clean Release build and CTest 3/3 passed after that merge. No product code changed after the verified build.
-- Refreshed the whole-project status report: 28 requirements, 5 DESIGN, 7 IMPLEMENTING, 16 PLANNED, 0 VERIFIED; provisional maturity score 11% under the published interim rubric.
-- Final review checks so far: git diff whitespace check PASS; high-confidence private-key/token scan found no matches; no credential/key/database artifacts were found; user-specific local paths were normalized in project-owned and reference documentation. The historical implementation source tree was not edited.
-- Staged-content audit caught and corrected an overbroad ignore rule that would have excluded five historical source files under directories named secrets/. Ignore rules are now anchored to repository-root private-data directories; all 689 files under implementation/upstream/ are included.
-
-### Remaining work in this Leap
-
-- Configure the intended separate Genesis GitHub remote.
-- Restore the existing SSH identity to the BCD execution context or otherwise establish authenticated Git transport without exposing credentials.
-- Push main and the merged Leap branch, verify the remote commit history, then remove the merged Leap branch and close LEAP-000.
-- Do not begin another Leap until remote synchronization and cleanup are complete.
-
-
-## Git object-format migration correction — 2026-12-25
+## Git object-format migration record — 2026-12-25
 
 The takeover notes above describe the earlier state of the BCD SSH environment and are historical. Current verified state supersedes those details: SSH authentication to `github.com` succeeds from BCD; `origin` points to `git@github.com:tjaye904-sketch/Sovereign-Genesis.git`; the remote is SHA-256; all six source commits were translated; the translated main was pushed and verified; the merged Leap branch was then deleted. See `engineering/GIT-OBJECT-FORMAT-MIGRATION.md` for exact evidence and commit mapping.

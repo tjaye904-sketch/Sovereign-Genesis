@@ -2,7 +2,7 @@
 
 - Status: FOUNDATIONAL DESIGN
 - Scope: platform-independent cognitive architecture and its governing boundaries.
-- Implementation status: partially implemented; G3 slice 1 provides persistent identity, versioned state, provenance-bearing event history, and integrity checks. Reasoning, semantic memory, epistemic calibration, governance authorization, and remaining acceptance criteria are not yet implemented or verified.
+- Implementation status: partially implemented; G3 persistence provides persistent system identity, versioned state, provenance-bearing event history, and integrity checks. LEAP-002 adds a logical in-process default-deny governance core with typed sessions, consent, owner approval, scoped logical receipts, revocation, and concurrency tests. Production identity/cryptographic trust, durable audit/revocation, semantic memory, epistemic calibration, reasoning, and remaining acceptance criteria are not yet implemented or verified.
 - Resource posture: CPU-first, bounded, model-independent; GPU acceleration is optional.
 
 ## 1. Purpose

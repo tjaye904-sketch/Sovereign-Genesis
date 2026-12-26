@@ -1,6 +1,6 @@
 # LEAP-002 — G3 Authority & Governance Boundary
 
-- **Status:** READY FOR LOCAL INTEGRATION — implementation, tests, documentation, and self-review evidence complete
+- **Status:** CLOSED — all in-scope criteria met, locally integrated, and post-merge verified
 - **Opened:** 2026-12-26
 - **Branch:** `leap/002-g3-authority-governance-boundary`
 - **Baseline:** `f15a486147fa533c1684df7c6f0c7e691f167a97747d0e2afb330aef41f49f9b` — clean local `main` after LEAP-001 closeout
@@ -82,7 +82,7 @@ Implement the first native, model-independent authority and governance boundary 
 - [x] Applicable logical cases are implemented: CT-004, CT-005, CT-006, CT-007 (session/consent/policy revalidation only), CT-008, CT-021 (typed denial codes), CT-038, and CT-045. CT-001/002/003 are exercised only through test-only session fixtures, not production identity. CT-019 covers request-issuance idempotency only, not executor side effects. CT-009, CT-015, CT-046, and all production identity/crypto/executor cases remain open.
 - [x] Fresh Release `-Werror` build, CTest 4/4, repeated CTest 50x, GCC `-fanalyzer -Werror`, and `git diff --check` pass on Dell5560/Fedora 45.
 - [x] Documentation, known limitations, self-review, and implementation commit evidence are complete.
-- [ ] Merge locally to `main` and pass fresh post-merge verification.
+- [x] Merge locally to `main` at `481bdff` and pass fresh post-merge Release `-Werror` build 18/18 and CTest 4/4.
 
 ## 7. Risks and deferred decisions
 
@@ -97,4 +97,4 @@ No model inference, training, background daemon, GPU, cloud dependency, network 
 
 ## 9. Phase gate
 
-LEAP-002 closes only when all in-scope contracts, implementation, tests, documentation, and local integration criteria pass. Independent review is not required. This Leap does not authorize production owner authentication or consequential execution; those require later, separately scoped work and owner decisions where protocols or permissions remain unresolved.
+LEAP-002 is CLOSED: all in-scope contracts, implementation, tests, documentation, and local integration criteria passed. Independent review is not required. This Leap does not authorize production owner authentication or consequential execution; those require later, separately scoped work and owner decisions where protocols or permissions remain unresolved.

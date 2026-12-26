@@ -1,6 +1,6 @@
 # LEAP-002 — G3 Authority & Governance Boundary Closure Record
 
-- **Status:** READY FOR LOCAL INTEGRATION — implementation, tests, documentation, and self-review evidence complete
+- **Status:** CLOSED — locally integrated into `main`; post-merge Release build and CTest passed
 - **Branch:** `leap/002-g3-authority-governance-boundary`
 - **Implementation commit:** `629305038bad35431bff37ee506a008f26dd57e336b3f4138db33c434ffbfe27`
 - **Verification tag:** `leap-002-slice1-verified-20261226`
@@ -71,4 +71,13 @@ The project owner has established that project-owned tests, objective checks, an
 
 ## 7. Local integration evidence
 
-Pending: merge this branch into local `main`, run a fresh post-merge Release build and CTest, update the merge commit/main HEAD below, and then mark LEAP-002 CLOSED. Remote synchronization is intentionally not performed under the owner local-only workflow decision.
+- Local no-fast-forward merge commit: `481bdffae6f785626495c1af5dad1edcb8fbc447cb51bbb21fe193afeda148c0`.
+- Verified local `main` HEAD after merge: `481bdffae6f785626495c1af5dad1edcb8fbc447cb51bbb21fe193afeda148c0`.
+- Fresh post-merge Release `-Werror` configure/build: PASS, 18/18 build steps.
+- Fresh post-merge CTest: PASS, 4/4 (`cognitive_store_tests`, `cognitive_store_process_writer`, `cognitive_store_process_reader`, `governance_tests`).
+- `git diff --check`: PASS.
+- Completed LEAP-002 feature branch is removed locally after preservation tags and verified bundle are established.
+- Local recovery bundle: `../sovereign-genesis-leap002-closeout-20261226.bundle`; SHA-256 `fe8ad9f4e64cfcf5b20d41dcffc4c81535260fc43bfb3a3c6e73ae007e3c1a30`.
+- Remote synchronization was intentionally not performed. Existing remote configuration and tracking refs are preserved as historical metadata only.
+
+LEAP-002 is CLOSED on local `main`. Production identity, cryptographic receipt trust, trusted approval UI, durable revocation/audit, and external execution remain explicitly deferred.

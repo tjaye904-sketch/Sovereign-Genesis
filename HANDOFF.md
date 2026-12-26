@@ -1,13 +1,14 @@
 # Sovereign Genesis — Engineering Handoff
 
-**Handoff state:** LEAP-001 / G2 is locally integrated and post-merge tested. LEAP-002 / G3 Authority & Governance Boundary implementation and tests are complete; local integration is the remaining closeout gate.
+**Handoff state:** LEAP-001 / G2 and LEAP-002 / G3 Authority & Governance Boundary are closed and locally integrated. LEAP-003 / G3 Memory Semantics & Epistemic Provenance is next to be chartered.
 **Updated:** 2026-12-26 local
 **Repository:** `$HOME/Projects/sovereign-intelligence`
 **Host:** Dell5560, Fedora Linux 45
-**Current checkout:** `leap/002-g3-authority-governance-boundary`
+**Current checkout:** local `main` at `481bdff`
 **LEAP-002 branch baseline:** `f15a486147fa533c1684df7c6f0c7e691f167a97747d0e2afb330aef41f49f9b` (clean local main after LEAP-001 closeout)
 **LEAP-002 implementation commit:** `629305038bad35431bff37ee506a008f26dd57e336b3f4138db33c434ffbfe27`
-**Active branch:** `leap/002-g3-authority-governance-boundary`
+**LEAP-002 merge commit:** `481bdffae6f785626495c1af5dad1edcb8fbc447cb51bbb21fe193afeda148c0`
+**Next branch:** `leap/003-g3-memory-semantics-epistemic-provenance`
 **Preserved SHA-1 source tip:** `ed4001e465c3cdbdf85be30e97d6dd7f3b08efef`
 **Historical remote:** `origin` is preserved as metadata only; no remote operation is required
 **Historical source baseline:** `52e9efeb5063db34a37181d4276834d6f53908d1`
@@ -48,12 +49,12 @@ The native cognitive substrate exists under `core/cognitive_substrate/`. It prov
 
 Historical upstream remains quarantined under `implementation/upstream/`; 689 source files from baseline `52e9efeb5063db34a37181d4276834d6f53908d1` are preserved as reference, not automatically accepted implementation. The original SHA-1 repository archive and migration map must remain intact.
 
-## Active Leap — LEAP-002
+## Completed Leap — LEAP-002
 
-**LEAP-002 — G3 Authority & Governance Boundary**
+**LEAP-002 — G3 Authority & Governance Boundary (CLOSED)**
 
 Charter: `engineering/LEAP-002-CHARTER.md`.
-Branch: `leap/002-g3-authority-governance-boundary`, created from clean local `main` at `f15a486`.
+Branch: `leap/002-g3-authority-governance-boundary` (completed and locally integrated at `481bdff`).
 Objective: implement a CPU-first, model-independent authority/governance boundary that separates cognition and proposals from authentication, consent, policy decisions, owner approval, scoped grants, and authorization receipts. No executor or external side effect is in scope.
 
 ### Completed design work
@@ -94,4 +95,4 @@ Production authority-sensitive capabilities remain disabled until their authenti
 
 ## Immediate next action
 
-Commit the LEAP-002 closure record, locally merge to `main`, and run fresh post-merge verification. Keep production identity, cryptographic receipt, trusted UI, durable revocation, and executor disabled.
+Create LEAP-003 — G3 Memory Semantics & Epistemic Provenance from clean local `main`. Keep model integration, production identity/cryptographic receipts, trusted approval UI, durable audit/revocation, and external execution out of scope until their own contracts are ready.

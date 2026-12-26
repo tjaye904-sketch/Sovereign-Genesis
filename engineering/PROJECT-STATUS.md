@@ -3,10 +3,10 @@
 **Snapshot:** 2026-12-26 local, LEAP-001 integrated and LEAP-002 charter opened\
 **Host:** Dell5560, Fedora Linux 45\
 **Repository:** $HOME/Projects/sovereign-intelligence\
-**Active Leap:** LEAP-002 — G3 Authority & Governance Boundary (implementation and tests complete; local integration next)\
-**Current checkout:** `leap/002-g3-authority-governance-boundary` at `6293050`\
-**Active Leap branch:** `leap/002-g3-authority-governance-boundary`\
-**Git state:** Local `main` baseline is `f15a486`; LEAP-002 implementation is committed at `6293050` and tagged `leap-002-slice1-verified-20261226`. LEAP-001 merged locally at `af79dda`. Verified local SHA-256 bundles preserve G2 closeout and LEAP-002 slice 1; remote/tracking refs remain historical metadata only.
+**Active Leap:** None — LEAP-002 closed; LEAP-003 is next to be chartered\
+**Current checkout:** `main` at `481bdff`\
+**Active Leap branch:** none; next branch will be `leap/003-g3-memory-semantics-epistemic-provenance`\
+**Git state:** Local `main` HEAD is `481bdff`; LEAP-002 is integrated and its feature branch is preserved by `archive/leap002-closeout-20261226` until cleanup. Verified SHA-256 bundles preserve G2 and LEAP-002 history; remote/tracking refs remain historical metadata only.
 **Historical source baseline:** 52e9efeb5063db34a37181d4276834d6f53908d1
 
 ## 1. Overall project completion
@@ -127,10 +127,10 @@ These are approved design requirements, not delivered capabilities.
 
 ## 9. Immediate next actions
 
-1. Commit the LEAP-002 closure record and final project-status updates.
-2. Locally merge LEAP-002 to main and run fresh post-merge verification.
+1. Remove the completed LEAP-002 feature branch after confirming its archive tag and recovery bundle.
+2. Open LEAP-003 — G3 Memory Semantics & Epistemic Provenance from local `main`.
 3. Keep production identity, cryptographic receipt signing, trusted UI approval, durable audit/revocation, and external execution disabled.
-4. Open the next G3 Leap only after LEAP-002 closes.
+4. Preserve the original SHA-1 archive and historical upstream source.
 
 ## 10. Reporting discipline
 

@@ -4,7 +4,7 @@ This register is the authoritative index of Leap lifecycle state. A Leap is a bo
 
 ## Active Leap
 
-LEAP-002 — G3 Authority & Governance Boundary (`leap/002-g3-authority-governance-boundary`), active on clean local baseline `f15a486147fa533c1684df7c6f0c7e691f167a97747d0e2afb330aef41f49f9b`.
+No active Leap between closure and opening of the next charter. LEAP-002 is closed; LEAP-003 is the next planned G3 slice.
 
 | ID | Name | Branch | Baseline | Status | Closure evidence |
 |---|---|---|---|---|---|
@@ -24,13 +24,15 @@ LEAP-002 — G3 Authority & Governance Boundary (`leap/002-g3-authority-governan
 
 ## Completed Leaps
 
+- **LEAP-002 — G3 Authority & Governance Boundary** — CLOSED 2026-12-26. Implementation commit `6293050`; local merge commit `481bdff`; fresh post-merge Release `-Werror` build 18/18 and CTest 4/4 passed. Evidence: `engineering/LEAP-002-CLOSURE-RECORD.md` and `implementation/G3-AUTHORITY-GOVERNANCE-RECORD.md`.
+
 - **LEAP-001 — Architecture Contracts & Threat Model** — CLOSED 2026-12-26. G2 owner-accepted design; local merge `af79dda34976c53237a33027f04be9b53961e24b11e01bd0691c4e8837bc9816`; post-merge Release build 8/8 and CTest 3/3 passed. Remote synchronization intentionally omitted. Evidence: `engineering/LEAP-001-CLOSURE-RECORD.md`.
 
 - **LEAP-000 — Genesis Repository Governance & Baseline** — CLOSED 2026-12-25. All acceptance criteria passed; main is synchronized to the SHA-256 GitHub remote; merged branch removed. Evidence: `HANDOFF.md`, `engineering/PROJECT-STATUS.md`, and `engineering/GIT-OBJECT-FORMAT-MIGRATION.md`.
 
 ## Planned roadmap alignment
 
-LEAP-001 is closed; the active LEAP-002 charter is `engineering/LEAP-002-CHARTER.md`; LEAP-000 remains closed. The existing G0–G9 Genesis roadmap remains the high-level capability roadmap. Each approved roadmap milestone is delivered as a Leap with its own branch and decomposed parts. LEAP-000 is a one-time repository bootstrap/governance Leap required to establish the delivery controls before the numbered capability Leaps proceed.
+LEAP-000, LEAP-001, and LEAP-002 are closed. LEAP-003 will be the next G3 Leap, chartered from the verified local `main` baseline. The existing G0–G9 Genesis roadmap remains the high-level capability roadmap. Each approved roadmap milestone is delivered as a Leap with its own branch and decomposed parts. LEAP-000 is a one-time repository bootstrap/governance Leap required to establish the delivery controls before the numbered capability Leaps proceed.
 
 
 ### LEAP-001 required parts
@@ -77,4 +79,4 @@ LEAP-001 is closed; the active LEAP-002 charter is `engineering/LEAP-002-CHARTER
 | 002.3 | Bounded ADRs for deferred identity and cryptographic protocols | COMPLETE | ADR-0003 in-process boundary; ADR-0004 production crypto deferral |
 | 002.4 | CPU-first governance/authorization core | COMPLETE | `core/governance/`; no model/network/OS-specific dependency; no executor |
 | 002.5 | Contract, negative, concurrency, replay, and failure tests | COMPLETE | 15 governance scenarios; Release `-Werror` CTest 4/4; 50 repeated runs; GCC `-fanalyzer -Werror` CTest 4/4; CT-019 only partial |
-| 002.6 | Documentation, self-review, and local integration | IN PROGRESS | Closure record complete; local merge and post-merge verification pending |
+| 002.6 | Documentation, self-review, and local integration | COMPLETE | Local merge `481bdff`; post-merge Release `-Werror` build 18/18 and CTest 4/4 |

@@ -88,3 +88,15 @@ LEAP-000, LEAP-001, and LEAP-002 are closed. LEAP-003 is the active charter; it 
 ## LEAP-003 — G3 Memory Semantics & Epistemic Provenance
 
 Charter: `engineering/LEAP-003-CHARTER.md`. The branch is created from clean local `main` after the charter and handoff updates are committed. Scope begins with typed memory, epistemic status, provenance, temporal validity, correction/retraction, and owner-controlled retention/erasure design. No model integration or sensitive-data persistence.
+
+
+### LEAP-003 required parts
+
+| Part | Scope | Status | Evidence / exit condition |
+|---|---|---|---|
+| 003.1 | Existing memory/persistence inventory | COMPLETE | `engineering/LEAP-003-GAP-INVENTORY.md`; append-only deletion/erasure risks recorded |
+| 003.2 | Typed memory and epistemic contracts | COMPLETE | `architecture/G3-MEMORY-EPISTEMIC-CONTRACTS.md` |
+| 003.3 | Epistemic invariants and transitions | COMPLETE | Contract sections 2–8 define status, evidence, confidence, conflict, correction, and temporal rules |
+| 003.4 | Retention/erasure ADR | COMPLETE | ADR-0005 defers persistence until owner-controlled erasure is designed and tested |
+| 003.5 | CPU-first typed memory library | PLANNED | Compiled library and deterministic unit tests |
+| 003.6 | Verification and local integration | PLANNED | Release build, CTest, analyzer, docs, local merge |

@@ -94,10 +94,10 @@ Define platform-neutral types for:
 
 | Part | Deliverable | Evidence | Status |
 |---|---|---|---|
-| 003.1 | Existing memory/persistence inventory | API/schema/test and retention gap report | PLANNED |
+| 003.1 | Existing memory/persistence inventory | `engineering/LEAP-003-GAP-INVENTORY.md`; API, schema, tests, and append-only erasure limits inspected | COMPLETE |
 | 003.2 | Typed memory/epistemic contracts | Versioned architecture contract | PLANNED |
-| 003.3 | Epistemic invariants and transitions | Explicit validation/state-transition specification | PLANNED |
-| 003.4 | Retention/erasure ADR | Owner-control, append-only, backup, and deletion decision | PLANNED |
+| 003.3 | Epistemic invariants and transitions | Contract sections 2–8; evidence requirements, confidence, contradiction, correction, retraction, temporal rules | COMPLETE |
+| 003.4 | Retention/erasure ADR | `decisions/ADR-0005-memory-persistence-and-erasure-deferral.md`; persistence deferred until erasure semantics are tested | COMPLETE |
 | 003.5 | CPU-first typed memory library | Compiled library and deterministic unit tests | PLANNED |
 | 003.6 | Verification and local integration | Release build, CTest, analyzer, docs, local merge | PLANNED |
 

@@ -127,9 +127,9 @@ These are approved design requirements, not delivered capabilities.
 
 ## 9. Immediate next actions
 
-1. Complete LEAP-003.1 inventory of memory persistence, provenance, epistemic gaps, and append-only deletion constraints.
-2. Define typed memory/epistemic contracts and retention/erasure ADR.
-3. Implement the CPU-first domain library with deterministic tests; keep persistence integration deferred until deletion semantics are safe.
+1. Implement the CPU-first memory-domain library from the accepted contracts.
+2. Add deterministic tests for provenance, epistemic status, confidence, contradiction, correction, retraction, and temporal validity.
+3. Keep persistence integration and sensitive-data storage deferred until deletion semantics are safe.
 4. Preserve the original SHA-1 archive and historical upstream source.
 
 ## 10. Reporting discipline

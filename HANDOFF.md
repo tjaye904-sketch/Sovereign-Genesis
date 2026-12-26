@@ -95,7 +95,7 @@ Production authority-sensitive capabilities remain disabled until their authenti
 
 ## Immediate next action
 
-Start LEAP-003.1 by inspecting `CognitiveStore`, its schema and tests, memory requirements, provenance, and append-only retention/deletion constraints. Produce the gap inventory before changing storage. Keep model integration, live ingestion, and sensitive-data persistence out of scope until the retention/erasure contract is settled.
+LEAP-003.1–003.4 are complete: the gap inventory, typed memory/epistemic contracts, transition invariants, and ADR-0005 retention/erasure deferral are recorded. Implement the pure CPU-first domain library and deterministic tests next. Keep model integration, live ingestion, and sensitive-data persistence out of scope.
 
 
 ## Active Leap — LEAP-003

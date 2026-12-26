@@ -1,6 +1,6 @@
 # G2 Component Contract Catalog
 
-- **Status:** Proposed design baseline for LEAP-001 review
+- **Status:** OWNER-ACCEPTED G2 design baseline (2026-12-26); implementation remains future work
 - **Parent contract:** `architecture/G2-ARCHITECTURE-CONTRACTS.md`
 - **Scope:** Logical ownership, interfaces, dependencies, authority, state, failure, resource bounds, and acceptance tests for each initial component
 - **Important:** These are logical component-owner roles, not assigned human maintainers. Contracts are design requirements; they are not evidence of implementation.

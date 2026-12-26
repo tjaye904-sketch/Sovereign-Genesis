@@ -4,7 +4,7 @@ This register is the authoritative index of Leap lifecycle state. A Leap is a bo
 
 ## Active Leap
 
-LEAP-001 — Architecture Contracts & Threat Model (`leap/001-architecture-contracts-threat-model`), baseline `9314e6c3d13367063af9e262576a44227eda24c51aa078cc86a670486cc6c207`.
+LEAP-001 — Architecture Contracts & Threat Model (`leap/001-architecture-contracts-threat-model`), G2 design acceptance complete; closure integration pending. Baseline `9314e6c3d13367063af9e262576a44227eda24c51aa078cc86a670486cc6c207`.
 
 | ID | Name | Branch | Baseline | Status | Closure evidence |
 |---|---|---|---|---|---|

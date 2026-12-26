@@ -1,6 +1,6 @@
 # G2 Architecture Contract Test Plan
 
-- **Status:** Design plan; tests are not yet implemented unless separately identified
+- **Status:** OWNER-ACCEPTED DESIGN PLAN (2026-12-26); the 46 cases are specified and mapped, not yet implemented or executed unless separately identified
 - **Parent:** LEAP-001 — Architecture Contracts & Threat Model
 - **Normative source:** `architecture/G2-ARCHITECTURE-CONTRACTS.md` and `security/G2-THREAT-MODEL.md`
 
@@ -88,4 +88,6 @@ These are architecture constraints; exact enforcement may use C++ module boundar
 
 ## 5. Acceptance and reporting
 
-A case is not passed because a corresponding test is planned. Each implemented case records command, environment, commit, test result, and relevant artifact. A critical negative test must prove no side effect occurred. G2 exit requires the test plan to be reviewed and accepted; implementation and execution of all cases belong to later Leaps unless a specific test is required to validate a G2 design artifact.
+**Owner acceptance (2026-12-26):** The owner accepted this 46-case plan as the G2 contract-test specification and traceability baseline. This accepts the scope and intended verification semantics; it does not claim that any of the 46 cases has been implemented or passed.
+
+A case is not passed because a corresponding test is planned. Each implemented case records command, environment, commit, test result, and relevant artifact. A critical negative test must prove no side effect occurred. Implementation and execution of the cases belong to later Leaps unless a specific test is required to validate a design artifact. Any dependent capability remains disabled until its applicable critical contract cases pass.

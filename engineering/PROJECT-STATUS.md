@@ -1,17 +1,17 @@
 # Sovereign Genesis — Project Development & Completion Status
 
-**Snapshot:** 2026-12-26 local, LEAP-001 integrated and LEAP-002 charter opened\
+**Snapshot:** 2026-12-26 local, LEAP-002 integrated and LEAP-003 memory-domain slice implemented\
 **Host:** Dell5560, Fedora Linux 45\
 **Repository:** $HOME/Projects/sovereign-intelligence\
-**Active Leap:** LEAP-003 — G3 Memory Semantics & Epistemic Provenance (chartered; branch creation follows charter commit)\
-**Current checkout:** `leap/003-g3-memory-semantics-epistemic-provenance` at `69f026f`\
+**Active Leap:** LEAP-003 — G3 Memory Semantics & Epistemic Provenance (typed domain slice implemented; local integration next)\
+**Current checkout:** `leap/003-g3-memory-semantics-epistemic-provenance` at `69f026f` plus uncommitted LEAP-003 implementation and closeout updates\
 **Active Leap branch:** `leap/003-g3-memory-semantics-epistemic-provenance`\
 **Git state:** Local `main` and active LEAP-003 branch begin at `69f026f`; LEAP-002 is integrated at `481bdff` and its completed feature branch has been deleted after archive tagging and verified local bundles. Verified SHA-256 bundles preserve G2 and LEAP-002 history; remote/tracking refs remain historical metadata only.
 **Historical source baseline:** 52e9efeb5063db34a37181d4276834d6f53908d1
 
 ## 1. Overall project completion
 
-**Provisional requirements-maturity score: 11%.**
+**Provisional requirements-maturity score: 13%.**
 
 This score measures the maturity of the 28 registered top-level requirements, not the percentage of a usable operating system that exists. The rubric is deliberately conservative and interim:
 
@@ -20,8 +20,8 @@ This score measures the maturity of the 28 registered top-level requirements, no
 - IMPLEMENTING = 35 points: a partial implementation or evidence exists, but the full requirement remains open.
 - VERIFIED = 100 points: all requirement acceptance criteria have been tested and evidence reviewed.
 
-Session-start calculation: 4 DESIGN, 8 IMPLEMENTING, 16 PLANNED, 0 VERIFIED.\
-(4 × 10 + 8 × 35 + 16 × 0) / 28 = 11.43%, rounded to **11%**.
+Session-start calculation: 4 DESIGN, 9 IMPLEMENTING, 15 PLANNED, 0 VERIFIED.\
+(4 × 10 + 9 × 35 + 15 × 0) / 28 = 12.68%, rounded to **13%**.
 
 This is an equal-weighted requirements-maturity proxy, not yet the criticality/dependency-weighted project score required by the long-term governance standard. Do not compare it with a future weighted score without documenting the methodology change. No top-level requirement is currently VERIFIED, even though a narrow implementation slice has passing tests. Code volume, document count, and commit count are not progress measures.
 
@@ -84,7 +84,7 @@ The current test set is narrow. It does not qualify the complete cognitive archi
 | G0 — Founding design baseline | Materially established; LEAP-000 CLOSED | Subsequent architecture and capability Leaps remain planned |
 | G1 — Recovery and provenance inventory | Recovery/source inventory materially established | Resolve remaining documented audit discrepancies before any migration use |
 | G2 — Architecture contracts and threat model | OWNER-ACCEPTED design baseline; D1–D4 owner decisions recorded; 46-case contract plan accepted; 18 components, 26 threats and traceability statically validated | Implementation and execution of the 46 cases belong to dependent Leaps; protocol details remain deferred to bounded ADRs; independent review not required under the owner project-wide verification decision |
-| G3 — Platform-independent core skeleton | Persistence slice 1 and logical governance slice implemented and host-tested | Production identity/crypto, trusted approval, durable audit/revocation, memory semantics, event/task contracts, adapter contracts, broader tests |
+| G3 — Platform-independent core skeleton | Persistence, logical governance, and typed memory/epistemic domain slices implemented and host-tested | Production identity/crypto, trusted approval, durable audit/revocation, persistent memory/erasure, retrieval, event/task contracts, adapters, broader tests |
 | G4 — Bootable presence prototype | Not started | Native GUI, persistent Presence, boot path, avatar host, recovery mode |
 | G5 — Continuous intelligence and curiosity | Not started | Scheduler, inquiry lifecycle, budgets, provenance-aware learning, interruption/resumption |
 | G6 — World observation and owner engagement | Not started | Authorized connectors, verification pipeline, consent and quiet-hours controls |
@@ -119,7 +119,7 @@ These are approved design requirements, not delivered capabilities.
 
 - No LEAP-000 closure blocker remains. The original SHA-1 history is preserved locally and the complete old-to-new commit mapping is tracked in the repository.
 - The historical source clone is not the Genesis remote and must not be overwritten or repurposed without an explicit migration plan. The imported historical source carries an MIT license in implementation/upstream/LICENSE; the new Genesis repository license remains an owner decision and must be resolved before public release.
-- G3 now has two narrow slices: persistence (`core/cognitive_substrate/`) and a logical in-process governance core (`core/governance/`). The latter is default-deny and host-tested but is not production authentication, cryptographic authorization, durable revocation, audit qualification, or an executor.
+- G3 now has three narrow slices: persistence (`core/cognitive_substrate/`), logical in-process governance (`core/governance/`), and typed in-memory memory/epistemic semantics (`core/memory/`). The latter two remain non-production: no production identity, cryptographic authorization, durable revocation, audit qualification, persistent memory, physical erasure, or executor.
 - Historical recovery audit records unresolved host-state backup size/hash mismatch and contradictory old deployment-state documentation; do not use the suspect image for restore or infer deployment state from it.
 - G2 architecture contracts, component catalog, threat model, owner-decision record, and 46-case contract test plan are owner-accepted in LEAP-001. D1–D4 are approved (D1=B, D2=B, D3=B, D4=D) as of 2026-12-26. Independent review is not required by owner decision; project-owned tests and documented self-review are the acceptance standard. Fresh clean Release build and CTest 3/3 passed; the 46 contract cases remain proposed tests for later implementation, not executed evidence.
 - GitHub remote refs are retained only as historical metadata; all current development and integration are local by owner direction. The new Genesis repository license remains an owner decision before any public release.
@@ -127,10 +127,10 @@ These are approved design requirements, not delivered capabilities.
 
 ## 9. Immediate next actions
 
-1. Implement the CPU-first memory-domain library from the accepted contracts.
-2. Add deterministic tests for provenance, epistemic status, confidence, contradiction, correction, retraction, and temporal validity.
+1. Complete LEAP-003 implementation record, docs traceability, self-review, and commit.
+2. Locally merge LEAP-003 to `main` and run fresh post-merge Release build/CTest.
 3. Keep persistence integration and sensitive-data storage deferred until deletion semantics are safe.
-4. Preserve the original SHA-1 archive and historical upstream source.
+4. Open the next G3 boundary only after LEAP-003 closes.
 
 ## 10. Reporting discipline
 

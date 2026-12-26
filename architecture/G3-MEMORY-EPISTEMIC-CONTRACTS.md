@@ -1,6 +1,6 @@
 # G3 Memory & Epistemic Contracts — LEAP-003
 
-- **Status:** DESIGN BASELINE — domain model implementation follows LEAP-003.1–003.4
+- **Status:** IMPLEMENTED DOMAIN SLICE — typed in-memory model and validation; persistence remains deferred
 - **Version:** 0.1.0
 - **Parent:** `engineering/LEAP-003-CHARTER.md`
 - **Requirements:** MEM-001, EPI-001, SELF-001
@@ -9,7 +9,7 @@
 
 Define typed, model-independent memory records and claims that preserve provenance, evidence, epistemic status, uncertainty, temporal validity, sensitivity, retention intent, and correction/retraction lineage. This is a domain contract, not a database schema or an automatic ingestion pipeline.
 
-The first implementation is a pure CPU-first C++ domain library. It does not persist data, ingest live personal information, invoke models, or authorize actions. Persistence integration is deferred until owner-controlled retention and erasure semantics are decided and tested.
+The implemented first slice is a pure CPU-first C++ domain library in `core/memory/`. It does not persist data, ingest live personal information, invoke models, or authorize actions. Verification evidence and limitations are in `implementation/G3-MEMORY-EPISTEMIC-RECORD.md`. Persistence integration is deferred until owner-controlled retention and erasure semantics are decided and tested.
 
 ## 2. Non-negotiable invariants
 
@@ -41,7 +41,7 @@ The first implementation is a pure CPU-first C++ domain library. It does not per
 | `TemporalValidity` | Observed-at, valid-from, optional valid-until/expiry | Ordered and deterministic; no implicit freshness |
 | `SensitivityClass` | Public, internal, personal, sensitive, restricted | Explicit; does not itself enforce access control |
 | `RetentionClass` | Do-not-persist, ephemeral, session, durable, owner-controlled | Explicit; does not itself erase data |
-| `MemoryRelation` | Supports, refutes, contradicts, derived-from, supersedes, corrects, retracts | Directed, typed relation with explicit endpoints |
+| `MemoryRelation` | Supports, refutes, contradicts, derived-from, supersedes, corrects | Directed, typed relation with explicit endpoints |
 | `MemoryRevision` | New version linked to prior record/claim | Must preserve predecessor identity and reason |
 
 ## 4. Provenance and evidence
@@ -55,7 +55,7 @@ A provenance envelope records origin, source identifier/reference, capture time,
 - an inference derived from other claims;
 - imported historical material.
 
-A `SourceTrust` value is a claim about source handling, not proof of identity. Authenticated source identity belongs to a future identity/source-validation boundary. The domain model must never convert caller-supplied `trust_label="verified"` into verified knowledge.
+The implementation represents validation results as opaque `EvidenceVerification` values bound to the complete evidence reference, validation method, and verification time. Their constructor is private; LEAP-003 currently supplies only a guarded test fixture. A production source-verification service is not implemented. A `SourceTrust` value is a claim about source handling, not proof of identity. Authenticated source identity belongs to a future identity/source-validation boundary. The domain model must never convert caller-supplied `trust_label="verified"` into verified knowledge.
 
 An `EvidenceRef` identifies a concrete supporting or contradicting item. `EvidenceValidation` is explicit and records the validation method and result. Evidence may be invalidated or superseded without deleting the historical claim that relied on it.
 
@@ -91,7 +91,7 @@ These are logical history semantics only. They do not imply that the underlying 
 
 Capture/observation time, claim-valid-from, and claim-valid-until are separate. Time values use a monotonic representation for validation and an explicit wall-clock provenance value for display/audit. A claim with an expired validity interval is stale, not automatically false. A claim with unknown temporal bounds must be labelled as such.
 
-The initial domain implementation uses injected timestamps for deterministic tests. It does not claim a trusted clock source.
+The domain implementation uses injected timestamps for deterministic tests. It does not claim a trusted clock source.
 
 ## 9. Sensitivity and retention
 

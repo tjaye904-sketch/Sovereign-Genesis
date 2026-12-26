@@ -95,7 +95,7 @@ Production authority-sensitive capabilities remain disabled until their authenti
 
 ## Immediate next action
 
-LEAP-003.1–003.4 are complete: the gap inventory, typed memory/epistemic contracts, transition invariants, and ADR-0005 retention/erasure deferral are recorded. Implement the pure CPU-first domain library and deterministic tests next. Keep model integration, live ingestion, and sensitive-data persistence out of scope.
+LEAP-003.1–003.5 are complete: inventory, typed contracts, epistemic invariants, ADR-0005, and the pure CPU-first memory domain library with 16 scenarios. Complete the implementation record, docs traceability, self-review, local merge, and post-merge verification. Keep persistence, live ingestion, and sensitive-data storage out of scope.
 
 
 ## Active Leap — LEAP-003

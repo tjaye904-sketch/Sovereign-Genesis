@@ -1,6 +1,6 @@
 # LEAP-003 — G3 Memory Semantics & Epistemic Provenance
 
-- **Status:** CHARTERED — implementation has not started
+- **Status:** IMPLEMENTED SLICE 1 — tests and documentation complete; local integration pending
 - **Baseline:** local `main` at `69f026f6823b75293050f4ee60039908d9c9c0653b7d42e2318344f0e749096c` after LEAP-002 closure and LEAP-003 charter commit
 - **Active branch:** `leap/003-g3-memory-semantics-epistemic-provenance`
 - **Platform:** Dell5560 / Fedora Linux 45
@@ -77,29 +77,30 @@ Define platform-neutral types for:
 
 ## 4. Acceptance criteria
 
-- [ ] Typed memory and epistemic value types compile without model/GPU/network dependencies.
-- [ ] Provenance is explicit and cannot be mistaken for authenticated identity.
-- [ ] Model-generated content alone cannot reach `VerifiedKnowledge`.
-- [ ] Evidence-backed belief and verified knowledge have distinct validation requirements.
-- [ ] Confidence is bounded, optional, and never auto-promotes epistemic status.
-- [ ] Contradictory claims are preserved as competing claims with explicit relations.
-- [ ] Corrections and retractions preserve lineage and do not silently overwrite prior claims.
-- [ ] Temporal validity and freshness are deterministic and tested.
-- [ ] Sensitivity and retention metadata are validated; no sensitive real-world data is persisted.
-- [ ] Append-only persistence and physical erasure constraints are explicitly resolved before any storage integration.
-- [ ] Relevant tests, Release `-Werror`, GCC `-fanalyzer`, and documentation traceability pass.
-- [ ] Self-review, implementation evidence, local merge, and post-merge verification are complete.
+- [x] Typed memory and epistemic value types compile without model/GPU/network dependencies.
+- [x] Provenance is explicit and cannot be mistaken for authenticated identity.
+- [x] Model-generated content alone cannot reach `VerifiedKnowledge`.
+- [x] Evidence-backed belief and verified knowledge have distinct validation requirements.
+- [x] Confidence is bounded, optional, and never auto-promotes epistemic status.
+- [x] Contradictory claims are preserved as competing claims with explicit relations.
+- [x] Corrections and retractions preserve lineage and do not silently overwrite prior claims.
+- [x] Temporal validity and freshness are deterministic and tested.
+- [x] Sensitivity and retention metadata are validated; no sensitive real-world data is persisted.
+- [x] Append-only persistence and physical erasure constraints are explicitly resolved before any storage integration.
+- [x] Relevant tests, Release `-Werror`, GCC `-fanalyzer`, and documentation traceability pass.
+- [x] Self-review and implementation evidence are complete.
+- [ ] Local merge and post-merge verification are complete.
 
 ## 5. Work parts
 
 | Part | Deliverable | Evidence | Status |
 |---|---|---|---|
 | 003.1 | Existing memory/persistence inventory | `engineering/LEAP-003-GAP-INVENTORY.md`; API, schema, tests, and append-only erasure limits inspected | COMPLETE |
-| 003.2 | Typed memory/epistemic contracts | Versioned architecture contract | PLANNED |
+| 003.2 | Typed memory/epistemic contracts | `architecture/G3-MEMORY-EPISTEMIC-CONTRACTS.md`; typed model and invariants implemented | COMPLETE |
 | 003.3 | Epistemic invariants and transitions | Contract sections 2–8; evidence requirements, confidence, contradiction, correction, retraction, temporal rules | COMPLETE |
 | 003.4 | Retention/erasure ADR | `decisions/ADR-0005-memory-persistence-and-erasure-deferral.md`; persistence deferred until erasure semantics are tested | COMPLETE |
-| 003.5 | CPU-first typed memory library | Compiled library and deterministic unit tests | PLANNED |
-| 003.6 | Verification and local integration | Release build, CTest, analyzer, docs, local merge | PLANNED |
+| 003.5 | CPU-first typed memory library | `core/memory/`; 16 deterministic scenarios; pure in-memory domain library | COMPLETE |
+| 003.6 | Verification and local integration | Release `-Werror` 28/28; CTest 5/5 repeated 50x; GCC `-fanalyzer -Werror` 28/28 and CTest 5/5; local merge pending | IN PROGRESS |
 
 ## 6. Dependencies and risks
 

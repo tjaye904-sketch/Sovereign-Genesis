@@ -11,6 +11,8 @@ The persistence slice is in `core/cognitive_substrate/`. It provides model-indep
 
 The first logical authority/governance slice is in `core/governance/`. It provides typed session/request/consent/approval/receipt contracts, default-deny policy evaluation, exact resource/scope constraints, short-lived one-use logical receipts, revocation, and concurrency serialization. It is separate from persistence and has no model, GPU, network, or cloud dependency. It is not production authentication or cryptographic authorization: its ledger is process-local, the test fixtures are not authenticators, and no action executor exists. See `implementation/G3-AUTHORITY-GOVERNANCE-RECORD.md`.
 
+The first memory/epistemic domain slice is in `core/memory/`. It provides typed memory and claim records, provenance/evidence contracts, explicit epistemic states, bounded confidence metadata, temporal validity, contradiction relations, versioned correction, and terminal retraction. It is pure in-memory domain logic with no persistence adapter, live ingestion, model integration, or physical erasure. Sensitive memory persistence remains disabled until the retention/erasure design is implemented and tested. See `implementation/G3-MEMORY-EPISTEMIC-RECORD.md`.
+
 ```sh
 cmake -S . -B build -G Ninja -DCMAKE_BUILD_TYPE=Release
 cmake --build build --parallel 10
@@ -51,7 +53,7 @@ The import is traceable source, not automatic endorsement or direct integration.
 10. Capability claims require repeatable evaluation.
 
 ## Current status
-The Genesis-native persistence slice and first logical governance slice are implemented and tested on Dell5560/Fedora 45. The governance slice is not production identity, cryptographic authorization, durable revocation, audit qualification, or an executor. Sovereign is not yet a complete reasoning system, implementation-qualified operating environment, bootable release, or claim of artificial general intelligence. Remaining memory, epistemic, production governance, reasoning, GUI/Presence, Device Fabric, and cross-platform acceptance criteria are still open.
+The Genesis-native persistence slice and first logical governance slice are implemented and tested on Dell5560/Fedora 45. The governance slice is not production identity, cryptographic authorization, durable revocation, audit qualification, or an executor. Sovereign is not yet a complete reasoning system, implementation-qualified operating environment, bootable release, or claim of artificial general intelligence. Typed in-memory memory/epistemic semantics now exist, but persistent personal memory, retrieval, physical erasure, production governance, reasoning, GUI/Presence, Device Fabric, and cross-platform acceptance criteria remain open.
 
 ## Initial host
 Fedora Linux 45 on Dell5560 is the initial development host only. Fedora-specific integration belongs behind a substrate adapter. The cognitive core must not depend on Fedora, NixOS, or a single OS.
@@ -77,5 +79,8 @@ Sovereign is intended to become the primary bootable operating environment, with
 - [LEAP-002 charter](engineering/LEAP-002-CHARTER.md) — G3 authority/governance implementation scope.
 - [LEAP-002 closure record](engineering/LEAP-002-CLOSURE-RECORD.md) — local merge and post-merge verification evidence.
 - [LEAP-003 charter](engineering/LEAP-003-CHARTER.md) — G3 memory semantics and epistemic provenance scope.
+- [LEAP-003 gap inventory](engineering/LEAP-003-GAP-INVENTORY.md) — existing persistence and retention constraints.
+- [LEAP-003 memory contracts](architecture/G3-MEMORY-EPISTEMIC-CONTRACTS.md) — typed memory, evidence, epistemic status, and retention rules.
+- [LEAP-003 implementation record](implementation/G3-MEMORY-EPISTEMIC-RECORD.md) — code, tests, and explicit limitations.
 - [G3 authority contracts](architecture/G3-AUTHORITY-GOVERNANCE-CONTRACTS.md) — typed boundaries, state model, and test mapping.
 - [G3 authority implementation record](implementation/G3-AUTHORITY-GOVERNANCE-RECORD.md) — implementation, tests, and production limitations.

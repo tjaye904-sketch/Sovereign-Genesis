@@ -88,3 +88,8 @@ The Device Fabric is the platform-independent coordination and trust layer for d
 New devices, peripherals, storage, operating-system images, and peer nodes enter a quarantine/Virtual Trust Bridge state before receiving access. Discovery does not imply trust; connectivity does not imply authorization; a capability advertisement does not grant permission. Each node receives distinct credentials and least-privilege capabilities under owner-controlled identity and policy.
 
 The Fabric supports optional federation across desktop, server, laptop, mobile, and approved peripheral/IoT nodes. Nodes remain independently operable when disconnected. Synchronization and workload delegation are explicit, authenticated, policy-controlled, and revocable. A server is a peer infrastructure node, not the owner of Sovereign or a mandatory central brain.
+
+
+## 13. G2 contract elaboration
+
+The detailed component, authority, data-flow, interface, boot/session, and resource contracts are being elaborated in `architecture/G2-ARCHITECTURE-CONTRACTS.md` and `architecture/G2-COMPONENT-CATALOG.md`; the corresponding threat model is `security/G2-THREAT-MODEL.md`, owner decisions are in `engineering/G2-OWNER-DECISIONS.md`, and proposed acceptance cases are in `engineering/G2-CONTRACT-TEST-PLAN.md`. These G2 artifacts are a proposed design baseline under LEAP-001 until independent challenge review and phase-gate acceptance are recorded. They do not imply that the described controls are implemented.

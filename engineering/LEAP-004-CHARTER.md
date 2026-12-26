@@ -87,10 +87,10 @@ Define a typed task record and explicit transition graph for proposal, authoriza
 
 | Part | Deliverable | Evidence | Status |
 |---|---|---|---|
-| 004.1 | Existing event/task inventory | API/schema/test and G2 traceability gap report | PLANNED |
-| 004.2 | Typed event envelope contracts | Versioned architecture contract | PLANNED |
-| 004.3 | Task state machine | Transition graph and invariants | PLANNED |
-| 004.4 | Idempotency/replay/audit ADRs | Explicit dedupe, deadlines, unknown outcome, and audit failure semantics | PLANNED |
+| 004.1 | Existing event/task inventory | `engineering/LEAP-004-GAP-INVENTORY.md`; event append/query, tests, and CT mapping inspected | COMPLETE |
+| 004.2 | Typed event envelope contracts | `architecture/G3-EVENT-TASK-CONTRACTS.md`; event kinds, payloads, correlation/causation, schema and bounds defined | COMPLETE |
+| 004.3 | Task state machine | Contract sections 4–6 define states, allowed transitions, audit, deadline, cancellation, and unknown-outcome rules | COMPLETE |
+| 004.4 | Idempotency/replay/audit ADRs | ADR-0006 process-local idempotency boundary; ADR-0007 audit and unknown-outcome semantics | COMPLETE |
 | 004.5 | CPU-first event/task domain library | Compiled library and deterministic tests | PLANNED |
 | 004.6 | Verification and local integration | Release build, CTest, analyzer, docs, local merge | PLANNED |
 

@@ -114,9 +114,9 @@ Charter: `engineering/LEAP-004-CHARTER.md`. Scope begins with existing event/tas
 
 | Part | Scope | Status | Evidence / exit condition |
 |---|---|---|---|
-| 004.1 | Existing event/task inventory | PLANNED | Event API/schema/test and G2 traceability gap report |
-| 004.2 | Typed event envelope contracts | PLANNED | Versioned architecture contract |
-| 004.3 | Task state machine | PLANNED | Transition graph and invariants |
-| 004.4 | Idempotency/replay/audit ADRs | PLANNED | Explicit dedupe, deadlines, unknown outcome, and audit failure semantics |
+| 004.1 | Existing event/task inventory | COMPLETE | `engineering/LEAP-004-GAP-INVENTORY.md`; event journal, task gaps, and CT mapping recorded |
+| 004.2 | Typed event envelope contracts | COMPLETE | `architecture/G3-EVENT-TASK-CONTRACTS.md` |
+| 004.3 | Task state machine | COMPLETE | Contract sections 4–6; states, transitions, audit, deadlines, cancellation, unknown outcomes |
+| 004.4 | Idempotency/replay/audit ADRs | COMPLETE | ADR-0006 and ADR-0007
 | 004.5 | CPU-first event/task domain library | PLANNED | Compiled library and deterministic tests |
 | 004.6 | Verification and local integration | PLANNED | Release build, CTest, analyzer, docs, local merge |

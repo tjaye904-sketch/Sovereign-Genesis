@@ -95,7 +95,7 @@ Production authority-sensitive capabilities remain disabled until their authenti
 
 ## Immediate next action
 
-Start LEAP-004.1 by inspecting the event journal, event IDs/sequences/hash chain, task lifecycle gaps, replay/idempotency behavior, audit dependencies, and G2 CT-010/015/019/020/021/022/044/045. Produce the gap inventory before changing persistence. Keep all external side effects disabled.
+LEAP-004.1–004.4 are complete: event/task gap inventory, typed event/task contracts, transition rules, and ADR-0006/0007 define process-local idempotency, audit, deadlines, cancellation, and unknown outcomes. Implement the CPU-first domain library and deterministic tests next. Keep durable persistence and all external side effects disabled.
 
 
 ## Completed Leap — LEAP-003

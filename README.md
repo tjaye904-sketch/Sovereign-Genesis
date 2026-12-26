@@ -84,5 +84,7 @@ Sovereign is intended to become the primary bootable operating environment, with
 - [LEAP-003 implementation record](implementation/G3-MEMORY-EPISTEMIC-RECORD.md) — code, tests, and explicit limitations.
 - [LEAP-003 closure record](engineering/LEAP-003-CLOSURE-RECORD.md) — local integration and post-merge verification evidence.
 - [LEAP-004 charter](engineering/LEAP-004-CHARTER.md) — G3 event/task lifecycle scope.
+- [LEAP-004 gap inventory](engineering/LEAP-004-GAP-INVENTORY.md) — current event journal and lifecycle gaps.
+- [LEAP-004 event/task contracts](architecture/G3-EVENT-TASK-CONTRACTS.md) — typed envelopes, task states, idempotency, audit, and unknown outcomes.
 - [G3 authority contracts](architecture/G3-AUTHORITY-GOVERNANCE-CONTRACTS.md) — typed boundaries, state model, and test mapping.
 - [G3 authority implementation record](implementation/G3-AUTHORITY-GOVERNANCE-RECORD.md) — implementation, tests, and production limitations.

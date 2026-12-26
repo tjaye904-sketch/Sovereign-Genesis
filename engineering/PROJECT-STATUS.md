@@ -127,9 +127,9 @@ These are approved design requirements, not delivered capabilities.
 
 ## 9. Immediate next actions
 
-1. Complete LEAP-004.1 inventory of event journal, task lifecycle, replay, idempotency, and audit gaps.
-2. Define typed event/task contracts and explicit failure/recovery semantics.
-3. Implement the CPU-first domain state machine with deterministic tests; no executor or external side effects.
+1. Implement the CPU-first event/task domain library from the accepted contracts.
+2. Add deterministic tests for event schema, idempotency, state transitions, deadlines, audit, and unknown outcomes.
+3. Keep durable persistence and all external side effects disabled.
 4. Preserve the original SHA-1 archive and historical upstream source.
 
 ## 10. Reporting discipline

@@ -1,12 +1,12 @@
 # Sovereign Genesis — Project Development & Completion Status
 
-**Snapshot:** 2026-12-26 local, LEAP-001 design checkpoint\
+**Snapshot:** 2026-12-26 local, post-PR-#1 integration verification\
 **Host:** Dell5560, Fedora Linux 45\
 **Repository:** $HOME/Projects/sovereign-intelligence\
 **Active Leap:** LEAP-001 — Architecture Contracts & Threat Model\
 **Current checkout:** `leap/001-architecture-contracts-threat-model`\
 **Active Leap branch:** `leap/001-architecture-contracts-threat-model`\
-**Git state:** Canonical `main` is SHA-256 and synchronized at `9314e6c3d13367063af9e262576a44227eda24c51aa078cc86a670486cc6c207`. LEAP-001 has one clean local checkpoint commit, `9c222dddfbef51b18b577f65317c82d15c1c02bec430d1dcda0bc3ac5e4a7de5`, on `leap/001-architecture-contracts-threat-model`; it is not pushed pending owner confirmation of repository visibility. Original SHA-1 checkout is preserved at `../sovereign-intelligence-sha1-archive-2026-12-25`.\
+**Git state:** Canonical SHA-256 `main` is at merge commit `4963cbbc6df8dc7ac8a594ea1dee058ca89e99414c924f6a98a1e0c3987e5616` (PR #1). Its parents are `9314e6c3d13367063af9e262576a44227eda24c51aa078cc86a670486cc6c207` and `a3d9298f7482a738de9e16ab14f744ea8a9bcf8844cd1d4c4149721f1662fef5`. On 2026-12-26, local fetch confirmed origin/main and origin/LEAP-001 and verified the feature tip is an ancestor of main. Current checkout remains `leap/001-architecture-contracts-threat-model`; working tree was clean at inspection. The owner has set the canonical GitHub repository to private. Original SHA-1 checkout is preserved at `../sovereign-intelligence-sha1-archive-2026-12-25`.\
 **Historical source baseline:** 52e9efeb5063db34a37181d4276834d6f53908d1
 
 ## 1. Overall project completion
@@ -27,13 +27,13 @@ This is an equal-weighted requirements-maturity proxy, not yet the criticality/d
 
 ## 2. Session-start findings and current repository state
 
-- Current checkout: `leap/001-architecture-contracts-threat-model` in the canonical SHA-256 repository. LEAP-000 is closed; LEAP-001 is the only active Leap.
-- At branch opening, `main` was clean and synchronized. The active LEAP-001 worktree is clean at its first local documentation checkpoint. Exactly one worktree exists; no stashes or additional worktrees exist.
-- The canonical repository is SHA-256 and synchronized. The original SHA-1 repository is retained as a separate local archive; see `engineering/GIT-OBJECT-FORMAT-MIGRATION.md` for the complete commit map.
+- Current checkout: `leap/001-architecture-contracts-threat-model` in the canonical SHA-256 repository. LEAP-000 is closed. LEAP-001 remains the only active Leap: its design snapshot is merged, but G2 acceptance/closure gates remain open.
+- At branch opening, `main` was clean and synchronized. At this session's inspection, exactly one worktree existed and the LEAP-001 worktree was clean before the current handoff/status corrections; no stashes or additional worktrees were present.
+- The canonical repository is SHA-256. The fetched remote main is at PR #1 merge commit `4963cbbc`; the local fetch verified the merged feature tip is an ancestor of main. The original SHA-1 repository is retained as a separate local archive; see `engineering/GIT-OBJECT-FORMAT-MIGRATION.md` for the complete commit map.
 - Local Git author identity is configured to the authenticated GitHub login and its standard ID-based no-reply address.
 - A pre-change recovery archive exists outside the repository: ../sovereign-intelligence-recovery/bootstrap-before-governance-2026-12-26.tar.gz. SHA-256: d3a7f583092cb1e51c39275ecb8d53e12cc802d9d2d19ba24bbdf559b7cec5ed.
 - The historical source clone at ~/Projects/sovereign-archives/sovereign-os-github/sovereign-os has main and origin/main at the historical source baseline. It is a preserved source reference, not the Genesis remote.
-- The connected GitHub identity is `tjaye904-sketch`. SSH authentication from the Dell BCD execution context succeeds; canonical `origin` is the SHA-256 repository and `main` is synchronized at the LEAP-001 baseline. LEAP-001 changes remain local on its dedicated branch until its acceptance gates pass.
+- The connected GitHub identity is `tjaye904-sketch`. SSH authentication from the Dell BCD execution context succeeds; canonical `origin` is the SHA-256 repository. PR #1 integrated the LEAP-001 design snapshot to main; follow-up gate corrections on the feature branch still require a separate integration path.
 - A different public repository named Sovereign-Technology/Sovereign-os was previously identified as unrelated; do not use it as the Genesis remote.
 - The imported historical source carries an MIT license at implementation/upstream/LICENSE. The license for the new Genesis repository remains an owner decision before public release.
 
@@ -60,9 +60,9 @@ This is an equal-weighted requirements-maturity proxy, not yet the criticality/d
 
 Fresh verification in this session on Dell5560 / Fedora 45:
 
-- Clean out-of-tree configure: `cmake -S . -B /tmp/sovereign-genesis-leap001-verify -G Ninja -DCMAKE_BUILD_TYPE=Release` — PASS.
-- Clean Release build: `cmake --build /tmp/sovereign-genesis-leap001-verify --parallel 10` — PASS.
-- Clean CTest: `ctest --test-dir /tmp/sovereign-genesis-leap001-verify --output-on-failure` — PASS, 3/3:
+- Post-merge clean out-of-tree configure: `cmake -S . -B /tmp/sovereign-genesis-leap001-postmerge-20261226 -G Ninja -DCMAKE_BUILD_TYPE=Release` — PASS.
+- Post-merge clean Release build: `cmake --build /tmp/sovereign-genesis-leap001-postmerge-20261226 --parallel 10` — PASS.
+- Post-merge clean CTest: `ctest --test-dir /tmp/sovereign-genesis-leap001-postmerge-20261226 --output-on-failure` — PASS, 3/3:
   - cognitive_store_tests
   - cognitive_store_process_writer
   - cognitive_store_process_reader
@@ -79,7 +79,7 @@ The current test set is narrow. It does not qualify the complete cognitive archi
 |---|---|---|
 | G0 — Founding design baseline | Materially established; LEAP-000 CLOSED | Subsequent architecture and capability Leaps remain planned |
 | G1 — Recovery and provenance inventory | Recovery/source inventory materially established | Resolve remaining documented audit discrepancies before any migration use |
-| G2 — Architecture contracts and threat model | LEAP-001 active; first design draft complete | Independent challenge review, contract-test plan acceptance, and closure remain open |
+| G2 — Architecture contracts and threat model | Design snapshot merged to main via PR #1; LEAP-001 still active | Independent challenge review, owner decisions D1–D4, critical/high finding disposition, contract-test plan acceptance, and formal closure remain open |
 | G3 — Platform-independent core skeleton | Partial implementation | Memory semantics, policy boundary, event/task contracts, adapter contracts, broader tests and independent review |
 | G4 — Bootable presence prototype | Not started | Native GUI, persistent Presence, boot path, avatar host, recovery mode |
 | G5 — Continuous intelligence and curiosity | Not started | Scheduler, inquiry lifecycle, budgets, provenance-aware learning, interruption/resumption |
@@ -118,16 +118,15 @@ These are approved design requirements, not delivered capabilities.
 - G3 slice 1 remains a narrow persistence implementation and has not passed independent review/commit gates. Its current API does not implement the G2 authority, consent, policy, or execution contracts.
 - Historical recovery audit records unresolved host-state backup size/hash mismatch and contradictory old deployment-state documentation; do not use the suspect image for restore or infer deployment state from it.
 - G2 architecture contracts, component catalog, threat model, owner-decision brief, and contract test plan are drafted in LEAP-001; independent review and owner decisions D1–D4 remain open. The two RDexec review launches failed to start, so no independent review is claimed.
-- GitHub currently reports `Sovereign-Genesis` as public. No LEAP-001 changes have been pushed; owner confirmation of public/private visibility is required before publication. The repository license is also still undecided.
+- GitHub PR #1 is merged to main at `4963cbbc`; the owner has since set `Sovereign-Genesis` to private. Repository visibility is no longer a publication blocker for the current private workflow. The new Genesis repository license remains an owner decision before any public release.
 - No cross-platform qualification, bootable OS, or public release evidence exists.
 
 ## 9. Immediate next actions
 
 1. Resolve the owner-only decisions D1–D4 in `engineering/G2-OWNER-DECISIONS.md`.
-2. Obtain independent challenge review and resolve critical/high findings.
-3. Confirm repository visibility before pushing the LEAP-001 branch.
-4. Close and synchronize LEAP-001 only after all acceptance gates pass; then continue to the next dependency-ready Leap.
-5. Preserve the original SHA-1 repository archive and migration map as long-term recovery evidence.
+2. Obtain owner decisions D1–D4 in `engineering/G2-OWNER-DECISIONS.md`; these must not be inferred by the implementation agent.
+3. Close LEAP-001 only after all acceptance gates pass; then continue to the next dependency-ready Leap.
+4. Preserve the original SHA-1 repository archive and migration map as long-term recovery evidence.
 
 ## 10. Reporting discipline
 

@@ -74,7 +74,7 @@ Turn the approved Sovereign founding architecture into a coherent, testable set 
 - Existing G3 persistence code is an implementation input only; it does not establish authority, authentication, consent, encryption, or tamper-proof audit.
 - Historical upstream code remains quarantined; its known caller-asserted authority weaknesses are threat inputs, not implementation templates.
 - No separate independent reviewer is assumed available until an actual review result is obtained. Both Codex and Claude review launches through the online RDexec host returned a process-start error; neither result is counted as a review.
-- GitHub currently reports the canonical repository as public. No LEAP-001 branch has been pushed; owner confirmation of publication visibility is required before pushing.
+- GitHub PR #1 merged the LEAP-001 design snapshot to main at `4963cbbc6df8dc7ac8a594ea1dee058ca89e99414c924f6a98a1e0c3987e5616`. The owner subsequently set the canonical repository to private. Local fetch and ancestry checks confirm integration. This merge does not satisfy the independent-review or owner-decision gates.
 - The current local threat model cannot fully qualify firmware, physical access, hardware supply chain, or every future substrate; these remain explicit residual risks.
 
 ## Acceptance and exit criteria

@@ -1,13 +1,13 @@
 # G3 Authority & Governance Contracts — LEAP-002
 
-- **Status:** DESIGN BASELINE — LEAP-002 implementation target; not yet implemented or enabled for production actions
+- **Status:** IMPLEMENTED AND TESTED — logical in-process slice; production authority remains disabled
 - **Version:** 0.1.0
 - **Parent:** `engineering/LEAP-002-CHARTER.md`
 - **Normative basis:** G2 authority model in `architecture/G2-ARCHITECTURE-CONTRACTS.md` §§5, 7, 8 and component catalog §§2.3–2.12
 
 ## 1. Purpose and boundary
 
-This contract defines the first native governance boundary between cognition and operational authority. It is platform-independent, CPU-first, model-independent, and initially in-process. It can normalize requests, evaluate policy, verify logical consent/approval evidence supplied by trusted interfaces, issue short-lived logical grants, and validate/revoke them. It cannot perform actions.
+This contract defines the first native governance boundary between cognition and operational authority. The first CPU-first, model-independent in-process implementation now exists in `core/governance/`. It normalizes requests, evaluates policy, verifies logical consent/approval evidence, issues short-lived process-local receipts, and validates/revokes them. It cannot perform actions. Implementation evidence and limitations are recorded in `implementation/G3-AUTHORITY-GOVERNANCE-RECORD.md`.
 
 This first slice is not a production authenticator or cryptographic trust service. Test-only issuers may construct otherwise opaque evidence for deterministic tests. Production authority issuance remains unavailable until owner authentication, trusted approval presentation, key custody/signing, trusted time, and durable revocation protocols are implemented and tested.
 
@@ -26,6 +26,8 @@ This first slice is not a production authenticator or cryptographic trust servic
 
 ## 3. Typed vocabulary
 
+`AuthenticationStrength` is limited to the owner-session proof level (for example, passkey and risk-based step-up). It is not a statement about D3 hardware signing-key custody; authentication proof and cryptographic signing keys remain distinct trust domains. Biometrics, when later enabled, are only local convenience signals and do not independently create consent or action authority.
+
 The following are semantic types. Exact serialization and production cryptographic representations are deferred. Public APIs use strongly typed identifiers rather than arbitrary role strings or generic JSON maps.
 
 | Type | Required fields / meaning | Issuance rule |
@@ -38,10 +40,11 @@ The following are semantic types. Exact serialization and production cryptograph
 | `PurposeId` | Enumerated purpose | Must be registered and policy-allowed |
 | `Scope` | Exact operation, fields, quantity, destination/target constraints | Bounded and canonicalized; no wildcard escalation |
 | `PolicyVersion` | Immutable policy version reference | Policy store only |
+| `PolicyRule` | Registered action/resource/purpose, exact resource and scope allow-lists, minimum session strength, consent requirement, owner-approval requirement, required owner principal, bounded receipt lifetime | Protected policy store; in-process snapshot only in this slice |
 | `AuthorizationRequest` | Request ID, principal/session, action, resource, purpose, scope, environment, canonical request binding, deadline | Built by request normalizer from explicit request context |
 | `ConsentGrant` | Grant ID, principal/session, resource, purpose, data scope, issued-at, expiry, revocation generation | Consent authority only; test-only issuer initially |
 | `PolicyDecision` | Allow/deny, reason code, policy version, approval/consent requirements | Policy engine only |
-| `OwnerApproval` | Approver/session, canonical request binding, exact scope, issued-at, expiry, one-use nonce | Trusted approval boundary; test-only fixture initially |
+| `OwnerApproval` | Explicit owner approver/session (distinct from requesting actor), canonical request binding, exact scope, issued-at, expiry, one-use nonce | Trusted approval boundary validates the owner session; test-only fixture initially |
 | `CapabilityGrant` | Grant ID, request binding, principal/session, action/resource/purpose/scope, policy version, expiry, revocation generation, one-use semantics | Capability authority only |
 | `AuthorizationReceipt` | Opaque handle to exact grant and one-use consumption state | Capability authority only; never exposed to cognition |
 | `ExecutionOutcome` | Completed/failed/partial/unknown result classification | Future executor only; no executor in this Leap |
@@ -87,7 +90,7 @@ Output: typed `PolicyDecision`. The evaluator MUST:
 - produce deterministic reason codes;
 - default deny on any missing dependency or exception.
 
-The policy engine never authenticates, captures consent, presents approval, issues receipts, or executes actions.
+The policy rule names the required owner principal separately from the requesting actor. The approval provider must authenticate that owner session; the logical core only checks the test-issued approval object and exact request binding. The policy engine never authenticates, captures consent, presents approval, issues receipts, or executes actions.
 
 ## 7. Capability issuance and validation
 
@@ -103,7 +106,7 @@ The core returns typed outcomes for `DENIED`, `EXPIRED`, `REVOKED`, `REPLAYED`, 
 
 ## 9. Persistence and audit boundary
 
-The initial authorization ledger may be process-local for deterministic semantics and tests. It is not durable across process restart and cannot authorize production actions. The existing `CognitiveStore` may record minimal decision evidence, but that record is not a source of authority and must not be treated as a receipt store. Durable grant/revocation state, authenticated audit records, external checkpoints, and crash recovery require later design and tests.
+The implemented authorization ledger is process-local for deterministic semantics and tests. It is not durable across process restart and cannot authorize production actions. The existing `CognitiveStore` may record minimal decision evidence, but that record is not a source of authority and must not be treated as a receipt store. Durable grant/revocation state, authenticated audit records, external checkpoints, and crash recovery require later design and tests.
 
 ## 10. Required tests and G2 traceability
 

@@ -1,0 +1,20 @@
+add_library(sovereign_governance src/governance.cpp)
+target_include_directories(sovereign_governance PUBLIC ${CMAKE_CURRENT_SOURCE_DIR}/include)
+target_compile_features(sovereign_governance PUBLIC cxx_std_23)
+if(CMAKE_CXX_COMPILER_ID MATCHES "GNU|Clang")
+    target_compile_options(sovereign_governance PRIVATE -Wall -Wextra -Wpedantic -Wconversion -Wsign-conversion)
+endif()
+
+if(BUILD_TESTING)
+    find_package(Threads REQUIRED)
+    add_executable(governance_tests
+        tests/governance_tests.cpp
+        tests/support/governance_test_fixture.cpp)
+    target_include_directories(governance_tests PRIVATE ${CMAKE_CURRENT_SOURCE_DIR}/tests/support)
+    target_compile_definitions(governance_tests PRIVATE SOVEREIGN_GOVERNANCE_TESTING=1)
+    target_link_libraries(governance_tests PRIVATE sovereign_governance Threads::Threads)
+    if(CMAKE_CXX_COMPILER_ID MATCHES "GNU|Clang")
+        target_compile_options(governance_tests PRIVATE -Wall -Wextra -Wpedantic -Wconversion -Wsign-conversion)
+    endif()
+    add_test(NAME governance_tests COMMAND governance_tests)
+endif()

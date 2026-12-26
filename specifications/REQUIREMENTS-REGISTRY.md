@@ -15,7 +15,7 @@ This registry links founding intent, implementation, tests, and release evidence
 | ENG-001 | Context-sensitive proactive owner engagement | Quiet hours, rate limit, decline/defer tests | PLANNED |
 | IDN-001 | Adaptive avatar with versioning and rollback | Preview, rollback, permission and accessibility tests | PLANNED |
 | MOR-001 | Protected moral constitution | G2 constitutional invariants and threat analysis: `architecture/G2-ARCHITECTURE-CONTRACTS.md`, `security/G2-THREAT-MODEL.md`; conformance tests planned | DESIGN |
-| GOV-001 | Explicit authority classes and owner approval | G2 authority matrix: `architecture/G2-ARCHITECTURE-CONTRACTS.md`; enforcement tests planned in `engineering/G2-CONTRACT-TEST-PLAN.md` | DESIGN |
+| GOV-001 | Explicit authority classes and owner approval | G2 authority matrix; logical default-deny core and tests in `core/governance/`; production identity, cryptographic receipt, trusted approval UI, durable audit/revocation and executor remain open | IMPLEMENTING |
 | DEV-001 | Self-improvement isolated from live system | Sandbox boundary and promotion tests | PLANNED |
 | SUB-001 | Platform-independent core contracts | Standard C++ storage API; multi-substrate qualification remains open | IMPLEMENTING |
 | FED-001 | Sovereign Device Fabric with discovery, device identity, quarantine, scoped capabilities, secure communication, revocation, and lifecycle management | G2 device-zone and enrollment contract in `architecture/G2-ARCHITECTURE-CONTRACTS.md`; trust tests planned in `engineering/G2-CONTRACT-TEST-PLAN.md` | PLANNED |

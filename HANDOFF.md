@@ -62,9 +62,14 @@ Objective: implement a CPU-first, model-independent authority/governance boundar
 - `decisions/ADR-0003-g3-authority-core-boundary.md` selects a separate in-process CPU-first library for this bounded slice.
 - `decisions/ADR-0004-g3-production-receipt-crypto-deferral.md` defers production cryptographic receipts and key lifecycle.
 
-### Remaining implementation scope
+### Implemented slice
 
-- Implement a bounded CPU-only policy/authorization core with default-deny and fail-closed semantics.
+- `core/governance/` provides typed session/request/consent/approval/receipt contracts, default-deny policy, exact resource/scope allow-lists, expiry, revocation, one-use consumption, request idempotency, and concurrency serialization.
+- Test evidence: `implementation/G3-AUTHORITY-GOVERNANCE-RECORD.md`.
+
+### Remaining closure scope
+
+- Complete implementation record, G2 traceability, self-review, and commit.
 - Add deterministic positive, negative, expiry, revocation, concurrency, replay, and failure tests mapped to applicable G2 CT cases.
 
 ### Excluded
@@ -88,4 +93,4 @@ Production authority-sensitive capabilities remain disabled until their authenti
 
 ## Immediate next action
 
-Implement the bounded `sovereign_governance` library against the accepted G3 authority contracts. Begin with typed values, default-deny policy evaluation, and a process-local grant/receipt ledger; add deterministic negative and concurrency tests. No production authenticator, cryptographic receipt, or executor.
+Complete LEAP-002 documentation and traceability, record the sanitizer-runtime limitation, perform final self-review, commit the tested implementation, and locally merge to `main` with post-merge verification. Keep production identity, cryptographic receipt, trusted UI, durable revocation, and executor disabled.

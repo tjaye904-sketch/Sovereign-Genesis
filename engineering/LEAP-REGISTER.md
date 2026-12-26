@@ -75,6 +75,6 @@ LEAP-001 is closed; the active LEAP-002 charter is `engineering/LEAP-002-CHARTER
 | 002.1 | Cognitive persistence API and authority gap inventory | COMPLETE | `engineering/LEAP-002-GAP-INVENTORY.md` |
 | 002.2 | Typed authority/session/consent/policy/approval/grant/receipt contracts | COMPLETE | `architecture/G3-AUTHORITY-GOVERNANCE-CONTRACTS.md` |
 | 002.3 | Bounded ADRs for deferred identity and cryptographic protocols | COMPLETE | ADR-0003 in-process boundary; ADR-0004 production crypto deferral |
-| 002.4 | CPU-first governance/authorization core | PLANNED | Default-deny, exact-scope, expiry, revocation, revalidation |
-| 002.5 | Contract, negative, concurrency, replay, and failure tests | PLANNED | Applicable G2 CT cases pass |
+| 002.4 | CPU-first governance/authorization core | COMPLETE | `core/governance/`; no model/network/OS-specific dependency; no executor |
+| 002.5 | Contract, negative, concurrency, replay, and failure tests | COMPLETE | 15 governance scenarios; Release `-Werror` CTest 4/4; 50 repeated runs; GCC `-fanalyzer -Werror` CTest 4/4; CT-019 only partial |
 | 002.6 | Documentation, self-review, and local integration | PLANNED | Release build, CTest, traceability, commit, local main verification |

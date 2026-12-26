@@ -4,7 +4,11 @@
 - **Slice:** 1 — typed in-memory memory/claim model and epistemic validation
 - **Host:** Dell5560 / Fedora Linux 45
 - **Compiler:** GCC 16.2.1 / C++23
-- **Status:** IMPLEMENTED AND HOST-TESTED; not persistent or production memory
+- **Status:** IMPLEMENTED, COMMITTED, AND HOST-TESTED; not persistent or production memory
+- **Commit:** `40c2445154641db9e532c6739fcb35f53ab97c587ad6dad38362f4540162791b`
+- **Verification tag:** `leap-003-slice1-verified-20261226`
+- **Local recovery bundle:** `../sovereign-genesis-leap003-slice1-20261226.bundle`
+- **Bundle SHA-256:** `08f359ab9e144cb31e09af0439da8a2c27bd307cf22193688583d7d6b7937974`
 - **Implementation paths:** `core/memory/`, wired through `core/CMakeLists.txt`
 - **Design:** `architecture/G3-MEMORY-EPISTEMIC-CONTRACTS.md`
 - **Inventory:** `engineering/LEAP-003-GAP-INVENTORY.md`

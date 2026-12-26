@@ -4,9 +4,9 @@
 **Host:** Dell5560, Fedora Linux 45\
 **Repository:** $HOME/Projects/sovereign-intelligence\
 **Active Leap:** LEAP-003 — G3 Memory Semantics & Epistemic Provenance (typed domain slice implemented; local integration next)\
-**Current checkout:** `leap/003-g3-memory-semantics-epistemic-provenance` at `69f026f` plus uncommitted LEAP-003 implementation and closeout updates\
+**Current checkout:** `leap/003-g3-memory-semantics-epistemic-provenance` at `40c2445`\
 **Active Leap branch:** `leap/003-g3-memory-semantics-epistemic-provenance`\
-**Git state:** Local `main` and active LEAP-003 branch begin at `69f026f`; LEAP-002 is integrated at `481bdff` and its completed feature branch has been deleted after archive tagging and verified local bundles. Verified SHA-256 bundles preserve G2 and LEAP-002 history; remote/tracking refs remain historical metadata only.
+**Git state:** Local `main` baseline is `69f026f`; LEAP-003 implementation is committed at `40c2445`, tagged `leap-003-slice1-verified-20261226`, and preserved in a verified SHA-256 bundle. LEAP-002 is integrated at `481bdff`; completed feature branches are deleted after archive tagging and local bundles. Remote/tracking refs remain historical metadata only.
 **Historical source baseline:** 52e9efeb5063db34a37181d4276834d6f53908d1
 
 ## 1. Overall project completion
@@ -127,7 +127,7 @@ These are approved design requirements, not delivered capabilities.
 
 ## 9. Immediate next actions
 
-1. Complete LEAP-003 implementation record, docs traceability, self-review, and commit.
+1. Complete LEAP-003 closure record and local integration evidence.
 2. Locally merge LEAP-003 to `main` and run fresh post-merge Release build/CTest.
 3. Keep persistence integration and sensitive-data storage deferred until deletion semantics are safe.
 4. Open the next G3 boundary only after LEAP-003 closes.

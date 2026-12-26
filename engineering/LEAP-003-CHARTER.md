@@ -1,6 +1,6 @@
 # LEAP-003 — G3 Memory Semantics & Epistemic Provenance
 
-- **Status:** IMPLEMENTED SLICE 1 — tests and documentation complete; local integration pending
+- **Status:** READY FOR LOCAL INTEGRATION — implementation, tests, documentation, and self-review complete
 - **Baseline:** local `main` at `69f026f6823b75293050f4ee60039908d9c9c0653b7d42e2318344f0e749096c` after LEAP-002 closure and LEAP-003 charter commit
 - **Active branch:** `leap/003-g3-memory-semantics-epistemic-provenance`
 - **Platform:** Dell5560 / Fedora Linux 45

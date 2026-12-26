@@ -75,7 +75,7 @@ Historical verification retained in implementation/VERIFICATION-G3-SLICE-1.md re
 
 G2 documentation validation: 8 artifacts checked for placeholders/trailing whitespace; 23 Markdown tables checked for consistent column counts; 18 component contracts, 26 threat IDs, and 46 contract cases verified; every contract case is mapped to at least one component and all contract-to-threat references resolve. CT-018 (schema versioning) and CT-045 (revocation/receipt-consumption serialization) were added to the Memory, Capability Authority, and Action Executor mappings where applicable. This is structural traceability validation, not independent security acceptance.
 
-The current test set is narrow. It does not qualify the complete cognitive architecture, owner authentication, GUI, Presence, Device Fabric, boot path, desktop/server deployment, security model, or public release. G2 design artifacts define 18 logical components with detailed component contracts, 9 trust zones, 8 data flows, 14 assets, 12 actor classes, 26 threat scenarios, and 46 proposed contract cases; none of those proposed cases is represented as executed evidence. The owner approved D1=B, D2=B, D3=B, and D4=D on 2026-12-26; these decisions are documented in `engineering/G2-OWNER-DECISIONS.md`. Independent security review remains outstanding and blocks G2 acceptance. The existing 3/3 CTest results establish only the narrow persistence slice on this Fedora host.
+The current test set is narrow. It does not qualify the complete cognitive architecture, owner authentication, GUI, Presence, Device Fabric, boot path, desktop/server deployment, security model, or public release. G2 design artifacts define 18 logical components with detailed component contracts, 9 trust zones, 8 data flows, 14 assets, 12 actor classes, 26 threat scenarios, and 46 proposed contract cases; none of those proposed cases is represented as executed evidence. The owner approved D1=B, D2=B, D3=B, and D4=D on 2026-12-26; these decisions are documented in `engineering/G2-OWNER-DECISIONS.md`. Independent security review has not been performed; the owner explicitly waived it as a G2 acceptance prerequisite on 2026-12-26. This is an accepted process risk, not a claim of independent review. The existing 3/3 CTest results establish only the narrow persistence slice on this Fedora host.
 
 ## 5. Roadmap progress
 
@@ -121,15 +121,15 @@ These are approved design requirements, not delivered capabilities.
 - The historical source clone is not the Genesis remote and must not be overwritten or repurposed without an explicit migration plan. The imported historical source carries an MIT license in implementation/upstream/LICENSE; the new Genesis repository license remains an owner decision and must be resolved before public release.
 - G3 slice 1 remains a narrow persistence implementation and has not passed independent review/commit gates. Its current API does not implement the G2 authority, consent, policy, or execution contracts.
 - Historical recovery audit records unresolved host-state backup size/hash mismatch and contradictory old deployment-state documentation; do not use the suspect image for restore or infer deployment state from it.
-- G2 architecture contracts, component catalog, threat model, owner-decision record, and 46-case contract test plan are drafted in LEAP-001. D1–D4 are owner-approved (D1=B, D2=B, D3=B, D4=D) as of 2026-12-26. Independent review remains open: the two prior Codex/Claude review launches failed to start, so no independent review is claimed. Critical/high finding disposition and formal contract-plan acceptance remain open.
+- G2 architecture contracts, component catalog, threat model, owner-decision record, and 46-case contract test plan are drafted in LEAP-001. D1–D4 are owner-approved (D1=B, D2=B, D3=B, D4=D) as of 2026-12-26. No independent review has been performed or claimed. The owner waived independent review as a G2 acceptance prerequisite on 2026-12-26; the resulting process risk is documented in the G2 owner-decision record and LEAP-001 charter. Formal contract-plan acceptance and remaining closure evidence still apply.
 - GitHub PR #1 is merged to main at `4963cbbc`; the owner has since set `Sovereign-Genesis` to private. Repository visibility is no longer a publication blocker for the current private workflow. The new Genesis repository license remains an owner decision before any public release.
 - No cross-platform qualification, bootable OS, or public release evidence exists.
 
 ## 9. Immediate next actions
 
-1. Obtain an independent architecture/security challenge review covering the architecture contracts, component catalog, threat model, D1–D4 decisions, and 46 proposed contract cases.
-2. Resolve critical/high review findings or obtain explicit owner acceptance of documented residual risks; finalize contract-test plan acceptance and traceability evidence.
-3. Close LEAP-001 only after every acceptance gate passes; then continue to the next dependency-ready Leap.
+1. Finalize contract-test plan acceptance and traceability evidence against the 46 mapped cases.
+2. Complete remaining G2 consistency checks and closure documentation; retain the owner-approved independent-review waiver and its process-risk statement.
+3. Close LEAP-001 only after every remaining acceptance criterion passes; then continue to the next dependency-ready Leap.
 4. Preserve the original SHA-1 repository archive and migration map as long-term recovery evidence.
 
 ## 10. Reporting discipline

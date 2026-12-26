@@ -4,7 +4,7 @@
 **Updated:** 2026-12-26 local
 **Repository:** `$HOME/Projects/sovereign-intelligence`
 **Host:** Dell5560, Fedora Linux 45
-**Current checkout:** `leap/004-g3-event-task-lifecycle` at `8a4a578`
+**Current checkout:** `leap/004-g3-event-task-lifecycle` at `acf2d36`
 **LEAP-002 branch baseline:** `f15a486147fa533c1684df7c6f0c7e691f167a97747d0e2afb330aef41f49f9b` (clean local main after LEAP-001 closeout)
 **LEAP-002 implementation commit:** `629305038bad35431bff37ee506a008f26dd57e336b3f4138db33c434ffbfe27`
 **LEAP-002 merge commit:** `481bdffae6f785626495c1af5dad1edcb8fbc447cb51bbb21fe193afeda148c0`
@@ -95,7 +95,7 @@ Production authority-sensitive capabilities remain disabled until their authenti
 
 ## Immediate next action
 
-LEAP-004.1–004.4 are complete: event/task gap inventory, typed event/task contracts, transition rules, and ADR-0006/0007 define process-local idempotency, audit, deadlines, cancellation, and unknown outcomes. Implement the CPU-first domain library and deterministic tests next. Keep durable persistence and all external side effects disabled.
+LEAP-004.1–004.4 are complete and committed at `acf2d36`: event/task gap inventory, typed event/task contracts, transition rules, and ADR-0006/0007 define process-local idempotency, audit, deadlines, cancellation, and unknown outcomes. Implement the CPU-first domain library and deterministic tests next. Keep durable persistence and all external side effects disabled.
 
 
 ## Completed Leap — LEAP-003

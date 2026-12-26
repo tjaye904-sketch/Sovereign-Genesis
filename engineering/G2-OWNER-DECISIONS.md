@@ -1,6 +1,6 @@
 # G2 Owner Decisions — Identity, Trust Anchors, and Recovery
 
-- **Status:** D1–D4 OWNER-APPROVED on 2026-12-26 — independent review waived as a G2 prerequisite by owner; remaining G2 acceptance criteria apply
+- **Status:** D1–D4 OWNER-APPROVED on 2026-12-26; project-wide verification standard supersedes the original G2-only review waiver
 - **Parent:** LEAP-001 — Architecture Contracts & Threat Model
 - **Purpose:** Surface security and authority choices that must not be guessed by an implementation agent.
 
@@ -40,7 +40,7 @@ These decisions do not change the Sovereign mission or constitutional principles
 | B — Hardware-backed key where available, protected software fallback | TPM/secure-element key on supported devices; explicit fallback with lower assurance | Better hardware isolation while retaining portability | Multiple assurance levels and recovery behavior must be explicit |
 | C — External owner-held signing device | Sensitive receipts require an external security key/device | Strong separation from host | Added hardware dependency and interaction complexity |
 
-**Owner decision (2026-12-26): APPROVED — B.** Use hardware-backed signing/verification keys where available, with an explicit lower-assurance protected software fallback. An external owner-held signing device (option C) is not adopted as the default; it may be proposed later for exceptionally sensitive operations, requiring separate owner approval. Authorization receipts must be unforgeable, short-lived, exact-scope, replay-resistant, and revalidated at execution. Algorithm suite, key derivation, storage, rotation, compromise recovery, and downgrade semantics remain unresolved technical design items that must be specified and tested before implementation; independent specialist review is advisory, not a G2 prerequisite under the owner waiver.
+**Owner decision (2026-12-26): APPROVED — B.** Use hardware-backed signing/verification keys where available, with an explicit lower-assurance protected software fallback. An external owner-held signing device (option C) is not adopted as the default; it may be proposed later for exceptionally sensitive operations, requiring separate owner approval. Authorization receipts must be unforgeable, short-lived, exact-scope, replay-resistant, and revalidated at execution. Algorithm suite, key derivation, storage, rotation, compromise recovery, and downgrade semantics remain unresolved technical design items that must be specified and tested before implementation; external specialist input may be considered if the owner requests it, but it is not an acceptance prerequisite.
 
 ## D4 — Audit rollback detection
 
@@ -63,6 +63,6 @@ These decisions do not change the Sovereign mission or constitutional principles
 
 ## Current decision state
 
-D1–D4 are owner-approved as recorded above on 2026-12-26. Approval establishes the selected design direction; it does not itself prove implementation correctness. On 2026-12-26, the owner explicitly waived independent security review as a G2 acceptance and LEAP-001 closure prerequisite. No independent review has been completed, and none is claimed. This waiver accepts the process risk of proceeding without an independent challenge; it does not waive the need to specify, implement, and test the recovery model, passkey/session lifecycle, key custody and assurance downgrade, authorization-receipt protocol, or hybrid audit checkpoint lifecycle. Cryptographic algorithm/protocol choices remain unselected and must be resolved through documented engineering decisions and verification before dependent implementation relies on them.
+D1–D4 are owner-approved as recorded above on 2026-12-26. Approval establishes the selected design direction; it does not itself prove implementation correctness. On 2026-12-26, the owner established a project-wide decision that independent review is not required for any project acceptance gate. Project-owned automated tests, objective checks, documented self-review, and owner approval are sufficient. This does not waive the need to specify, implement, and test the recovery model, passkey/session lifecycle, key custody and assurance downgrade, authorization-receipt protocol, or hybrid audit checkpoint lifecycle. Cryptographic algorithm/protocol choices remain unselected and must be resolved through documented engineering decisions and verification before dependent implementation relies on them.
 
 D5 is not an owner decision in this approval. Its proposed short-lived per-node lease and fail-closed expiry semantics remain a recommendation for the dedicated Device Fabric Leap, subject to its charter and owner review.

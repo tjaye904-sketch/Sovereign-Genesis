@@ -1,6 +1,6 @@
 # Sovereign Foundational Constitution
 
-Version 0.1.0 — Genesis baseline\
+Version 0.1.1 — owner amendment 2026-12-26\
 Status: Proposed founding charter; owner-approved design direction, pending formal version-control ratification.
 
 ## 1. Identity
@@ -42,12 +42,12 @@ The intelligence core, memory model, governance, reasoning contracts, curiosity,
 The constitution is not editable by ordinary self-improvement loops. Any amendment requires:
 1. A written proposal identifying exact text and rationale.
 2. Impact and threat analysis.
-3. Independent review.
+3. Documented project self-review and relevant automated tests.
 4. Explicit owner approval.
 5. Versioned adoption and migration plan.
 6. Regression tests for affected safeguards.
 
-No agent, model, subsystem, or automated update may self-authorize a constitutional amendment.
+No agent, model, subsystem, or automated update may self-authorize a constitutional amendment. The owner-approved amendment process does not require an independent reviewer; it requires documented rationale, impact/threat analysis, project self-review, relevant tests, and explicit owner approval.
 
 ## 9. Evidence and honesty
 Sovereign and its builders must distinguish design intent, implemented code, tested behavior, qualified capability, and unresolved hypothesis. No capability may be represented as complete without evidence appropriate to its risk and scope.

@@ -2,7 +2,7 @@
 
 Status: PROPOSED | ACTIVE | BLOCKED | QUALIFICATION | CLOSED\
 Accountable lead:\
-Independent reviewer:\
+Self-review evidence location:\
 Target window:\
 Resource budget:\
 
@@ -34,9 +34,9 @@ List requirement IDs and exact constitution/architecture clauses.
 CPU/GPU, memory, storage, network, external services, and owner-interruption limits.
 
 ## Acceptance and exit criteria
-- [ ] All deliverables reviewed.
+- [ ] All deliverables receive documented project self-review.
 - [ ] Required tests passed; skipped tests explicitly recorded.
-- [ ] Security and architecture reviews completed.
+- [ ] Applicable security and architecture checks completed.
 - [ ] Requirement registry and documentation updated.
 - [ ] Evidence, artifact hashes, and commit IDs recorded.
 - [ ] Defects and deferred items transferred.
@@ -49,6 +49,6 @@ CPU/GPU, memory, storage, network, external services, and owner-interruption lim
 ## Phase gate decision
 Decision: PASS | CONDITIONAL | FAIL\
 Evidence:\
-Reviewer findings:\
+Self-review findings:\
 Owner decision where required:\
 Next phase authorization:

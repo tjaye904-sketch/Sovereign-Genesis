@@ -1,11 +1,11 @@
 # LEAP-001 — Architecture Contracts & Threat Model
 
-- **Status:** ACCEPTED — G2 design criteria satisfied; closure integration and post-merge verification pending
+- **Status:** CLOSED — G2 design accepted, integrated into local `main`, and post-merge verification passed
 - **Opened:** 2026-12-26
 - **Baseline:** `9314e6c3d13367063af9e262576a44227eda24c51aa078cc86a670486cc6c207`
 - **Branch:** `leap/001-architecture-contracts-threat-model`
 - **Accountable lead:** Sovereign Genesis engineering coordinator
-- **Independent review:** Not required as a G2 acceptance blocker by explicit owner waiver on 2026-12-26. No independent review has been completed; this is recorded transparently as an accepted process risk, not as review evidence.
+- **Verification standard:** Project-owned tests and documented self-review are sufficient; independent review is not required by owner decision dated 2026-12-26.
 - **Target:** Dell5560, Fedora Linux 45; platform-independent architecture contracts
 - **Roadmap alignment:** G2 — Architecture contracts and threat model
 - **Resource budget:** CPU-only documentation and static checks; no model inference, GPU, network service, external cloud dependency, sensor access, or production system mutation. Target no more than 10 concurrent build/test jobs; no new runtime dependency.
@@ -65,7 +65,7 @@ Turn the approved Sovereign founding architecture into a coherent, testable set 
 | 001.4 | Define platform-neutral interfaces, versioning, errors, and failure semantics | 001.1–001.3 | COMPLETE — typed vocabulary, versioning, error, idempotency and concurrency semantics drafted |
 | 001.5 | Define boot/session lifecycle and resource budgets | 001.1–001.4 | COMPLETE — 9 lifecycle states and provisional CPU/RAM/network budgets drafted |
 | 001.6 | Threat analysis and mitigations | 001.2–001.5 | COMPLETE — 26 threat scenarios and residual risks drafted |
-| 001.7 | Contract test plan, traceability, and owner decisions | 001.1–001.6 | COMPLETE — 46 contract cases mapped; D1–D4 owner-approved; independent-review prerequisite waived by owner |
+| 001.7 | Contract test plan, traceability, and owner decisions | 001.1–001.6 | COMPLETE — 46 contract cases mapped; D1–D4 owner-approved; project-wide tests/self-review acceptance standard recorded |
 | 001.8 | Final documentation, static consistency checks, closure evidence | 001.7 | COMPLETE — closure record, clean Release build/CTest, and consistency audit recorded 2026-12-26 |
 
 ## Dependencies, assumptions, and risks
@@ -73,8 +73,8 @@ Turn the approved Sovereign founding architecture into a coherent, testable set 
 - G0 governance and the approved founding direction are authoritative.
 - Existing G3 persistence code is an implementation input only; it does not establish authority, authentication, consent, encryption, or tamper-proof audit.
 - Historical upstream code remains quarantined; its known caller-asserted authority weaknesses are threat inputs, not implementation templates.
-- Owner waiver (2026-12-26): independent security review is not a prerequisite for G2 acceptance or LEAP-001 closure. No independent review has been completed; the absence of independent challenge is an explicit residual process risk. Do not describe the design as independently reviewed.
-- GitHub PR #1 merged the LEAP-001 design snapshot to main at `4963cbbc6df8dc7ac8a594ea1dee058ca89e99414c924f6a98a1e0c3987e5616`. The owner subsequently set the canonical repository to private. Local fetch and ancestry checks confirm integration. The owner waived independent review as a G2 prerequisite; owner decisions and remaining verification/closure criteria still apply.
+- Owner decision (2026-12-26): independent review is not required for any project acceptance gate. G2 acceptance is supported by owner decisions, automated checks, documented self-review, and the explicit test limitations in the closure record.
+- The original G2 design snapshot is preserved in the existing history. The complete accepted G2 closure was integrated locally into `main` at `af79dda34976c53237a33027f04be9b53961e24b11e01bd0691c4e8837bc9816`. Remote synchronization is intentionally not required under the owner local-only workflow decision.
 - The current local threat model cannot fully qualify firmware, physical access, hardware supply chain, or every future substrate; these remain explicit residual risks.
 
 ## Acceptance and exit criteria
@@ -89,9 +89,9 @@ Turn the approved Sovereign founding architecture into a coherent, testable set 
 - [x] Contract tests map to requirements and include negative, failure, concurrency, restart, revocation, and cross-substrate cases; the owner accepted the 46-case plan as a specification, not as executed test evidence.
 - [x] At least one viable architectural alternative is compared for major choices; whole-system blind spots and deferred details are recorded.
 - [x] Owner decisions D1–D4 in `engineering/G2-OWNER-DECISIONS.md` are explicitly resolved: D1=B, D2=B, D3=B, D4=D, owner-approved 2026-12-26.
-- [x] Owner explicitly waives independent security review as a G2 acceptance/closure prerequisite on 2026-12-26. No independent review is claimed; the accepted process risk is documented.
+- [x] Owner confirms project-wide acceptance relies on project-owned tests and documented self-review; independent review is not required.
 - [x] Fresh clean Release build and existing CTest suite pass; documentation consistency checks pass (see `engineering/LEAP-001-CLOSURE-RECORD.md`).
-- [ ] Handoff, Leap register, project status, requirements, and evidence are current; final closure commit merged to `main`, remote synchronized, and branch cleaned (post-merge evidence to be recorded).
+- [x] Handoff, Leap register, project status, requirements, and evidence are current; G2 closure feature merged into local `main` and post-merge Release build/CTest passed. Remote synchronization was intentionally not performed under the owner's local-only workflow decision; remote refs are preserved but are not acceptance dependencies.
 
 ## Gate and escalation
 
@@ -99,4 +99,4 @@ Any uncertainty about owner authority, constitutional protections, sensor consen
 
 ## Phase gate
 
-G2 is accepted as a platform-independent design and contract baseline under the owner decisions and explicit independent-review waiver dated 2026-12-26. This acceptance does not claim security certification, independent review, or implementation of the 46 proposed contract cases. Dependent implementation must resolve the relevant deferred protocol details in bounded ADRs and keep affected capabilities disabled until verified. Subsequent Leaps may proceed sequentially after their own dependencies and charters are satisfied.
+G2 is accepted as a platform-independent design and contract baseline under the owner decisions and project-wide verification standard dated 2026-12-26. This acceptance does not claim security certification or implementation of the 46 proposed contract cases. Dependent implementation must resolve the relevant deferred protocol details in bounded ADRs and keep affected capabilities disabled until verified. Subsequent Leaps may proceed sequentially after their own dependencies and charters are satisfied.

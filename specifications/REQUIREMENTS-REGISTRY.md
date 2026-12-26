@@ -34,6 +34,6 @@ This registry links founding intent, implementation, tests, and release evidence
 | DEPLOY-001 | First-class desktop and headless server deployment profiles | G2 shared lifecycle and profile contract in `architecture/G2-ARCHITECTURE-CONTRACTS.md`; profile tests planned | DESIGN |
 
 ## Requirement lifecycle
-Each record must include rationale and originating clause; scope and exclusions; dependencies and threat considerations; implementation location and accountable owner; unit, integration, security, architecture, and acceptance tests as applicable; evidence location, commit, build identity, and reviewer; known limitations and residual risks.
+Each record must include rationale and originating clause; scope and exclusions; dependencies and threat considerations; implementation location and accountable owner; unit, integration, security, architecture, and acceptance tests as applicable; evidence location, commit, build identity, and documented self-review; known limitations and residual risks.
 
 New requirements enter triage. They do not automatically expand the active phase.

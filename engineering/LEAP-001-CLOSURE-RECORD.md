@@ -1,10 +1,11 @@
 # LEAP-001 Closure Evidence — G2 Architecture Contracts & Threat Model
 
-- **State:** G2 design acceptance complete; Git integration and post-merge verification pending.
+- **State:** CLOSED — locally integrated into `main`; post-merge Release build and CTest passed.
 - **Date:** 2026-12-26
 - **Host:** Dell5560 / Fedora Linux 45
-- **Branch:** `leap/001-architecture-contracts-threat-model`
-- **Owner acceptance:** The owner approved D1=B, D2=B, D3=B, D4=D; waived independent security review as a G2 prerequisite; and directed completion of G2 closure. The 46-case contract plan is accepted as a design/verification specification.
+- **Feature branch:** `leap/001-architecture-contracts-threat-model`
+- **Local merge commit:** `af79dda34976c53237a33027f04be9b53961e24b11e01bd0691c4e8837bc9816`
+- **Owner acceptance:** The owner approved D1=B, D2=B, D3=B, D4=D; established project-owned tests and documented self-review as the project acceptance standard; and directed completion of G2 closure. The 46-case contract plan is accepted as a design/verification specification.
 
 ## 1. Accepted design baseline
 
@@ -12,9 +13,9 @@ The G2 design baseline contains 18 logical component contracts, 9 trust zones, 8
 
 The architecture alternatives and trade-offs are documented. The owner-approved decisions are D1=B (portable offline recovery root plus device-bound credentials), D2=B (passkey/FIDO2 primary, offline recovery, risk-based step-up), D3=B (hardware-backed keys where available, protected software fallback), and D4=D (hardware monotonic plus owner-held offline signed checkpoints).
 
-## 2. Owner waiver and residual process risk
+## 2. Project-wide verification standard
 
-Independent security review was not performed. The owner explicitly waived it as a G2 acceptance and LEAP-001 closure prerequisite on 2026-12-26. This is an accepted process risk and is not evidence of independent review, penetration testing, certification, or production security. The waiver applies to this G2 gate only; it does not remove independent-review requirements for future protected constitutional/policy changes or any later Leap charter that explicitly requires such review.
+The owner decided on 2026-12-26 that independent review is not required for any Sovereign Genesis project acceptance gate. Project acceptance relies on project-owned automated tests, objective checks, documented self-review, and owner decisions. This process standard is not evidence of penetration testing, certification, or production security.
 
 ## 3. Deferred design details
 
@@ -42,6 +43,16 @@ ctest --test-dir /tmp/sovereign-genesis-g2-closure-clean-20261226 --output-on-fa
 
 The 3/3 CTest suite verifies only the existing cognitive persistence slice. It does not execute the 46 G2 contract cases or qualify identity, authorization, cryptographic custody, GUI/Presence, Device Fabric, boot, cross-substrate behavior, or the whole security model.
 
-## 6. Integration evidence
+## 6. Local integration evidence
 
-To be completed after the closure commit is pushed and merged: record closure commit, PR/merge commit, verified `main` HEAD, remote synchronization, post-merge clean build/CTest, and branch/worktree cleanup. LEAP-001 must not be marked fully CLOSED until this section is complete.
+- G2 closure feature merged locally into `main` using a no-fast-forward merge.
+- Merge commit and verified `main` HEAD: `af79dda34976c53237a33027f04be9b53961e24b11e01bd0691c4e8837bc9816`.
+- Fresh out-of-tree Release configure: PASS (GCC 16.2.1, OpenSSL 4.0.4, SQLite 3.54.1).
+- Fresh Release build: PASS, 8/8 steps.
+- Post-merge CTest: PASS, 3/3 (`cognitive_store_tests`, `cognitive_store_process_writer`, `cognitive_store_process_reader`).
+- `git diff --check`: PASS.
+- Local preservation tags: `archive/pre-local-g2-integration-20261226` and `archive/g2-closure-feature-20261226`.
+- Remote synchronization was intentionally not performed. The owner directed that all project work remain local and GitHub not be a dependency. Existing remote configuration/tracking refs are preserved but are not acceptance gates.
+- The completed feature branch is removed locally after the closeout commit; its tip remains protected by the archive tag.
+
+LEAP-001 is closed on the basis of owner-accepted design, documented project self-review, structural traceability checks, and the stated build/test evidence. This is not a claim that all 46 G2 contract cases have been implemented or passed.

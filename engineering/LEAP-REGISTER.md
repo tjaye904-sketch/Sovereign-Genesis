@@ -4,7 +4,7 @@ This register is the authoritative index of Leap lifecycle state. A Leap is a bo
 
 ## Active Leap
 
-LEAP-001 — Architecture Contracts & Threat Model (`leap/001-architecture-contracts-threat-model`), G2 design acceptance complete; closure integration pending. Baseline `9314e6c3d13367063af9e262576a44227eda24c51aa078cc86a670486cc6c207`.
+LEAP-002 — G3 Authority & Governance Boundary (`leap/002-g3-authority-governance-boundary`), charter opened from locally verified `main`.
 
 | ID | Name | Branch | Baseline | Status | Closure evidence |
 |---|---|---|---|---|---|
@@ -13,22 +13,24 @@ LEAP-001 — Architecture Contracts & Threat Model (`leap/001-architecture-contr
 ## Leap lifecycle rules
 
 - Exactly one active Leap at a time; no parallel or overlapping Leaps without explicit owner-approved exception.
-- Each Leap has exactly one dedicated branch, created from the latest verified, clean, synchronized `main`.
+- Each Leap has exactly one dedicated branch, created from the latest verified, clean local `main`.
 - All required parts belong to their parent Leap and are completed on its branch.
 - Every part has a scope, dependencies, owner, acceptance criteria, verification evidence, and completion status.
 - New work discovered outside the approved Leap is recorded for a later Leap; it does not silently expand the active scope.
 - A Leap is not complete until every required part is integrated and verified, all relevant documents are updated, the final commit exists, and the branch is merged into `main`.
-- After merge, verify `main`, synchronize the remote, clean the worktree, and only then authorize the next Leap.
+- After local merge, verify `main`, preserve a local tag/backup, clean the completed branch, and only then authorize the next Leap. Remote synchronization is not required.
 - An open Leap branch found by an incoming agent is presumed to be the active unfinished Leap and must be inherited and completed before new work starts.
 - Multiple or conflicting open Leap branches trigger an audit and preservation exercise; do not guess, abandon, duplicate, or delete.
 
 ## Completed Leaps
 
+- **LEAP-001 — Architecture Contracts & Threat Model** — CLOSED 2026-12-26. G2 owner-accepted design; local merge `af79dda34976c53237a33027f04be9b53961e24b11e01bd0691c4e8837bc9816`; post-merge Release build 8/8 and CTest 3/3 passed. Remote synchronization intentionally omitted. Evidence: `engineering/LEAP-001-CLOSURE-RECORD.md`.
+
 - **LEAP-000 — Genesis Repository Governance & Baseline** — CLOSED 2026-12-25. All acceptance criteria passed; main is synchronized to the SHA-256 GitHub remote; merged branch removed. Evidence: `HANDOFF.md`, `engineering/PROJECT-STATUS.md`, and `engineering/GIT-OBJECT-FORMAT-MIGRATION.md`.
 
 ## Planned roadmap alignment
 
-The active LEAP-001 charter is `engineering/LEAP-001-CHARTER.md`; LEAP-000 remains closed. The existing G0–G9 Genesis roadmap remains the high-level capability roadmap. Each approved roadmap milestone is delivered as a Leap with its own branch and decomposed parts. LEAP-000 is a one-time repository bootstrap/governance Leap required to establish the delivery controls before the numbered capability Leaps proceed.
+LEAP-001 is closed; the active LEAP-002 charter is `engineering/LEAP-002-CHARTER.md`; LEAP-000 remains closed. The existing G0–G9 Genesis roadmap remains the high-level capability roadmap. Each approved roadmap milestone is delivered as a Leap with its own branch and decomposed parts. LEAP-000 is a one-time repository bootstrap/governance Leap required to establish the delivery controls before the numbered capability Leaps proceed.
 
 
 ### LEAP-001 required parts
@@ -41,8 +43,8 @@ The active LEAP-001 charter is `engineering/LEAP-001-CHARTER.md`; LEAP-000 remai
 | 001.4 | Interface, versioning, error, and failure contracts | COMPLETE | Typed vocabulary, schema evolution, errors, idempotency and concurrency semantics drafted |
 | 001.5 | Boot/session lifecycle and resource budgets | COMPLETE | 9 lifecycle states and provisional resource budgets drafted |
 | 001.6 | Threat analysis and mitigations | COMPLETE | 26 threat scenarios, mitigations and residual risks drafted |
-| 001.7 | Contract test plan, traceability, and owner decisions | COMPLETE | 46 contract cases mapped; D1–D4 owner-approved; independent-review prerequisite waived by owner |
-| 001.8 | Documentation, consistency checks, and closure | PLANNED | Integrated G2 evidence and verified merge |
+| 001.7 | Contract test plan, traceability, and owner decisions | COMPLETE | 46 contract cases mapped; D1–D4 owner-approved; project-wide tests/self-review standard recorded |
+| 001.8 | Documentation, consistency checks, and closure | COMPLETE | Local merge `af79dda`; post-merge Release build 8/8 and CTest 3/3 |
 
 ### LEAP-000 required parts
 
@@ -64,3 +66,15 @@ The active LEAP-001 charter is `engineering/LEAP-001-CHARTER.md`; LEAP-000 remai
 - Complete diff and secret/artifact review pass.
 - Initial commit is made only after all closure documentation and tests are complete.
 - Integrated main is verified and synchronized; no next Leap begins until closure.
+
+
+## LEAP-002 required parts
+
+| Part | Scope | Status | Evidence / exit condition |
+|---|---|---|---|
+| 002.1 | Cognitive persistence API and authority gap inventory | PLANNED | Explicit non-authority boundary and gap map |
+| 002.2 | Typed authority/session/consent/policy/approval/grant/receipt contracts | PLANNED | Versioned platform-neutral contracts |
+| 002.3 | Bounded ADRs for deferred identity and cryptographic protocols | PLANNED | Required-now vs deferred decisions documented |
+| 002.4 | CPU-first governance/authorization core | PLANNED | Default-deny, exact-scope, expiry, revocation, revalidation |
+| 002.5 | Contract, negative, concurrency, replay, and failure tests | PLANNED | Applicable G2 CT cases pass |
+| 002.6 | Documentation, self-review, and local integration | PLANNED | Release build, CTest, traceability, commit, local main verification |

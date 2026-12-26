@@ -12,7 +12,7 @@ Compilation is necessary but insufficient. A capability is complete only when be
 6. Run relevant integration and architecture-conformance tests.
 7. Run security, privacy, and negative authorization tests.
 8. Run regression tests for affected capabilities.
-9. Independently review code and evidence.
+9. Perform and record a project self-review of code, test evidence, security boundaries, and known limitations.
 10. Update documentation, manifests, SBOM, and traceability.
 11. Build reproducible artifacts and record hashes/provenance.
 12. Commit only the verified slice; preserve logs and test results.
@@ -36,7 +36,7 @@ Unit and property tests; contract and architecture tests; integration and end-to
 Self-generated code or configuration changes must be staged in isolated workspaces with restricted data and network access. Promotion requires review, tests, provenance, rollback, and applicable owner approval. No self-modifying path may edit protected governance or constitutional artifacts in place.
 
 ## 6. Release qualification
-A release record includes source commit, phase and requirement IDs, build identity, toolchain, SBOM, artifact hashes, test results, reviewer, unresolved defects, known limitations, rollback plan, and explicit qualification scope.
+A release record includes source commit, phase and requirement IDs, build identity, toolchain, SBOM, artifact hashes, test results, self-review notes, unresolved defects, known limitations, rollback plan, and explicit qualification scope. Independent review is not required.
 
 ## 7. Honest status vocabulary
 Designed: specification exists. Implemented: code exists. Compiled: build completed. Tested: named tests executed. Verified: acceptance evidence reviewed. Qualified: release gate passed for stated environment and scope. Deployed: installed in target environment. Operational: observed functioning under defined real-world conditions.

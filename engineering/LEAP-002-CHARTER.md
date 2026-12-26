@@ -1,0 +1,99 @@
+# LEAP-002 — G3 Authority & Governance Boundary
+
+- **Status:** ACTIVE — charter approved by owner direction; implementation not yet accepted
+- **Opened:** 2026-12-26
+- **Branch:** `leap/002-g3-authority-governance-boundary`
+- **Baseline:** local `main` after LEAP-001 closeout
+- **Host:** Dell5560, Fedora Linux 45
+- **Roadmap alignment:** G3 — platform-independent core skeleton
+- **Accountable lead:** Sovereign Genesis engineering coordinator
+- **Verification standard:** Project-owned tests, static checks, and documented self-review; independent review is not required by owner decision.
+- **Resource budget:** CPU-first; no model inference, GPU requirement, cloud service, network service, sensor activation, or live external action. Build/test parallelism capped at 10.
+
+## 1. Objective
+
+Implement the first native, model-independent authority and governance boundary that prevents cognitive records and proposals from being mistaken for permission. Provide typed, testable contracts for authenticated-principal context, action requests, purpose-bound consent, policy decisions, exact owner-approval evidence, scoped grants, authorization receipts, revocation, and execution-time revalidation. Keep this slice inert: it may decide and record whether a request is eligible, but it must not execute external actions or grant itself authority.
+
+## 2. Requirements and traceability
+
+- `GOV-001` — explicit authority classes and owner approval.
+- `ACT-001` — thought, proposal, authorization, and action outcome remain distinct.
+- `ID-002` — owner identity/session proof boundary; production authenticator is outside this Leap.
+- `MOR-001` — protected moral/constitutional policy remains owner-controlled.
+- `EPI-001` — decision inputs and provenance remain explicit.
+- `REL-001` — reproducible build and focused test evidence.
+- G2 contracts: `architecture/G2-ARCHITECTURE-CONTRACTS.md`, especially authority, consent, capability, execution, audit, and failure contracts.
+- G2 test plan: applicable cases CT-001 through CT-004, CT-015, CT-019, CT-021, CT-038, and CT-045; CT-046 remains dependent on a trusted presentation surface and is not claimed complete here.
+
+## 3. Scope
+
+### Included
+
+1. Inspect and document the existing `CognitiveStore` API and its explicit non-authority boundary.
+2. Define platform-neutral typed contracts for principal/session context, request identity, resource/action/purpose, consent, policy result, approval evidence, capability grant, authorization receipt, and audit decision.
+3. Define default-deny policy evaluation, least-privilege scope binding, expiry, revocation, policy-version binding, replay resistance at the logical contract level, and execution-time revalidation.
+4. Implement a small CPU-only governance library with deterministic tests and no model, GPU, network, or distro-specific dependency.
+5. Provide test-only identity/approval fixtures that cannot be linked into production targets. Production owner authentication and trusted approval presentation remain disabled.
+6. Add negative, concurrency, expiry, revocation, tampering, stale-policy, and fail-closed tests mapped to G2 contract cases.
+7. Update architecture, implementation map, requirements, project status, handoff, and verification evidence.
+
+### Explicitly excluded
+
+- No passkey/FIDO2 enrollment, TPM/HSM key provisioning, hardware-backed signing, recovery-root ceremony, or production key lifecycle. D1–D4 direction is accepted, but concrete cryptographic protocols remain bounded ADR work.
+- No production owner authenticator, trusted GUI approval surface, biometric verification, or sensor access.
+- No action executor, shell/process execution, external connector mutation, network access, Device Fabric enrollment, or autonomous action.
+- No model integration, model routing, GPU work, or large-model dependency.
+- No modification of quarantined `implementation/upstream/`.
+- No boot, installer, or host security configuration changes.
+
+## 4. Architecture invariants
+
+- Cognition can create thoughts and inert proposals; it cannot construct authenticated sessions, consent grants, approval evidence, authorization receipts, or executor capabilities.
+- A persistence record is evidence only; recording an `AuthorizationRecord` does not grant authority.
+- Authentication establishes a principal/session; it does not by itself establish intent, consent, policy permission, or action authorization.
+- Owner approval is bound to the exact request digest, resource, action, purpose, scope, and expiry.
+- Consent is purpose- and resource-bound and cannot be inferred from presence, biometrics, silence, state, or model output.
+- Policy evaluation defaults to deny on unknown, stale, malformed, or unavailable inputs.
+- Grants are least-privilege, scoped, expiring, revocable, and revalidated at use time.
+- Revocation and one-use receipt consumption have a defined serialization point; races cannot yield duplicate or widened authority.
+- No production action is executable in this Leap, even when a test fixture produces an allowed decision.
+- The system may describe the owner's state; it may never define the owner's intent.
+
+## 5. Work slices
+
+| Part | Scope | Exit evidence | Status |
+|---|---|---|---|
+| 002.1 | API and architecture gap inventory | API inspection, authority gaps, dependency map | PLANNED |
+| 002.2 | Typed authority contracts and state transitions | Versioned contract specification and invariants | PLANNED |
+| 002.3 | Deferred protocol ADRs | Explicitly identify which protocol choices are required now vs. safely deferred | PLANNED |
+| 002.4 | CPU-first policy/authorization implementation | Library builds without model/network/OS-specific dependency | PLANNED |
+| 002.5 | Focused tests and G2 traceability | Applicable positive/negative/concurrency/failure cases pass | PLANNED |
+| 002.6 | Documentation, self-review, and local integration | Clean Release build, CTest, `git diff --check`, evidence record, local main verification | PLANNED |
+
+## 6. Acceptance and exit criteria
+
+- [ ] Public API prevents ordinary cognition callers from minting authenticated session, approval, grant, or receipt objects.
+- [ ] Request digest and exact scope bind policy decision, consent, approval, grant, and receipt.
+- [ ] Unknown, expired, revoked, stale-policy, malformed, replayed, or mismatched evidence fails closed.
+- [ ] Concurrent issue/revoke/consume tests prove no duplicate or widened authorization.
+- [ ] Cognitive persistence remains an evidence store, not an authority source.
+- [ ] Test-only fixtures are excluded from production targets.
+- [ ] No executor or external side effect is introduced.
+- [ ] Applicable G2 contract tests are implemented and pass; unimplemented cases remain explicitly open.
+- [ ] Fresh Release build, CTest, static checks, and traceability audit pass on Dell5560/Fedora 45.
+- [ ] Documentation, known limitations, self-review, and commit evidence are complete; merged locally to `main` and post-merge verified.
+
+## 7. Risks and deferred decisions
+
+- Cryptographic receipt signatures, key custody/rotation, trusted time, monotonic hardware counters, offline recovery, and authenticator ceremony are not selected by D1–D4 alone. Do not invent these details or claim hardware-backed assurance.
+- A local software-only test fixture cannot prove production owner identity. Production authority-sensitive capabilities remain disabled until authenticator, trusted confirmation, and key lifecycle protocols are specified and implemented.
+- The current local persistence hash chain is not a tamper-proof trust root against an attacker who can rewrite the full database and all local checkpoints.
+- No code in this Leap may invoke an external executor.
+
+## 8. Resource and execution controls
+
+No model inference, training, background daemon, GPU, cloud dependency, network service, or sensor activation. Use temporary test databases and bounded CPU/RAM/disk. Preserve all existing history and local backup/archive material. One active Leap only.
+
+## 9. Phase gate
+
+LEAP-002 closes only when all in-scope contracts, implementation, tests, documentation, and local integration criteria pass. Independent review is not required. This Leap does not authorize production owner authentication or consequential execution; those require later, separately scoped work and owner decisions where protocols or permissions remain unresolved.

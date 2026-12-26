@@ -21,6 +21,7 @@ The owner approved retaining the SHA-256 GitHub repository and migrating the loc
 | `708ee0cc6e3647c3a4a596c42c8d58ed5846176c` | `a5ab56d988fb12e6e456b86857dba8e1943927bf3325a1ce9fc064f5b35f8d68` | docs(governance): record LEAP-000 main integration |
 | `27f0c6c5a3060c4429a938fbb2d1fe8ad6410337` | `6922f22ddb3b87ea580ac0ea41f1477ec569de24183cf5017026859c812525ad` | docs(governance): finalize local LEAP-000 handoff |
 | `51ad619b9abce11217662534003be313c9c32007` | `61bf6d66e06474ea8538b2b21fcf0a0a79802dd2b1ec13bf6629ff81587b13cc` | docs(governance): finalize LEAP-000 remote handoff |
+| `ed4001e465c3cdbdf85be30e97d6dd7f3b08efef` | `9d1f2fa5fd1c2dcdd83257ff72692f5cd4c53a38b58278b95e52e4376ba6430d` | docs(governance): record SHA-256 history migration |
 
 ## Translation verification
 
@@ -28,15 +29,15 @@ A disposable SHA-256 repository was created under `/tmp` and populated from all 
 
 The independent verification script confirmed:
 
-- All five original commits have corresponding SHA-256 commits.
+- All six original SHA-1 commits, including the migration-record documentation commit, have corresponding SHA-256 commits.
 - Author and committer identities, timestamps, commit messages, and parent relationships are preserved exactly.
 - Every committed tree snapshot has identical paths, file modes, object types, and blob contents.
 - Both local refs (`main` and `leap/000-governance-and-baseline`) are present and point to the same translated tip.
 - The translated repository passes `git fsck --full`.
-- The original SHA-1 repository remains clean and unchanged at `51ad619b9abce11217662534003be313c9c32007` during this verification.
+- The original SHA-1 repository is preserved clean at `ed4001e465c3cdbdf85be30e97d6dd7f3b08efef`; its working files and original commit objects remain intact.
 
 Commit IDs necessarily change because the Git object hash algorithm is part of each object's identity. This mapping is the authoritative cross-format traceability record. The translated SHA-256 history is the intended canonical history going forward; the original SHA-1 history remains preserved as a recovery/reference copy until cutover is complete.
 
 ## Synchronization status
 
-The GitHub remote was verified as reachable and empty before the first push. BCD's Dell execution context successfully authenticated to GitHub over SSH. The local `origin` URL now points to the canonical `Sovereign-Genesis` repository. The direct SHA-1 push was rejected before any refs were changed. The SHA-256 translation has passed structural verification; full build/test and remote synchronization remain closure gates until recorded in the handoff and project status.
+The GitHub remote was verified as reachable and empty before the first push. BCD's Dell execution context successfully authenticated to GitHub over SSH. The local `origin` URL now points to the canonical `Sovereign-Genesis` repository. The direct SHA-1 push was rejected before any refs were changed. The final six-commit SHA-256 translation has passed structural verification, a clean Release build, and CTest 3/3. Remote synchronization and branch cleanup remain closure gates until recorded in the handoff and project status.

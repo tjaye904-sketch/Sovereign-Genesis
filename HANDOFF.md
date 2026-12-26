@@ -6,8 +6,8 @@
 **Host:** Dell5560, Fedora Linux 45\
 **Current checkout:** `main`\
 **Active Leap branch:** `leap/000-governance-and-baseline`\
-**Branch baseline:** unborn `main` (no parent commit existed at takeover)\
-**Original SHA-1 tip:** `51ad619b9abce11217662534003be313c9c32007`\
+**Branch baseline:** bootstrap exception from unborn `main`; original baseline preserved in translated history\
+**Preserved SHA-1 source tip:** `ed4001e465c3cdbdf85be30e97d6dd7f3b08efef`\
 **Target remote:** `git@github.com:tjaye904-sketch/Sovereign-Genesis.git` (SHA-256)\
 **Historical source baseline:** `52e9efeb5063db34a37181d4276834d6f53908d1`
 
@@ -68,11 +68,11 @@ Do not claim the repository is synchronized or LEAP-000 closed until the remote 
 
 ## Current work in LEAP-000
 
-LEAP-000 is locally integrated into `main`; `leap/000-governance-and-baseline` is retained at the same tip. The original SHA-1 checkout is clean at `51ad619b9abce11217662534003be313c9c32007`. The owner selected SHA-256 when creating the GitHub repository, so direct push from the original repository was rejected. A separate SHA-256 translation has passed structural verification: all five commits, both refs, author/committer metadata, timestamps, messages, parent relationships, and every committed tree snapshot are preserved; `git fsck --full` passes. The mapping is recorded in `engineering/GIT-OBJECT-FORMAT-MIGRATION.md`. A fresh Release build/CTest and push/ref verification remain before closure. No next Leap may begin until remote synchronization and branch cleanup are complete.
+LEAP-000 is locally integrated into `main`; `leap/000-governance-and-baseline` is retained at the same tip. The original SHA-1 checkout is clean at `51ad619b9abce11217662534003be313c9c32007`. The owner selected SHA-256 when creating the GitHub repository, so direct push from the original repository was rejected. A separate SHA-256 translation has passed structural verification: all five commits, both refs, author/committer metadata, timestamps, messages, parent relationships, and every committed tree snapshot are preserved; `git fsck --full` passes. The mapping is recorded in `engineering/GIT-OBJECT-FORMAT-MIGRATION.md`. A clean Release build and CTest 3/3 have passed in the translated SHA-256 checkout. Push/ref verification and branch cleanup remain before closure. No next Leap may begin until remote synchronization and branch cleanup are complete.
 
 ## Next action
 
-Run a clean Release build and CTest against the translated SHA-256 checkout. Then push `main` and the merged Leap branch to the verified remote, verify remote refs and ancestry, record final closure evidence, and remove the merged Leap branch. Preserve the original SHA-1 checkout as a recovery/reference archive. Do not begin another Leap before all closure gates pass.
+Push `main` and the merged Leap branch from the verified SHA-256 checkout to the remote, verify remote refs and ancestry, record final closure evidence, and remove the merged Leap branch. Preserve the original SHA-1 checkout as a recovery/reference archive. Do not begin another Leap before all closure gates pass.
 
 
 ## Successor takeover record — 2026-12-26

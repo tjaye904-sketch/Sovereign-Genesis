@@ -4,7 +4,7 @@ This register is the authoritative index of Leap lifecycle state. A Leap is a bo
 
 ## Active Leap
 
-LEAP-002 — G3 Authority & Governance Boundary (`leap/002-g3-authority-governance-boundary`), charter opened from locally verified `main`.
+LEAP-002 — G3 Authority & Governance Boundary (`leap/002-g3-authority-governance-boundary`), active on clean local baseline `f15a486147fa533c1684df7c6f0c7e691f167a97747d0e2afb330aef41f49f9b`.
 
 | ID | Name | Branch | Baseline | Status | Closure evidence |
 |---|---|---|---|---|---|

@@ -3,7 +3,7 @@
 - **Status:** ACTIVE — charter approved by owner direction; implementation not yet accepted
 - **Opened:** 2026-12-26
 - **Branch:** `leap/002-g3-authority-governance-boundary`
-- **Baseline:** local `main` after LEAP-001 closeout
+- **Baseline:** `f15a486147fa533c1684df7c6f0c7e691f167a97747d0e2afb330aef41f49f9b` — clean local `main` after LEAP-001 closeout
 - **Host:** Dell5560, Fedora Linux 45
 - **Roadmap alignment:** G3 — platform-independent core skeleton
 - **Accountable lead:** Sovereign Genesis engineering coordinator

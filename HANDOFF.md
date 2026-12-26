@@ -4,9 +4,9 @@
 **Updated:** 2026-12-26 local
 **Repository:** `$HOME/Projects/sovereign-intelligence`
 **Host:** Dell5560, Fedora Linux 45
-**Current checkout:** local `main`
-**Local main baseline:** `af79dda34976c53237a33027f04be9b53961e24b11e01bd0691c4e8837bc9816` (LEAP-001 merge)
-**Next branch:** `leap/002-g3-authority-governance-boundary`
+**Current checkout:** `leap/002-g3-authority-governance-boundary`
+**LEAP-002 branch baseline:** `f15a486147fa533c1684df7c6f0c7e691f167a97747d0e2afb330aef41f49f9b` (clean local main after LEAP-001 closeout)
+**Active branch:** `leap/002-g3-authority-governance-boundary`
 **Preserved SHA-1 source tip:** `ed4001e465c3cdbdf85be30e97d6dd7f3b08efef`
 **Historical remote:** `origin` is preserved as metadata only; no remote operation is required
 **Historical source baseline:** `52e9efeb5063db34a37181d4276834d6f53908d1`
@@ -52,7 +52,7 @@ Historical upstream remains quarantined under `implementation/upstream/`; 689 so
 **LEAP-002 — G3 Authority & Governance Boundary**
 
 Charter: `engineering/LEAP-002-CHARTER.md`.
-Branch: `leap/002-g3-authority-governance-boundary` (create from clean local `main` after the LEAP-001 closeout commit).
+Branch: `leap/002-g3-authority-governance-boundary`, created from clean local `main` at `f15a486`.
 Objective: implement a CPU-first, model-independent authority/governance boundary that separates cognition and proposals from authentication, consent, policy decisions, owner approval, scoped grants, and authorization receipts. No executor or external side effect is in scope.
 
 ### Included
@@ -83,4 +83,4 @@ Production authority-sensitive capabilities remain disabled until their authenti
 
 ## Immediate next action
 
-Commit the LEAP-001 local closeout/governance updates on `main`, remove the completed LEAP-001 feature branch while retaining its archive tag, then create `leap/002-g3-authority-governance-boundary` from the resulting clean local `main`.
+Begin LEAP-002.1: inspect the cognitive persistence API, G2 authority contracts, current build graph, and tests; record the precise authority gap inventory before implementation.

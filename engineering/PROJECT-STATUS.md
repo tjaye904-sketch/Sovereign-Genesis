@@ -4,9 +4,9 @@
 **Host:** Dell5560, Fedora Linux 45\
 **Repository:** $HOME/Projects/sovereign-intelligence\
 **Active Leap:** LEAP-002 — G3 Authority & Governance Boundary\
-**Current checkout:** `main` — LEAP-002 branch creation follows the closeout commit\
-**Active Leap branch:** `leap/002-g3-authority-governance-boundary` (chartered; branch creation follows closeout commit)\
-**Git state:** Local SHA-256 `main` includes LEAP-001 at merge commit `af79dda34976c53237a33027f04be9b53961e24b11e01bd0691c4e8837bc9816`. Local preservation tags protect the pre-merge main and G2 feature tip. GitHub remote/tracking refs are retained as historical metadata; no remote synchronization is required or performed.
+**Current checkout:** `leap/002-g3-authority-governance-boundary`\
+**Active Leap branch:** `leap/002-g3-authority-governance-boundary`\
+**Git state:** Local `main` and active LEAP-002 branch both begin at `f15a486147fa533c1684df7c6f0c7e691f167a97747d0e2afb330aef41f49f9b`. LEAP-001 merged locally at `af79dda`. The completed LEAP-001 feature tip and pre-integration main are protected by local archive tags; a verified SHA-256 Git bundle is stored at `../sovereign-genesis-g2-closeout-20261226.bundle`. GitHub remote/tracking refs remain historical metadata only.
 **Historical source baseline:** 52e9efeb5063db34a37181d4276834d6f53908d1
 
 ## 1. Overall project completion
@@ -27,8 +27,8 @@ This is an equal-weighted requirements-maturity proxy, not yet the criticality/d
 
 ## 2. Session-start findings and current repository state
 
-- Current checkout is local `main`; LEAP-000 and LEAP-001 are closed. LEAP-001 G2 closure is integrated at `af79dda`; fresh post-merge Release build and CTest passed. LEAP-002 is chartered as the active Leap.
-- Initial inspection found one worktree, no stashes, and a clean LEAP-001 feature branch. LEAP-001 is now locally integrated; preservation tags protect the pre-integration main and feature tip.
+- Current checkout is `leap/002-g3-authority-governance-boundary` at `f15a486`; LEAP-000 and LEAP-001 are closed. LEAP-001 G2 closure is integrated at `af79dda`; fresh post-merge Release build and CTest passed. LEAP-002 is the active Leap.
+- Initial inspection found one worktree, no stashes, and a clean LEAP-001 feature branch. That branch was locally merged, then deleted after a verified Git bundle and preservation tags were created. One clean worktree now holds LEAP-002.
 - The canonical repository is SHA-256. The fetched remote main is at PR #1 merge commit `4963cbbc`; the local fetch verified the merged feature tip is an ancestor of main. The original SHA-1 repository is retained as a separate local archive; see `engineering/GIT-OBJECT-FORMAT-MIGRATION.md` for the complete commit map.
 - Local Git author identity is configured and commits are made locally.
 - A pre-change recovery archive exists outside the repository: ../sovereign-intelligence-recovery/bootstrap-before-governance-2026-12-26.tar.gz. SHA-256: d3a7f583092cb1e51c39275ecb8d53e12cc802d9d2d19ba24bbdf559b7cec5ed.
@@ -127,8 +127,8 @@ These are approved design requirements, not delivered capabilities.
 
 ## 9. Immediate next actions
 
-1. Commit the LEAP-001 local closeout documentation and clean its completed feature branch while retaining preservation tags.
-2. Create LEAP-002 from verified local `main`.
+1. Complete LEAP-002.1 API and architecture gap inventory.
+2. Define typed authority/session/consent/policy/approval/grant/receipt contracts.
 3. Implement a CPU-first authority/governance boundary with no executor, model dependency, or autonomous side effects; keep unresolved cryptographic protocols deferred to bounded ADRs.
 4. Preserve the original SHA-1 repository archive and migration map as long-term recovery evidence.
 

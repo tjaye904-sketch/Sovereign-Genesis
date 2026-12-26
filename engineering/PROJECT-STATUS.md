@@ -1,12 +1,12 @@
 # Sovereign Genesis — Project Development & Completion Status
 
-**Snapshot:** 2026-12-26 local, LEAP-002 and LEAP-003 integrated and closed\
+**Snapshot:** 2026-12-26 local, LEAP-002 and LEAP-003 closed; LEAP-004 chartered\
 **Host:** Dell5560, Fedora Linux 45\
 **Repository:** $HOME/Projects/sovereign-intelligence\
-**Active Leap:** None — LEAP-003 closed; LEAP-004 is the next G3 boundary to charter\
-**Current checkout:** local `main` at `ff01162`\
-**Active Leap branch:** none; next branch will be `leap/004-g3-event-task-lifecycle`\
-**Git state:** Local `main` HEAD is `ff01162`; LEAP-003 implementation is committed at `40c2445`, integrated at `ff01162`, tagged `leap-003-slice1-verified-20261226`, and preserved in verified SHA-256 bundles. LEAP-002 is integrated at `481bdff`. Completed feature branches are deleted after archive tagging and local bundles. Remote/tracking refs remain historical metadata only.
+**Active Leap:** LEAP-004 — G3 Event & Task Lifecycle Contracts (chartered; branch creation follows charter commit)\
+**Current checkout:** local `main` at `5f6ccff`\
+**Active Leap branch:** `leap/004-g3-event-task-lifecycle` (created after charter commit)\
+**Git state:** Local `main` HEAD is `5f6ccff`; LEAP-003 is integrated at `ff01162`, tagged `leap-003-slice1-verified-20261226`, and preserved in verified SHA-256 bundles. LEAP-002 is integrated at `481bdff`. Completed feature branches are deleted after archive tagging and local bundles. Remote/tracking refs remain historical metadata only.
 **Historical source baseline:** 52e9efeb5063db34a37181d4276834d6f53908d1
 
 ## 1. Overall project completion
@@ -127,9 +127,9 @@ These are approved design requirements, not delivered capabilities.
 
 ## 9. Immediate next actions
 
-1. Remove the completed LEAP-003 feature branch after confirming its archive tag and recovery bundle.
-2. Charter LEAP-004 — G3 Event & Task Lifecycle Contracts from verified local `main`.
-3. Keep production identity, trusted approval UI, persistent memory/erasure, and external execution disabled until their contracts and tests are ready.
+1. Complete LEAP-004.1 inventory of event journal, task lifecycle, replay, idempotency, and audit gaps.
+2. Define typed event/task contracts and explicit failure/recovery semantics.
+3. Implement the CPU-first domain state machine with deterministic tests; no executor or external side effects.
 4. Preserve the original SHA-1 archive and historical upstream source.
 
 ## 10. Reporting discipline

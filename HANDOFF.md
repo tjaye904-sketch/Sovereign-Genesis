@@ -1,14 +1,14 @@
 # Sovereign Genesis — Engineering Handoff
 
-**Handoff state:** LEAP-001 / G2 and LEAP-002 / G3 Authority & Governance Boundary are closed and locally integrated. LEAP-003 / G3 Memory Semantics & Epistemic Provenance is closed and locally integrated at `ff01162`. LEAP-004 / G3 Event & Task Lifecycle Contracts is the next boundary to charter.
+**Handoff state:** LEAP-001 / G2 and LEAP-002 / G3 Authority & Governance Boundary are closed and locally integrated. LEAP-003 / G3 Memory Semantics & Epistemic Provenance is closed and locally integrated at `ff01162`. LEAP-004 / G3 Event & Task Lifecycle Contracts is chartered and becomes active after the charter commit.
 **Updated:** 2026-12-26 local
 **Repository:** `$HOME/Projects/sovereign-intelligence`
 **Host:** Dell5560, Fedora Linux 45
-**Current checkout:** local `main` at `ff01162`
+**Current checkout:** local `main` at `5f6ccff`
 **LEAP-002 branch baseline:** `f15a486147fa533c1684df7c6f0c7e691f167a97747d0e2afb330aef41f49f9b` (clean local main after LEAP-001 closeout)
 **LEAP-002 implementation commit:** `629305038bad35431bff37ee506a008f26dd57e336b3f4138db33c434ffbfe27`
 **LEAP-002 merge commit:** `481bdffae6f785626495c1af5dad1edcb8fbc447cb51bbb21fe193afeda148c0`
-**Next branch:** `leap/004-g3-event-task-lifecycle`
+**Active branch:** `leap/004-g3-event-task-lifecycle` (create after charter commit)
 **Preserved SHA-1 source tip:** `ed4001e465c3cdbdf85be30e97d6dd7f3b08efef`
 **Historical remote:** `origin` is preserved as metadata only; no remote operation is required
 **Historical source baseline:** `52e9efeb5063db34a37181d4276834d6f53908d1`
@@ -95,7 +95,7 @@ Production authority-sensitive capabilities remain disabled until their authenti
 
 ## Immediate next action
 
-Remove the completed LEAP-003 feature branch after confirming its archive tag and recovery bundle. Charter LEAP-004 — G3 Event & Task Lifecycle Contracts from clean local `main`. Keep production identity, trusted approval UI, persistent memory/erasure, and external execution out of scope until their contracts and tests are ready.
+Start LEAP-004.1 by inspecting the event journal, event IDs/sequences/hash chain, task lifecycle gaps, replay/idempotency behavior, audit dependencies, and G2 CT-010/015/019/020/021/022/044/045. Produce the gap inventory before changing persistence. Keep all external side effects disabled.
 
 
 ## Completed Leap — LEAP-003

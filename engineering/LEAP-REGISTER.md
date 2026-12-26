@@ -4,10 +4,11 @@ This register is the authoritative index of Leap lifecycle state. A Leap is a bo
 
 ## Active Leap
 
-No active Leap between LEAP-003 closure and opening the next charter. LEAP-003 is closed; the next G3 boundary is event/task lifecycle contracts.
+LEAP-004 — G3 Event & Task Lifecycle Contracts (`leap/004-g3-event-task-lifecycle`), chartered from local `main` at `5f6ccff`; branch creation follows the charter commit.
 
 | ID | Name | Branch | Baseline | Status | Closure evidence |
 |---|---|---|---|---|---|
+| LEAP-004 | G3 Event & Task Lifecycle Contracts | `leap/004-g3-event-task-lifecycle` | Local `main` `5f6ccff` | CHARTERED | `engineering/LEAP-004-CHARTER.md` |
 | LEAP-003 | G3 Memory Semantics & Epistemic Provenance | `leap/003-g3-memory-semantics-epistemic-provenance` (deleted after merge) | Local `main` `69f026f` | CLOSED | Merge `ff01162`; Release `-Werror` build 28/28, CTest 5/5; closure record |
 | LEAP-002 | G3 Authority & Governance Boundary | `leap/002-g3-authority-governance-boundary` (deleted after merge) | Local `main` `f15a486` | CLOSED | Merge `481bdff`; Release `-Werror` build 18/18, CTest 4/4; closure record |
 | LEAP-001 | Architecture Contracts & Threat Model | `leap/001-architecture-contracts-threat-model` (deleted after merge) | Local `main` before G2 merge | CLOSED | Merge `af79dda`; Release build 8/8, CTest 3/3; closure record |
@@ -37,7 +38,7 @@ No active Leap between LEAP-003 closure and opening the next charter. LEAP-003 i
 
 ## Planned roadmap alignment
 
-LEAP-000 through LEAP-003 are closed. LEAP-004 will define the next event/task lifecycle boundary. The existing G0–G9 Genesis roadmap remains the high-level capability roadmap. Each approved roadmap milestone is delivered as a Leap with its own branch and decomposed parts. LEAP-000 is a one-time repository bootstrap/governance Leap required to establish the delivery controls before the numbered capability Leaps proceed.
+LEAP-000 through LEAP-003 are closed. LEAP-004 is the active G3 event/task lifecycle charter. The existing G0–G9 Genesis roadmap remains the high-level capability roadmap. Each approved roadmap milestone is delivered as a Leap with its own branch and decomposed parts. LEAP-000 is a one-time repository bootstrap/governance Leap required to establish the delivery controls before the numbered capability Leaps proceed.
 
 
 ### LEAP-001 required parts
@@ -102,3 +103,20 @@ Charter: `engineering/LEAP-003-CHARTER.md`; closure evidence: `engineering/LEAP-
 | 003.4 | Retention/erasure ADR | COMPLETE | ADR-0005 defers persistence until owner-controlled erasure is designed and tested |
 | 003.5 | CPU-first typed memory library | COMPLETE | `core/memory/`; 16 deterministic scenarios; no storage/model/network dependency |
 | 003.6 | Verification and local integration | COMPLETE | Local merge `ff01162`; post-merge Release `-Werror` 28/28 and CTest 5/5; pre-merge tests repeated 50x and GCC analyzer passed |
+
+
+## LEAP-004 — G3 Event & Task Lifecycle Contracts
+
+Charter: `engineering/LEAP-004-CHARTER.md`. Scope begins with existing event/task inventory, typed event envelopes, task state transitions, idempotency/replay, deadlines/cancellation, and unknown outcomes. No executor or external side effects.
+
+
+### LEAP-004 required parts
+
+| Part | Scope | Status | Evidence / exit condition |
+|---|---|---|---|
+| 004.1 | Existing event/task inventory | PLANNED | Event API/schema/test and G2 traceability gap report |
+| 004.2 | Typed event envelope contracts | PLANNED | Versioned architecture contract |
+| 004.3 | Task state machine | PLANNED | Transition graph and invariants |
+| 004.4 | Idempotency/replay/audit ADRs | PLANNED | Explicit dedupe, deadlines, unknown outcome, and audit failure semantics |
+| 004.5 | CPU-first event/task domain library | PLANNED | Compiled library and deterministic tests |
+| 004.6 | Verification and local integration | PLANNED | Release build, CTest, analyzer, docs, local merge |

@@ -1,13 +1,14 @@
 # Sovereign Genesis — Engineering Handoff
 
-**Handoff state:** Active; LEAP-000 is in progress.\
+**Handoff state:** Active; LEAP-000 is locally integrated. SHA-256 history translation is verified; remote synchronization and closure remain pending.\
 **Updated:** 2026-12-25 local / 2026-12-26 UTC\
 **Repository:** `$HOME/Projects/sovereign-intelligence`\
 **Host:** Dell5560, Fedora Linux 45\
 **Current checkout:** `main`\
 **Active Leap branch:** `leap/000-governance-and-baseline`\
 **Branch baseline:** unborn `main` (no parent commit existed at takeover)\
-**Initial root commit:** `57871c6245412036e1b24afae12ddbf26bc63a01`\
+**Original SHA-1 tip:** `51ad619b9abce11217662534003be313c9c32007`\
+**Target remote:** `git@github.com:tjaye904-sketch/Sovereign-Genesis.git` (SHA-256)\
 **Historical source baseline:** `52e9efeb5063db34a37181d4276834d6f53908d1`
 
 ## Mission — authoritative direction
@@ -45,14 +46,13 @@ Objective: preserve the inherited Genesis baseline, formalize Leap/branch and cr
 
 ## Known repository blockers
 
-- Initial root commit exists and LEAP-000 is locally merged into clean main.
-- No Git remote exists.
-- Local Git author identity is configured to the authenticated GitHub login and its standard ID-based no-reply address.
-- Remote synchronization remains pending; do not start another Leap.
+- The original local repository is SHA-1, while the owner-created GitHub `Sovereign-Genesis` repository is SHA-256. A direct push is not supported.
+- `engineering/GIT-OBJECT-FORMAT-MIGRATION.md` records the verified five-commit translation, old-to-new ID mapping, and integrity checks. The original SHA-1 repository remains preserved until cutover is complete.
+- SSH authentication from the Dell BCD execution context now succeeds. The SHA-256 remote was verified reachable and empty before synchronization.
+- The translated repository still requires a fresh Release build/CTest and remote push/ref verification before LEAP-000 can close.
 - No independent review has yet closed the G3 cognitive-substrate slice 1 gates.
-- No public GitHub repository has been connected to this Genesis repository.
 
-Do not claim the repository is clean, synchronized, committed, or release-ready until those conditions are resolved and verified.
+Do not claim the repository is synchronized or LEAP-000 closed until the remote refs and local cleanup are verified.
 
 ## Work rules for every agent
 
@@ -68,13 +68,11 @@ Do not claim the repository is clean, synchronized, committed, or release-ready 
 
 ## Current work in LEAP-000
 
-LEAP-000 has been locally integrated into main. The initial root commit and all documentation closeout commits are present on main; the active Leap branch is retained and fully merged locally. The latest main state is clean, and a clean Release build plus CTest 3/3 passed after the final local merge. The exact current HEAD is available from git log -1. The Genesis remote and SSH authentication are not yet available in the BCD execution context, so remote synchronization and branch cleanup remain pending. No next Leap may begin until those gates pass.
-
-The approved primary-OS, owner-identity, desktop/server, Device Fabric, and Presence decisions are recorded in the constitutions, canonical architecture, requirements registry, README, and LEAP-000 charter. The project-wide status report records 28 requirements and a provisional 11% maturity score under its published interim rubric.
+LEAP-000 is locally integrated into `main`; `leap/000-governance-and-baseline` is retained at the same tip. The original SHA-1 checkout is clean at `51ad619b9abce11217662534003be313c9c32007`. The owner selected SHA-256 when creating the GitHub repository, so direct push from the original repository was rejected. A separate SHA-256 translation has passed structural verification: all five commits, both refs, author/committer metadata, timestamps, messages, parent relationships, and every committed tree snapshot are preserved; `git fsck --full` passes. The mapping is recorded in `engineering/GIT-OBJECT-FORMAT-MIGRATION.md`. A fresh Release build/CTest and push/ref verification remain before closure. No next Leap may begin until remote synchronization and branch cleanup are complete.
 
 ## Next action
 
-Configure the separate Genesis GitHub remote and make the existing SSH identity available to the BCD execution context. Push main and the merged Leap branch, verify the remote contains the exact local history, then delete the merged Leap branch and mark LEAP-000 closed. Do not begin another Leap before remote synchronization and cleanup.
+Run a clean Release build and CTest against the translated SHA-256 checkout. Then push `main` and the merged Leap branch to the verified remote, verify remote refs and ancestry, record final closure evidence, and remove the merged Leap branch. Preserve the original SHA-1 checkout as a recovery/reference archive. Do not begin another Leap before all closure gates pass.
 
 
 ## Successor takeover record — 2026-12-26
@@ -114,3 +112,8 @@ The current session agent (ChatGPT operating through the authorized BCD connecti
 - Restore the existing SSH identity to the BCD execution context or otherwise establish authenticated Git transport without exposing credentials.
 - Push main and the merged Leap branch, verify the remote commit history, then remove the merged Leap branch and close LEAP-000.
 - Do not begin another Leap until remote synchronization and cleanup are complete.
+
+
+## Git object-format migration correction — 2026-12-25
+
+The takeover notes above describe the earlier state of the BCD SSH environment and are historical. Current verified state supersedes those details: SSH authentication to `github.com` succeeds from BCD; `origin` points to `git@github.com:tjaye904-sketch/Sovereign-Genesis.git`; the remote is SHA-256 and was empty at inspection; the original checkout is SHA-1. A separate SHA-256 conversion passed full commit/tree/metadata verification. No push has yet succeeded. See `engineering/GIT-OBJECT-FORMAT-MIGRATION.md` for exact evidence and commit mapping.

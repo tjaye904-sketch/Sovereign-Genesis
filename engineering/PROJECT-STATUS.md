@@ -6,7 +6,7 @@
 **Active Leap:** LEAP-000 — Genesis Repository Governance & Baseline\
 **Current checkout:** main\
 **Active Leap branch:** leap/000-governance-and-baseline (merged locally; retained pending remote sync)\
-**Git state:** main is clean at the latest documentation-only LEAP-000 closure commit (see git log -1). The initial root commit and all Leap commits are locally integrated; clean Release build and CTest 3/3 passed after the final merge. The merged LEAP-000 branch is retained pending remote synchronization. No remote is configured.\
+**Git state:** Original source checkout is clean at `51ad619b9abce11217662534003be313c9c32007` (SHA-1). `origin` points to `git@github.com:tjaye904-sketch/Sovereign-Genesis.git`, a SHA-256 repository. A separate SHA-256 translation preserves all five commits, both refs, exact commit metadata, ancestry, and all committed file contents; `git fsck --full` passes. Build/test and remote synchronization of the translated repository remain pending.\
 **Historical source baseline:** 52e9efeb5063db34a37181d4276834d6f53908d1
 
 ## 1. Overall project completion
@@ -29,11 +29,11 @@ This is an equal-weighted requirements-maturity proxy, not yet the criticality/d
 
 - Current checkout: main. The single active Leap is LEAP-000 on leap/000-governance-and-baseline; that branch is fully merged locally and retained only because remote synchronization/cleanup remain pending.
 - Current main worktree is clean. Exactly one worktree exists; no stashes or additional worktrees exist.
-- The Genesis repository has an initial root commit and documentation closeout commits, but no remote is configured or synchronized.
+- The original Genesis repository has five commits and two refs that point to the same tip. Its SHA-1 object format is incompatible with the owner-created SHA-256 GitHub remote; see `engineering/GIT-OBJECT-FORMAT-MIGRATION.md` for the verified translation and commit map.
 - Local Git author identity is configured to the authenticated GitHub login and its standard ID-based no-reply address.
 - A pre-change recovery archive exists outside the repository: ../sovereign-intelligence-recovery/bootstrap-before-governance-2026-12-26.tar.gz. SHA-256: d3a7f583092cb1e51c39275ecb8d53e12cc802d9d2d19ba24bbdf559b7cec5ed.
 - The historical source clone at ~/Projects/sovereign-archives/sovereign-os-github/sovereign-os has main and origin/main at the historical source baseline. It is a preserved source reference, not the Genesis remote.
-- The connected GitHub identity reports tjaye904-sketch. The connected repository listing returned no repositories. In the BCD command shell, an SSH-agent socket exists but has no identities; the previously used ~/.ssh/id_ed25519 and ~/.ssh/sovereign-github-legacy files are absent, GitHub CLI is not installed, and HTTPS remote authentication failed. No credentials were exposed or modified.
+- The connected GitHub identity is `tjaye904-sketch`. From the BCD Dell execution context, `ssh -T git@github.com` authenticated successfully and the new SHA-256 remote was reachable and empty before synchronization. The direct push preflight from the original SHA-1 repository was rejected due to the object-format mismatch; no refs were pushed. No credentials were exposed or modified.
 - A different public repository named Sovereign-Technology/Sovereign-os was previously identified as unrelated; do not use it as the Genesis remote.
 - The imported historical source carries an MIT license at implementation/upstream/LICENSE. The license for the new Genesis repository remains an owner decision before public release.
 
@@ -111,8 +111,8 @@ These are approved design requirements, not delivered capabilities.
 
 ## 8. Current blockers and risks
 
-- LEAP-000 cannot close until the intended Genesis remote is configured, SSH authentication is available to the BCD execution context, and remote synchronization is verified.
-- The current authenticated GitHub connector did not return any accessible repositories; the local shell has no usable SSH or HTTPS Git credential in its current execution context.
+- LEAP-000 cannot close until the SHA-256 translated repository passes a fresh Release build and CTest run, its refs are pushed and verified on the intended remote, and the merged Leap branch is cleaned up.
+- The original SHA-1 history must remain preserved and the documented old-to-new commit mapping must remain in the repository.
 - The historical source clone is not the Genesis remote and must not be overwritten or repurposed without an explicit migration plan. The imported historical source carries an MIT license in implementation/upstream/LICENSE; the new Genesis repository license remains an owner decision and must be resolved before public release.
 - G3 slice 1 has not passed independent review/commit gates.
 - Historical recovery audit records unresolved host-state backup size/hash mismatch and contradictory old deployment-state documentation; do not use the suspect image for restore or infer deployment state from it.
@@ -120,12 +120,11 @@ These are approved design requirements, not delivered capabilities.
 
 ## 9. Immediate next actions
 
-1. Finish review of the LEAP-000 diff and all branch-opening/closure documentation.
-2. Verify requirement counts, build, tests, and repository artifact/secret exclusions.
-3. Resolve the intended Genesis GitHub repository and usable authentication context without guessing or exposing credentials.
-4. Configure the intended Genesis remote and restore the existing SSH identity in the BCD execution context.
-5. Create the initial verified commit, merge LEAP-000 into main, run post-merge verification, and synchronize the intended remote.
-6. Only after main is clean, verified, and synchronized may the next Leap begin.
+1. Finish and independently verify the SHA-256 translated checkout, including a clean Release build and CTest.
+2. Preserve the original SHA-1 repository and commit mapping as recovery evidence.
+3. Push translated `main` and the merged LEAP-000 branch to the verified SHA-256 remote; verify exact remote refs and ancestry.
+4. Record synchronization evidence, close LEAP-000, remove the merged branch locally/remotely, and verify clean main.
+5. Only after main is clean, verified, synchronized, and LEAP-000 is closed may the next Leap begin.
 
 ## 10. Reporting discipline
 

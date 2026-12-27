@@ -1,6 +1,6 @@
 # G3 implementation charter — persistent cognitive substrate, slice 1
 
-- Status: IMPLEMENTED AND HOST-VERIFIED; independent review and Git commit gates remain open
+- Status: IMPLEMENTED, COMMITTED IN BASELINE, AND HOST-VERIFIED; slice 1 acceptance evidence recorded
 - Opened: 2026-12-25
 - Target host: Dell5560, Fedora 45
 - Alignment: Genesis G3 — platform-independent core skeleton
@@ -44,4 +44,4 @@ No reasoning engine, LLM, model router, model weights, GPU runtime, network serv
 No inference or training; no background service; no network requirement; temporary test databases; caller-selected persistent storage.
 
 ## Exit rule
-Close only after build/test verification, transaction and integrity boundary review, documentation updates, and a commit if Git author identity is configured. Next boundary: separately reviewed authority/governance contracts, not model integration.
+Slice 1 is implemented, included in the canonical Genesis history, and host-verified by the recorded Release build and focused tests. Its scope is limited to persistence and integrity; it does not implement authentication, policy, consent, authorization, or execution. LEAP-002 adds a separate logical in-process authority/governance core; it remains non-production and has no executor. LEAP-002 delivered and locally integrated the logical authority/governance core. LEAP-003 now provides a typed in-memory memory/epistemic domain layer; persistent memory, retrieval, source authentication, calibrated confidence, and physical erasure remain deferred. The next G3 boundary is LEAP-004 event/task lifecycle contracts, followed by production identity/cryptographic trust and platform adapters—not model integration. Independent review is not required under the owner project-governance decision.

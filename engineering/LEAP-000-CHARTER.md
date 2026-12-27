@@ -70,8 +70,13 @@ This Leap creates governance and architecture requirements. It does not claim th
 - The original SHA-1 history is preserved in a separate local archive. The SHA-256 history is synchronized to `git@github.com:tjaye904-sketch/Sovereign-Genesis.git`; SSH authentication and remote refs were verified from BCD.
 - The project license and repository visibility remain owner decisions; neither is changed by this Leap.
 - The historical source clone remote is the original Sovereign OS repository and is not the Genesis remote. Genesis remains a distinct repository identity; do not repurpose or overwrite the historical remote. The imported source has an MIT license; the license for the new Genesis project remains an owner decision before public release.
-- G3 cognitive-substrate slice 1 remains subject to independent review and its own implementation acceptance gates; LEAP-000 does not close those G3 requirements.
+- At the time of LEAP-000 closure, G3 cognitive-substrate slice 1 still had implementation acceptance gates open. The owner later established the project-wide tests/self-review standard recorded in `engineering/PROJECT-GOVERNANCE-DECISION-2026-12-26.md`.
 
 ## 8. Closure procedure
 
 Closure completed 2026-12-25: refreshed HANDOFF.md, engineering/PROJECT-STATUS.md, engineering/LEAP-REGISTER.md, and this charter; preserved the original SHA-1 repository; translated all six commits to SHA-256 with exact ancestry, metadata, messages, and tree snapshots; passed `git fsck --full`, a clean Release build, and CTest 3/3; pushed and verified main and the merged Leap ref; then removed the merged Leap branch locally and remotely. The next Leap remains unstarted pending owner direction.
+
+
+## Process supersession note — 2026-12-26
+
+The historical LEAP-000 closeout accurately records the remote-synchronized workflow used at that time. The owner has since directed that Sovereign Genesis development remain local and that project-owned tests plus documented self-review suffice for all project acceptance gates. Independent review is not required. This current owner decision supersedes earlier process text that required an independent reviewer or remote synchronization; historical evidence is retained unchanged.

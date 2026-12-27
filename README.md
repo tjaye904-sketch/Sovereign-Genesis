@@ -6,8 +6,12 @@ Sovereign is a bootable, AI-native operating environment in which Sovereign Inte
 
 This repository begins a new architectural generation. Historical repositories, branches, deployment media, and backups remain preserved as source material until inventoried, verified, and selectively migrated.
 
-## Native cognitive substrate
-The first implementation slice is in `core/cognitive_substrate/`. It provides model-independent persistent identity, versioned cognitive state, and a provenance-bearing append-only event journal. It is CPU-first and uses SQLite plus OpenSSL; it requires no language model, GPU, Ollama, network, or cloud service.
+## Native cognitive and governance core
+The persistence slice is in `core/cognitive_substrate/`. It provides model-independent persistent installation identity, versioned cognitive state, and a provenance-bearing append-only event journal. It is CPU-first and uses SQLite plus OpenSSL.
+
+The first logical authority/governance slice is in `core/governance/`. It provides typed session/request/consent/approval/receipt contracts, default-deny policy evaluation, exact resource/scope constraints, short-lived one-use logical receipts, revocation, and concurrency serialization. It is separate from persistence and has no model, GPU, network, or cloud dependency. It is not production authentication or cryptographic authorization: its ledger is process-local, the test fixtures are not authenticators, and no action executor exists. See `implementation/G3-AUTHORITY-GOVERNANCE-RECORD.md`.
+
+The first memory/epistemic domain slice is in `core/memory/`. It provides typed memory and claim records, provenance/evidence contracts, explicit epistemic states, bounded confidence metadata, temporal validity, contradiction relations, versioned correction, and terminal retraction. It is pure in-memory domain logic with no persistence adapter, live ingestion, model integration, or physical erasure. Sensitive memory persistence remains disabled until the retention/erasure design is implemented and tested. See `implementation/G3-MEMORY-EPISTEMIC-RECORD.md`.
 
 ```sh
 cmake -S . -B build -G Ninja -DCMAKE_BUILD_TYPE=Release
@@ -49,13 +53,13 @@ The import is traceable source, not automatic endorsement or direct integration.
 10. Capability claims require repeatable evaluation.
 
 ## Current status
-The Genesis-native cognitive substrate slice 1 is implemented and verified on Dell5560/Fedora 45. It is a persistent foundation primitive, not yet a complete reasoning system, implementation-qualified operating environment, bootable release, or claim of artificial general intelligence. Remaining memory, epistemic, governance, reasoning, and cross-platform acceptance criteria are still open.
+The Genesis-native persistence slice and first logical governance slice are implemented and tested on Dell5560/Fedora 45. The governance slice is not production identity, cryptographic authorization, durable revocation, audit qualification, or an executor. Sovereign is not yet a complete reasoning system, implementation-qualified operating environment, bootable release, or claim of artificial general intelligence. Typed in-memory memory/epistemic semantics now exist, but persistent personal memory, retrieval, physical erasure, production governance, reasoning, GUI/Presence, Device Fabric, and cross-platform acceptance criteria remain open.
 
 ## Initial host
 Fedora Linux 45 on Dell5560 is the initial development host only. Fedora-specific integration belongs behind a substrate adapter. The cognitive core must not depend on Fedora, NixOS, or a single OS.
 
 ## Change control
-Foundational changes require a written proposal, impact analysis, independent review, explicit owner approval, and versioned adoption.
+Foundational changes require a written proposal, impact analysis, documented project self-review and relevant tests, explicit owner approval, and versioned adoption. Independent review is not required under the owner project-wide verification decision dated 2026-12-26.
 
 
 ## Product direction
@@ -65,9 +69,22 @@ Sovereign is intended to become the primary bootable operating environment, with
 
 ## Architecture and security contracts
 
-- [G2 architecture contracts](architecture/G2-ARCHITECTURE-CONTRACTS.md) — proposed authority, data-flow, interface, lifecycle, and resource contracts.
-- [G2 component catalog](architecture/G2-COMPONENT-CATALOG.md) — per-component ownership, interfaces, dependencies, state, failure, resource, and test contracts.
-- [G2 threat model](security/G2-THREAT-MODEL.md) — assets, adversaries, trust boundaries, threats, mitigations, and residual risks.
-- [G2 contract test plan](engineering/G2-CONTRACT-TEST-PLAN.md) — proposed positive, negative, fault, concurrency, and adapter acceptance cases.
-- [G2 owner decisions](engineering/G2-OWNER-DECISIONS.md) — open root-of-trust, authentication, key-custody, and audit-recovery decisions.
-- [LEAP-001 charter](engineering/LEAP-001-CHARTER.md) — current G2 scope and exit gates.
+- [G2 architecture contracts](architecture/G2-ARCHITECTURE-CONTRACTS.md) — owner-accepted authority, data-flow, interface, lifecycle, and resource design baseline.
+- [G2 component catalog](architecture/G2-COMPONENT-CATALOG.md) — 18 owner-accepted logical component contracts.
+- [G2 threat model](security/G2-THREAT-MODEL.md) — 26 documented threats, mitigations, and residual risks; covered by the project-wide owner verification standard.
+- [G2 contract test plan](engineering/G2-CONTRACT-TEST-PLAN.md) — owner-accepted 46-case verification specification; cases remain unimplemented unless separately identified.
+- [G2 owner decisions](engineering/G2-OWNER-DECISIONS.md) — owner-approved D1–D4 trust/recovery direction and explicit deferred protocol details.
+- [LEAP-001 charter](engineering/LEAP-001-CHARTER.md) — G2 owner acceptance and exit criteria.
+- [LEAP-001 closure evidence](engineering/LEAP-001-CLOSURE-RECORD.md) — local integration, build, and traceability record.
+- [LEAP-002 charter](engineering/LEAP-002-CHARTER.md) — G3 authority/governance implementation scope.
+- [LEAP-002 closure record](engineering/LEAP-002-CLOSURE-RECORD.md) — local merge and post-merge verification evidence.
+- [LEAP-003 charter](engineering/LEAP-003-CHARTER.md) — G3 memory semantics and epistemic provenance scope.
+- [LEAP-003 gap inventory](engineering/LEAP-003-GAP-INVENTORY.md) — existing persistence and retention constraints.
+- [LEAP-003 memory contracts](architecture/G3-MEMORY-EPISTEMIC-CONTRACTS.md) — typed memory, evidence, epistemic status, and retention rules.
+- [LEAP-003 implementation record](implementation/G3-MEMORY-EPISTEMIC-RECORD.md) — code, tests, and explicit limitations.
+- [LEAP-003 closure record](engineering/LEAP-003-CLOSURE-RECORD.md) — local integration and post-merge verification evidence.
+- [LEAP-004 charter](engineering/LEAP-004-CHARTER.md) — G3 event/task lifecycle scope.
+- [LEAP-004 gap inventory](engineering/LEAP-004-GAP-INVENTORY.md) — current event journal and lifecycle gaps.
+- [LEAP-004 event/task contracts](architecture/G3-EVENT-TASK-CONTRACTS.md) — typed envelopes, task states, idempotency, audit, and unknown outcomes.
+- [G3 authority contracts](architecture/G3-AUTHORITY-GOVERNANCE-CONTRACTS.md) — typed boundaries, state model, and test mapping.
+- [G3 authority implementation record](implementation/G3-AUTHORITY-GOVERNANCE-RECORD.md) — implementation, tests, and production limitations.

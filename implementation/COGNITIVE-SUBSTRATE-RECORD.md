@@ -30,4 +30,4 @@ The local chain is tamper-evident against accidental or partial modification, no
 The public API uses standard C++ and SQLite 3.37 or newer (STRICT tables and JSON validation). OpenSSL 3.0 or newer provides UUID entropy and SHA-256. SQLite is required to provide WAL mode and FULL synchronous durability; startup refuses a weaker journal mode. The database file is restricted to owner read/write on POSIX, and SQLite's no-follow open flag rejects a symlink database target. A narrowly guarded POSIX permission-hardening call is present; cognitive contracts do not depend on Fedora, systemd, or a particular Linux distribution. Windows compilation remains unverified.
 
 ## Historical source disposition
-No file under `implementation/upstream/` was modified or promoted. Historical identity, memory, audit, and governance components remain quarantined pending requirements mapping, dependency review, and independent boundary verification.
+No file under `implementation/upstream/` was modified or promoted. Historical identity, memory, audit, and governance components remain quarantined pending requirements mapping, dependency review, and project-owned boundary tests.

@@ -1,6 +1,6 @@
 # G2 Architecture Contracts — Sovereign Genesis
 
-- **Status:** Proposed design baseline for LEAP-001 review
+- **Status:** OWNER-ACCEPTED G2 design baseline (2026-12-26); implementation remains future work
 - **Version:** 0.1.0
 - **Scope:** Platform-independent logical architecture, component boundaries, trust/data flows, authority, lifecycle, resource limits, and interface semantics
 - **Normative language:** MUST / MUST NOT are mandatory contract requirements; SHOULD / SHOULD NOT are strong defaults with documented exceptions; MAY is optional.
@@ -329,23 +329,27 @@ Background work is low priority, cancellable, resumable, and quiet-hours aware. 
 3. Unknown principal/action/resource/policy/version/capability means deny.
 4. Owner approval is exact, visible, scoped, expiring, revocable where applicable, and revalidated at execution.
 5. External content cannot rewrite policy, memory rules, system prompts, credentials, or constitutional artifacts.
-6. Protected policy and constitutional changes require proposal, impact analysis, independent review, explicit owner approval, versioned adoption, and tests.
+6. Protected policy and constitutional changes require proposal, impact analysis, documented project self-review, relevant tests, explicit owner approval, and versioned adoption. Independent review is not required under the owner project-wide verification decision dated 2026-12-26.
 7. New devices and peer nodes begin quarantined; trust is individual and revocable.
 8. Audit is privacy-minimizing and required before/after protected operations; audit failure blocks dependent actions.
 9. Failure and uncertainty reduce authority; they never silently widen it.
 10. No system may claim a guarantee beyond its threat model, platform support, and verified evidence.
 
-## 11. Unresolved design decisions (must not be guessed in implementation)
+## 11. Unresolved implementation details (must not be guessed)
 
-- Owner root-of-trust and recovery design across machines, including TPM availability, key backup, loss, and revocation.
-- Concrete authenticator mix and step-up requirements for each action risk tier.
-- Receipt signing/MAC format, key custody, anti-replay storage, clock-skew policy, and revocation distribution.
-- Audit checkpoint anchoring and rollback detection when local administrator/root can rewrite local storage.
+Owner direction for the major trust decisions is recorded in `engineering/G2-OWNER-DECISIONS.md`: D1=B (portable offline recovery root plus device-bound credentials), D2=B (passkey/FIDO2 primary with offline recovery and risk-based step-up), D3=B (hardware-backed keys where available with protected software fallback), and D4=D (hardware plus owner-held offline audit checkpoints). The following concrete protocols and lifecycle details remain intentionally unresolved. They are not silently delegated to an implementation agent and require a bounded ADR/implementation contract, explicit owner approval where authority or security posture changes, and focused verification before the affected capability is enabled.
+
+- Recovery ceremony, backup encoding, enrollment, loss/replacement, device revocation, and recovery-root custody across machines, including TPM availability.
+- Concrete authenticator compatibility and step-up requirements for each action risk tier, including fallback assurance and trusted confirmation UX.
+- Receipt signature/MAC suite, key derivation and storage, anti-replay serialization, clock-skew policy, key rotation, compromise recovery, and revocation distribution.
+- Audit checkpoint format, cadence, signing authority, hardware monotonic integration, offline checkpoint custody, rollback response, and recovery after loss or replacement.
 - Database encryption and memory retention/deletion policy details.
 - IPC/process-isolation boundary and authenticated transport when components leave the process.
 - Device enrollment protocol, peer trust ceremony, and offline revocation semantics.
 - Boot integrity guarantees on substrates without Secure Boot/TPM.
 - Exact resource budgets after measured workloads and user preference.
+
+These details are deferred design work, not evidence that the selected owner direction is unresolved. Any dependent feature whose required detail has not been specified and verified MUST remain disabled or in a non-authoritative prototype state.
 
 Each requires a bounded ADR or implementation charter with alternatives, threat impact, test plan, and owner decision where foundational authority or sensitive security posture changes.
 
